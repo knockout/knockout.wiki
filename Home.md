@@ -1,6 +1,8 @@
-Welcome to the Knockout wiki! 
+Welcome to the Knockout wiki! Full documentation for KO is being written at present, so currently many of the following wiki links are to pages that don't yet exist.
 
-## Contents ##
+Hopefully this won't prevent you from using Knockout: many developers have learned the framework quickly by following the tutorials and examples already provided. However, I'm very conscious that full documentation is also useful, which is why it's coming soon.
+
+### Contents ###
 
  1. Getting started
     1. [[Knockout 101: How KO works and what benefits it brings|introduction]]
