@@ -4,7 +4,7 @@ Knockout is tested on the following browsers:
  * Google Chrome (tested on version 5 for Windows and Mac; should work on older versions too)
  * Microsoft Internet Explorer 6, 7, 8
  * Apple Safari (tested on Windows Safari version 5, Mac OS X Safari version 3.1.2, and iPhone Safari for iOS 4; should work on newer/older versions too)
- * Opera 10 for Windows
+ * Opera 10 for Windows, Mac OSX
  * Opera Mini
 
 It's very likely that Knockout also works on older and newer versions of these browsers, but there's only so many combinations I can check regularly!
