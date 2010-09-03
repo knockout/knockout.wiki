@@ -28,7 +28,7 @@ Contents
  1. More advanced techniques
     1. [Creating custom bindings](custom-bindings)
     1. [Creating custom controls](custom-controls)
- 1. [Browser Support](browser-support)
+ 1. [[Browser Support|browser-support]]
  1. [How to get help](getting-help)
 
 Links to Tutorials and Examples
