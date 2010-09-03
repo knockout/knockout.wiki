@@ -37,7 +37,7 @@ If we want to display these options in the UI, we can bind a drop-down list (i.e
 	
 This will render as follows:
     							    
-[[images/introduction/working-dropdown.png]]
+[[images/introduction/working-dropdown.png|align=center]]
 
 Next, define a simple data model to describe which item they've chosen:
 
@@ -63,7 +63,7 @@ Technically that's now reading and writing the `chosenMeal` property, but we can
 
 This bit of the UI will now update dynamically as the user chooses different items from the drop-down list:
 
-[[images/introduction/info-about-chosen-meal.png]]
+[[images/introduction/info-about-chosen-meal.png|align=center]]
 
 One last thing: it would be nicer to format the price as a currency value. Just define a JavaScript function to do that...
 
@@ -77,7 +77,7 @@ One last thing: it would be nicer to format the price as a currency value. Just 
 
 ... and our UI will be a little prettier:
 
-[[images/introduction/formatting-price.png]]
+[[images/introduction/formatting-price.png|align=center]]
 
 The price formatting shows that you can write arbitrary JavaScript in your bindings, and KO is still able to detect what observables your bindings depend on. That's how it knows what parts of the UI to update when your model changes. It doesn't re-render the entire UI all the time - just the parts whose dependencies have changed.
 
