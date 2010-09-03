@@ -6,9 +6,9 @@ Contents
 ========
 
  1. Getting started
-    1. [[Primer: How KO works and what benefits it brings|introduction]]
-    1. [Downloading and referencing KO](installation)
-    1. [Creating view models, observables, and dependent observables](observables)
+    1. [[Primer: How KO works and what benefits it brings|Introduction]]
+    1. [[Downloading and referencing KO|Installation]]
+    1. [[Creating view models, observables, and dependent observables|Observables]]
     1. [Working with observable arrays](observable-arrays)
  1. Using the built-in bindings
     1. Controlling elements' *text and appearance*
