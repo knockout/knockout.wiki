@@ -14,7 +14,7 @@ On this page, you'll learn about the first of these three. But before that, let 
 
 * A *view model*: a pure-code representation of the data and operations on a UI. For example, if you're implementing a list editor, your view model would be an object holding a list of items, and exposing methods to add and remove items.
 
-  Note that this is not the UI itself: it doesn't have any concept of buttons or display styles. When using KO, your view models are pure JavaScript objects that hold no knowledge of HTML. Keeping the view model abstract in this way lets it stay simple, so you can manage more sophisticated behaviors without getting lost.
+  Note that this is not the UI itself: it doesn't have any concept of buttons or display styles. It's not the persisted data model either - it holds the unsaved data the user is working with. When using KO, your view models are pure JavaScript objects that hold no knowledge of HTML. Keeping the view model abstract in this way lets it stay simple, so you can manage more sophisticated behaviors without getting lost.
 
 * A *view*: a visible, interactive UI representing the state of the view model. It displays information from the view model, sends commands to the view model (e.g., when the user clicks buttons), and updates whenever the state of the view model changes. 
 
@@ -27,7 +27,7 @@ To create a view model with KO, just declare any JavaScript object. For example,
         personAge: 123
     };
 
-You can then create a very simply *view* of this view model using a declarative binding. For example, the following markup displays the `personName` value:
+You can then create a very simple *view* of this view model using a declarative binding. For example, the following markup displays the `personName` value:
 
     The name is <span data-bind="text: personName"></span>
 
@@ -41,7 +41,7 @@ To activate Knockout, add the following line to a `<script>` block:
 	
 You can either put the script block at the bottom of your HTML document, or you can put it at the top and wrap the contents in a DOM-ready handler such as [jQuery's `$` function](http://api.jquery.com/jQuery/#jQuery3).
 
-That does it! Now, your view will display as follows:
+That does it! Now, your view will display as if you'd written the following HTML:
 
     The name is <span>Bob</span>
 
@@ -68,7 +68,7 @@ You don't have to change the view at all - the same `data-bind` syntax will keep
 
 ## Reading and writing observables
 
-Not all browsers support JavaScript getters and setters (* cough * IE * cough \*), so for compatibility, `ko.observable` objects are actually *functions*. 
+Not all browsers support JavaScript getters and setters (\* cough \* IE \* cough \*), so for compatibility, `ko.observable` objects are actually *functions*. 
 
 * To **read** the observable's current value, just call the observable with no parameters. In this example, `myViewModel.personName()` will return `'Bob'`, and `myViewModel.personAge()` will return `123`.
 
@@ -80,7 +80,9 @@ When you change the name value to `'Mary'` by calling `myViewModel.personName('M
 
 ## Explicitly subscribing to observables
 
-You won't normally need to set up subscriptions manually, so beginners should skip this section. For advanced users, if you want to register your own subscriptions to be notified of changes to observables, you can call their `subscribe` function. For example,
+*You won't normally need to set up subscriptions manually, so beginners should skip this section.*
+
+For advanced users, if you want to register your own subscriptions to be notified of changes to observables, you can call their `subscribe` function. For example,
 
     myViewModel.personName.subscribe(function(newValue) {
     	alert("The person's new name is " + newValue);
@@ -161,7 +163,7 @@ It's actually very simple and rather lovely. The tracking algorithm goes like th
 
 1. Whenever you declare a dependent observable, KO immediately invokes its evaluator function to get its initial value.
 1. While your evaluator function is running, KO keeps a log of any observables (or dependent observables) that your evaluator reads the value of.
-1. When your evaluator is finished, KO sets up subscriptions to each of the observables (or dependent observables) that you've touched. The subscription callback causes your evaluator to run again, looping the whole process back to step 1 (disposing of any old subscriptions that no longer apply).
+1. When your evaluator is finished, KO sets up subscriptions to each of the observables (or dependent observables) that you've touched. The subscription callback is set to cause your evaluator to run again, looping the whole process back to step 1 (disposing of any old subscriptions that no longer apply).
 1. KO notifies any subscribers about the new value of your dependent observable.
 
 So, KO doesn't just detect your dependencies the first time your evaluator runs - it redetects them every time. This means, for example, that your dependencies can vary dynamically: dependency A could determine whether you also depend on B or C. Then, you'll only be re-evaluated when either A or your current choice of B or C changes.  You don't have to declare dependencies: they're inferred at runtime from the code's execution.
