@@ -2,25 +2,26 @@ Knockout is a JavaScript library that helps you to create rich, responsive displ
 
 Headline features:
 
-* Elegant dependency tracking - automatically updates the right parts of your UI whenever your data model changes
-* Declarative bindings - a simple and obvious way to connect parts of your UI to your data model
-* Flexible and sophisticated templating - construct a complex dynamic UI easily using arbitrarily nested templates
-* Trivially extensible - implement custom behaviors as new declarative bindings for easy reuse in just a few lines of code
+* **Elegant dependency tracking** - automatically updates the right parts of your UI whenever your data model changes
+* **Declarative bindings** - a simple and obvious way to connect parts of your UI to your data model
+* **Flexible and sophisticated templating** - construct a complex dynamic UI easily using arbitrarily nested templates
+* **Trivially extensible** - implement custom behaviors as new declarative bindings for easy reuse in just a few lines of code
 
 Additional benefits:
 
-* Implemented purely  JavaScript library - works with any server or client-side technology
-* Can be added on top of your existing web application without requiring major architectural changes
-* Compact - around 25kb *before* gzipping
-* Works on any mainstream browser (IE 6+, Firefox 2+, Chrome, Safari, others)
-* Comprehensive suite of specifications (developed BDD-style) means its correct functioning can easily be verified on new browsers and platforms
+* **Pure JavaScript library** - works with any server or client-side technology
+* **Can be added on top of your existing web application** without requiring major architectural changes
+* **Compact** - around 25kb *before* gzipping
+* **Works on any mainstream browser** (IE 6+, Firefox 2+, Chrome, Safari, others)
+* **Comprehensive suite of specifications** (developed BDD-style) means its correct functioning can easily be verified on new browsers and platforms
 
 Developers who've used Silverlight or WPF may recognize KO as an example of the MVVM pattern; developers more familiar with Ruby on Rails or other MVC technologies may see it as a real-time form of MVC with declarative syntax. In another sense, you can think of KO as a general way to make UIs for editing JSON data... whatever works for you :)
 
 ## OK, how do you use it?
-Define your data as a JavaScript model object, and then bind DOM elements and/or templates to it.
+In short: define your data as a JavaScript model object, and then bind DOM elements and/or templates to it.
 
-For example, consider a screen on which airline passengers can choose to purchase premium meal upgrades for their flight. We want to let them choose a meal, then dynamically show its description and price. First let's declare the available meals:
+### Let's see an example
+Consider a screen on which airline passengers can choose to purchase premium meal upgrades for their flight. We want to let them choose a meal, then dynamically show its description and price. First let's declare the available meals:
 
 	var availableMeals = [        	
 		{ mealName: 'Standard', description: 'Dry crusts of bread', extraCost: 0 },
@@ -38,6 +39,8 @@ If we want to display these options in the UI, we can bind a drop-down list (i.e
 This will render as follows:
     							    
 [[images/introduction/working-dropdown.png|align=center]]
+
+### Responding to selections
 
 Next, define a simple data model to describe which item they've chosen:
 
@@ -65,6 +68,8 @@ This bit of the UI will now update dynamically as the user chooses different ite
 
 [[images/introduction/info-about-chosen-meal.png|align=center]]
 
+### More about observables and dependency tracking
+
 One last thing: it would be nicer to format the price as a currency value. Just define a JavaScript function to do that...
 
 	function formatPrice(price) {
@@ -91,7 +96,8 @@ Everyone loves jQuery! It's an outstanding replacement for the clunky, inconsist
 
 As soon as your UI gets nontrivial and has a few overlapping behaviors, things can get tricky and expensive to maintain if you only use jQuery. Consider an example: you're displaying a list of items, stating the number of items in that list, and want to enable an 'Add' button only when there are fewer than 5 items. jQuery doesn't have a concept of an underlying data model, so to get the number of items you have to infer it from the number of TRs in a table or the number of DIVs with a certain CSS class. Maybe the number of items is displayed in some SPAN, and you have to remember to update that SPAN's text when the user adds an item. You also must remember to disable the 'Add' button when the number of TRs is 5. Later, you're asked also to implement a 'Delete' button and you have to figure out which DOM elements to change whenever it's clicked. 
 
-It's much easier with KO, and you can scale up in complexity without fear of introducing inconsistencies. Just represent your items as a JavaScript array, and then use a template to transform this array into a TABLE or set of DIVs. Whenever the array changes, the UI changes to match (you don't have to figure out how to inject new TRs or where to inject them). The rest of the UI stays in sync. For example, you can declaratively bind a SPAN to display the number of items as follows (and this can go anywhere in your page, not just in a template):
+### How is Knockout different?
+It's much easier with KO. It lets you scale up in complexity without fear of introducing inconsistencies. Just represent your items as a JavaScript array, and then use a template to transform this array into a TABLE or set of DIVs. Whenever the array changes, the UI changes to match (you don't have to figure out how to inject new TRs or where to inject them). The rest of the UI stays in sync. For example, you can declaratively bind a SPAN to display the number of items as follows (and this can go anywhere in your page, not just in a template):
 
     There are <span data-bind="text: myItems().count"></span> items
 
