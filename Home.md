@@ -34,6 +34,6 @@ Contents
 Links to Tutorials and Examples
 ===============================
 
-* [A basic, introductory tutorial](http://blog.stevensanderson.com/2010/07/05/introducing-knockout-a-ui-library-for-javascript/)
-* [Interesting online demos](http://knockoutjs.com/examples/) with source code, demonstrating a range of KO features
-* [Tutorial: Implementing an editable list with validation](http://blog.stevensanderson.com/2010/07/12/editing-a-variable-length-list-knockout-style/) for ASP.NET MVC developers
+* [[A basic, introductory tutorial|http://blog.stevensanderson.com/2010/07/05/introducing-knockout-a-ui-library-for-javascript/]]
+* [[Interesting online demos|http://knockoutjs.com/examples/]] with source code, demonstrating a range of KO features
+* [[Tutorial: Implementing an editable list with validation|http://blog.stevensanderson.com/2010/07/12/editing-a-variable-length-list-knockout-style/]] for ASP.NET MVC developers
