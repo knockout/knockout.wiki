@@ -14,7 +14,8 @@ Contents
     1. Controlling elements' *text and appearance*
         1. [[The <code>visible</code> binding|visible-binding]]        
         1. [[The <code>text</code> binding|text-binding]]
-        1. [[The <code>css</code> and <code>style</code> bindings|css-style-binding]]
+        1. [[The <code>css</code> binding|css-binding]]
+        1. [[The <code>style</code> binding|style-binding]]
     1. Working with *form fields*    
         1. [[The <code>click</code> binding|click-binding]]
         1. [[The <code>submit</code> binding|submit-binding]]

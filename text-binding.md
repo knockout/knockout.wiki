@@ -27,7 +27,32 @@ Typically this is useful with elements like `<span>` or `<em>` that traditionall
 
    * None
 
-### Note 1: About HTML encoding
+### Note 1: Using functions and expressions to detemine text values
+
+If you want to detemine text programmatically, one option is to create a [[dependent observable|observables]], and use its evaluator function as a place for your code that works out what text to display. 
+
+For example,
+
+    The item is <span data-bind="text: priceRating"></span> today.
+    
+    <script type="text/javascript">
+	    var viewModel = {
+			price: ko.observable(24.95)
+	    };
+	    viewModel.priceRating = ko.dependentObservable(function() {
+	    	return this.price() > 50 ? "expensive" : "affordable";
+	    }, viewModel);
+    </script>
+
+Now, the text will switch between "expensive" and "affordable" as needed whenever `price` changes.
+
+Alternatively, you don't need to create a dependent observable if you're doing something simple like this. You can pass an arbitrary JavaScript expression to the `text` binding. For example,
+
+    The item is <span data-bind="text: price() > 50 ? 'expensive' : 'affordable'"></span> today.
+
+This has exactly the same result, without requiring the `priceRating` dependent observable.
+
+### Note 2: About HTML encoding
 
 Since this binding sets your text value using `innerText` or `textContent` (and not using `innerHTML`), it's safe to set any string value without risking HTML or script injection. For example, if you wrote:
 
@@ -35,9 +60,9 @@ Since this binding sets your text value using `innerText` or `textContent` (and 
 
 ... this would *not* render as italic text, but would render as literal text with visible angle brackets.
 
-Knockout doesn't currently have a binding called `html` (for setting HTML content), but it would be trivial to add if required.
+Knockout doesn't currently have a binding called `html` (for setting HTML content), but it would be trivial to add one if required.
 
-### Note 2: About an IE 6 whitespace quirk
+### Note 3: About an IE 6 whitespace quirk
 
 IE 6 has a strange quirk whereby it sometimes ignores whitespace that immediately follows an empty span. This is nothing directly to do with Knockout, but in case you do want write:
 
@@ -46,6 +71,8 @@ IE 6 has a strange quirk whereby it sometimes ignores whitespace that immediatel
 ... and IE 6 renders no whitespace before the words `to our web site`, you can avoid the problem by putting any text into the `<span>`, e.g.:
 
     Welcome, <span data-bind="text: userName">&nbsp;</span> to our web site.	
+    
+Other browsers, and newer versions of IE, don't have this quirk.
 
 ### Dependencies
 
