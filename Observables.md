@@ -90,7 +90,7 @@ For advanced users, if you want to register your own subscriptions to be notifie
 
 The `subscribe` function is how many parts of KO work internally. You can also terminate a subscription if you wish: first capture it as a variable, then you can call its `dispose` function, e.g.:
 
-    var subscription = myViewModel.personName.subscribe(function() { /* do stuff */ });
+    var subscription = myViewModel.personName.subscribe(function(newValue) { /* do stuff */ });
     // ...then later...
     subscription.dispose(); // I no longer want notifications
     
@@ -149,7 +149,7 @@ It's really not a problem as long as you know what to expect :)
 Of course, you can create whole chains of dependent observables if you wish. For example, you might have:
 
 * an **observable** called `items` representing a set of items
-* another **observable** called `selectedIndexes` storing which item indexes are 'selected'
+* another **observable** called `selectedIndexes` storing which item indexes have been 'selected' by the user
 * a **dependent observable** called `selectedItems` that returns an array of item objects corresponding to the selected indexes
 * another **dependent observable** that returns `true` or `false` depending on whether any of `selectedItems` has some property (like being new or being unsaved). Some UI element, like a button, might be enabled or disabled based on this value.
 
@@ -168,4 +168,4 @@ It's actually very simple and rather lovely. The tracking algorithm goes like th
 
 So, KO doesn't just detect your dependencies the first time your evaluator runs - it redetects them every time. This means, for example, that your dependencies can vary dynamically: dependency A could determine whether you also depend on B or C. Then, you'll only be re-evaluated when either A or your current choice of B or C changes.  You don't have to declare dependencies: they're inferred at runtime from the code's execution.
 
-The other neat trick is that declarative bindings (which includes the output from templates) are simply implemented as dependent observables. So, if a template reads the value of an observable, that template becomes dependent on that observable, which causes the template to be re-evaluated if the observable changes. Nested templates work automatically: if template X renders template Y which reads the value of observable Z, then when Z changes, only Y directly touched it, so that's the only part of the screen that gets re-rendered. 
+The other neat trick is that declarative bindings (which includes the output from templates) are simply implemented as dependent observables. So, if a template reads the value of an observable, that template binding becomes dependent on that observable, which causes that template binding to be re-evaluated if the observable changes. Nested templates work automatically: if template X renders template Y which reads the value of observable Z, then when Z changes, only Y directly touched it, so that's the only part of the screen that gets re-rendered. 
