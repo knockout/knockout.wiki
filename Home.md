@@ -12,19 +12,19 @@ Contents
     1. [Working with observable arrays](observable-arrays)
  1. Using the built-in bindings
     1. Controlling elements' *text and appearance*
-        1. [The `visible` binding](binding-visible)
-        1. [The `enable` and `disable` bindings](binding-enable)
-        1. [The `text` binding](binding-text)
-        1. [The `css` and `style` bindings](binding-css-style)
+        1. [The `visible` binding](visible-binding)
+        1. [The `enable` and `disable` bindings](enable-binding)
+        1. [The `text` binding](text-binding)
+        1. [The `css` and `style` bindings](css-style-binding)
     1. Working with *form fields*
-        1. [The `click` binding](binding-click)
-        1. [The `submit` binding](binding-submit)
-        1. [The `value` binding](binding-value)
-        1. [The `checked` binding](binding-checked)        
-        1. [The `options` and `selectedOptions` bindings](binding-options)
-        1. [The `uniqueName` binding](binding-uniqueName)
+        1. [The `click` binding](click-binding)
+        1. [The `submit` binding](submit-binding)
+        1. [The `value` binding](value-binding)
+        1. [The `checked` binding](checked-binding)
+        1. [The `options` and `selectedOptions` bindings](options-binding)
+        1. [The `uniqueName` binding](uniqueName-binding)
     1. Rendering *templates*
-        1. [The `template` binding](binding-template)
+        1. [The `template` binding](template-binding)
  1. More advanced techniques
     1. [Creating custom bindings](custom-bindings)
     1. [Creating custom controls](custom-controls)
