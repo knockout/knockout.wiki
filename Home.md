@@ -12,7 +12,7 @@ Contents
     1. [Working with observable arrays](observable-arrays)
  1. Using the built-in bindings
     1. Controlling elements' *text and appearance*
-        1. [[The `visible` binding|visible-binding]]
+        1. [[The <code>visible</code> binding|visible-binding]]
         1. [The `enable` and `disable` bindings](enable-binding)
         1. [The `text` binding](text-binding)
         1. [The `css` and `style` bindings](css-style-binding)
