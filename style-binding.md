@@ -25,10 +25,8 @@ This will set the element's `style.color` property to `red` whenever the `curren
  
    You can set multiple style values at once. For example, if your view model has a property called `isSevere`,
    
-   <pre>
-<div data-bind="style: { color: currentProfit() < 0 ? 'red' : 'black',
-                         fontWeight: isSevere() ? 'bold' : '' }">...</div>
-</pre>
+   <pre>&lt;div data-bind="style: { color: currentProfit() < 0 ? 'red' : 'black',
+                         	        fontWeight: isSevere() ? 'bold' : '' }">...&lt;/div></pre>
    
    If your parameter references an observable value, the binding will update the styles whenever the observable value changes. If the parameter doesn't reference an observable value, it will only set the styles once and will not update them later.
    
