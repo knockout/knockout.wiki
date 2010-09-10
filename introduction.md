@@ -15,7 +15,7 @@ Additional benefits:
 * **Works on any mainstream browser** (IE 6+, Firefox 2+, Chrome, Safari, others)
 * **Comprehensive suite of specifications** (developed BDD-style) means its correct functioning can easily be verified on new browsers and platforms
 
-Developers who've used Silverlight or WPF may recognize KO as an example of the MVVM pattern; developers more familiar with Ruby on Rails or other MVC technologies may see it as a real-time form of MVC with declarative syntax. In another sense, you can think of KO as a general way to make UIs for editing JSON data... whatever works for you :)
+Developers who've used Silverlight may recognize KO as an example of the MVVM pattern; developers more familiar with Ruby on Rails or other MVC technologies may see it as a real-time form of MVC with declarative syntax. In another sense, you can think of KO as a general way to make UIs for editing JSON data... whatever works for you :)
 
 ## OK, how do you use it?
 In short: define your data as a JavaScript model object, and then bind DOM elements and/or templates to it.
@@ -28,8 +28,9 @@ Consider a screen on which airline passengers can choose to purchase premium mea
 		{ mealName: 'Premium', description: 'Fresh bread with cheese', extraCost: 9.95 },
 		{ mealName: 'Deluxe', description: 'Caviar and vintage Dr Pepper', extraCost: 18.50 },
 	];
+	var viewModel = {}; // Ignore this for now - we'll use it later
 
-If we want to display these options in the UI, we can bind a drop-down list (i.e., an HTML `<select>` element) to it. For example,
+If we want to display these options in the UI, we can use KO's `data-bind` attribute to bind a drop-down list (i.e., an HTML `<select>` element) to it. For example,
 	
     <h3>Meal upgrades</h3>
     <p>Make your flight more bearable by selecting a meal to match your social and economic status.</p>
@@ -40,15 +41,21 @@ This will render as follows:
     							    
 [[images/introduction/working-dropdown.png|align=center]]
 
+Note that, since `data-bind` isn't native to HTML, you have to activate Knockout on your page before this will actually work. All this requires is adding a line of JavaScript as follows:
+
+    ko.applyBindings(document.body, viewModel); // This makes Knockout get to work
+    
+The `applyBindings` method is explained in more detail in the documentation about [[observables]].
+
 ### Responding to selections
 
-Next, define a simple data model to describe which item they've chosen:
+Next, populate `viewModel` to define a simple data model to describe which item the user has chosen:
 
     var viewModel = { 
     	chosenMeal: ko.observable(availableMeals[0])
     };
 
-Huh? What's `ko.observable`? It's a fundamental concept in KO. It's value that the UI can 'observe' and respond to changes on. Here, we're saying that the UI can observe a value representing the chosen meal, and that initially, it's set to the first `availableMeal` entry (i.e., the 'Standard' meal).
+Huh? What's a `ko.observable`? It's a fundamental concept in KO. It's variable that the UI can 'observe' and respond to changes on. Here, we're saying that the UI can observe a value representing the chosen meal, and that initially, it's set to the first `availableMeal` entry (i.e., the 'Standard' meal).
 
 Let's link `chosenMeal` to the drop-down list in the UI. Just update the `data-bind` attribute on the `<select>` element to say the element's `value` should read and write the `chosenMeal` model property:
 	
@@ -56,7 +63,7 @@ Let's link `chosenMeal` to the drop-down list in the UI. Just update the `data-b
 							    	optionsText: 'mealName',
 							    	value: chosenMeal"></select>
 	
-Technically that's now reading and writing the `chosenMeal` property, but we can't see it doing anything until we add more UI. Let's display the description and price of the chosen meal:
+Technically, whenever the user changes the value in the dropdown, it now updates the `chosenMeal` property on the view model, but we can't see that happening until we add more UI. Let's display the description and price of the chosen meal:
 
 	<p>
 		You've chosen: 
