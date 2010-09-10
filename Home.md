@@ -9,27 +9,27 @@ Contents
     1. [[Primer: How KO works and what benefits it brings|Introduction]]
     1. [[Downloading and referencing KO|Installation]]
     1. [[Creating view models, observables, and dependent observables|Observables]]
-    1. [Working with observable arrays](observable-arrays)
+    1. [[Working with observable arrays|observable-arrays]]
  1. Using the built-in bindings
     1. Controlling elements' *text and appearance*
         1. [[The <code>visible</code> binding|visible-binding]]
-        1. [The `enable` and `disable` bindings](enable-binding)
-        1. [The `text` binding](text-binding)
-        1. [The `css` and `style` bindings](css-style-binding)
+        1. [[The <code>enable</code> and <code>disable</code> bindings|enable-binding]]
+        1. [[The <code>text</code> binding|text-binding]]
+        1. [[The <code>css</code> and <code>style</code> bindings|css-style-binding]]
     1. Working with *form fields*
-        1. [The `click` binding](click-binding)
-        1. [The `submit` binding](submit-binding)
-        1. [The `value` binding](value-binding)
-        1. [The `checked` binding](checked-binding)
-        1. [The `options` and `selectedOptions` bindings](options-binding)
-        1. [The `uniqueName` binding](uniqueName-binding)
+        1. [[The <code>click</code> binding|click-binding]]
+        1. [[The <code>submit</code> binding|submit-binding]]
+        1. [[The <code>value</code> binding|value-binding]]
+        1. [[The <code>checked</code> binding|checked-binding]]
+        1. [[The <code>options</code> and <code>selectedOptions</code> bindings|options-binding]]
+        1. [[The <code>uniqueName</code> binding|uniqueName-binding]]
     1. Rendering *templates*
-        1. [The `template` binding](template-binding)
+        1. [[The <code>template</code> binding|template-binding]]
  1. More advanced techniques
-    1. [Creating custom bindings](custom-bindings)
-    1. [Creating custom controls](custom-controls)
+    1. [[Creating custom bindings|custom-bindings]]
+    1. [[Creating custom controls|custom-controls]]
  1. [[Browser Support|browser-support]]
- 1. [How to get help](getting-help)
+ 1. [[How to get help|getting-help]]
 
 Links to Tutorials and Examples
 ===============================
