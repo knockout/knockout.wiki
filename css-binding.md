@@ -15,6 +15,8 @@ If you don't want to apply a CSS class but instead want to assign a `style` attr
 	    viewModel.currentProfit(-50); // Causes the "profitWarning" class to be applied
     </script>
 
+This will apply the CSS class `profitWarning` whenever the `currentProfit` value dips below zero, and remove that class whenever it goes above zero.
+
 ### Parameters
 
  * Main parameter
