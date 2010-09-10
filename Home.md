@@ -12,13 +12,13 @@ Contents
     1. [[Working with observable arrays|observable-arrays]]
  1. Using the built-in bindings
     1. Controlling elements' *text and appearance*
-        1. [[The <code>visible</code> binding|visible-binding]]
-        1. [[The <code>enable</code> and <code>disable</code> bindings|enable-binding]]
+        1. [[The <code>visible</code> binding|visible-binding]]        
         1. [[The <code>text</code> binding|text-binding]]
         1. [[The <code>css</code> and <code>style</code> bindings|css-style-binding]]
-    1. Working with *form fields*
+    1. Working with *form fields*    
         1. [[The <code>click</code> binding|click-binding]]
         1. [[The <code>submit</code> binding|submit-binding]]
+        1. [[The <code>enable</code> and <code>disable</code> bindings|enable-binding]]        
         1. [[The <code>value</code> binding|value-binding]]
         1. [[The <code>checked</code> binding|checked-binding]]
         1. [[The <code>options</code> and <code>selectedOptions</code> bindings|options-binding]]
