@@ -19,7 +19,8 @@ Contents
     1. Working with *form fields*    
         1. [[The <code>click</code> binding|click-binding]]
         1. [[The <code>submit</code> binding|submit-binding]]
-        1. [[The <code>enable</code> and <code>disable</code> bindings|enable-binding]]        
+        1. [[The <code>enable</code> bindings|enable-binding]]        
+        1. [[The <code>disable</code> bindings|disable-binding]]        
         1. [[The <code>value</code> binding|value-binding]]
         1. [[The <code>checked</code> binding|checked-binding]]
         1. [[The <code>options</code> and <code>selectedOptions</code> bindings|options-binding]]
