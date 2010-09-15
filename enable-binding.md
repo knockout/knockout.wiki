@@ -18,7 +18,7 @@ The `enable` binding causes the associated DOM element to be enabled only when t
         };
     </script>
 
-In this example, the "Your cellphone number" text box will initially be disabled. It will be enabled only when the user check the box labelled "I have a cellphone".
+In this example, the "Your cellphone number" text box will initially be disabled. It will be enabled only when the user checks the box labelled "I have a cellphone".
 
 ### Parameters
 
