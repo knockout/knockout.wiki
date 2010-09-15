@@ -1,6 +1,8 @@
 ### Purpose
 The `click` binding adds an event handler so that your chosen JavaScript function will be invoked when the associated DOM element is clicked. This is most commonly used with elements like `button`, `input`, and `a`, but actually works with any visible DOM element.
 
+Knockout will also prevent the click event from taking any default action. This means that if you use the `click` binding on an `a` tag (a link), for example, the browser will only call your handler function and will *not* navigate to the link's `href`. This is a useful default because when you use the `click` binding, it's because you're trying to add alternative behavior and don't want default behaviors to interfere.
+
 ### Example
     <div>
         You've clicked <span data-bind="text: numberOfClicks"></span> times
