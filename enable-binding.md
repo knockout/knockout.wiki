@@ -8,7 +8,7 @@ The `enable` binding causes the associated DOM element to be enabled only when t
     </p>
     <p>
         Your cellphone number:
-        <input type='text' data-bind="value: cellphoneNumber, enable: hasCellphone">
+        <input type='text' data-bind="value: cellphoneNumber, enable: hasCellphone" />
     </p>
     
     <script type="text/javascript">
