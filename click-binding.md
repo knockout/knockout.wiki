@@ -1,7 +1,7 @@
 ### Purpose
 The `click` binding adds an event handler so that your chosen JavaScript function will be invoked when the associated DOM element is clicked. This is most commonly used with elements like `button`, `input`, and `a`, but actually works with any visible DOM element.
 
-Knockout will also prevent the click event from taking any default action. This means that if you use the `click` binding on an `a` tag (a link), for example, the browser will only call your handler function and will *not* navigate to the link's `href`. This is a useful default because when you use the `click` binding, it's because you're trying to add alternative behavior and don't want default behaviors to interfere.
+Knockout will also prevent the click event from taking any default action. This means that if you use the `click` binding on an `a` tag (a link), for example, the browser will only call your handler function and will *not* navigate to the link's `href`. This is a useful default because when you use the `click` binding, it's because you're trying to add alternative behavior and don't want link navigation to interfere.
 
 ### Example
     <div>
@@ -60,13 +60,10 @@ If you want `this` to refer to some other object (usually because you're calling
          <button data-bind="click: someObject.someFunction.bind(someObject)">`
              Click me
          </button> 
-<blockquote>
-If you're a C# or Java developer, you might wonder why it's necessary to <code>bind</code> the function to a particular object, especially when you're already referencing it as <code>someObject.someFunction</code>. The reason is that, in JavaScript, functions themselves aren't part of classes - they're standalone objects in their own right. More than one object might hold a reference to the exact same <code>someFunction</code> function object, so when that function object is invoked, which object gets to be <code>this</code>? The runtime doesn't know unless you bind the function object to a specified object. KO by default sets it to be your view model, but you can override that using <code>bind</code>.
-</blockquote>
 
-<blockquote>
-There's no requirement to use <code>bind</code> if you use the function literal syntax as in option 1, because the JavaScript code <code>someObject.someFunction()</code> means "invoke <code>someFunction</code>, setting <code>this</code> to be <code>someObject</code>".
-</blockquote>
+If you're a C# or Java developer, you might wonder why with option 2 it's necessary to `bind` the function to a particular object, especially when you're already referencing it as `someObject.someFunction`. The reason is that, in JavaScript, functions themselves aren't part of classes - they're standalone objects in their own right. More than one object might hold a reference to the exact same `someFunction` function object, so when that function object is invoked, which object gets to be `this`? The runtime doesn't know unless you bind the function object to a specified object. KO by default sets it to be your view model, but you can override that using `bind`.
+
+There's no requirement to use `bind` if you use the function literal syntax as in option 1, because the JavaScript code `someObject.someFunction()` means "invoke `someFunction`, setting `this` to be `someObject`".
 
 ### Dependencies
 
