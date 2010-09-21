@@ -1,7 +1,7 @@
 ### Purpose
 The `submit` binding adds an event handler so that your chosen JavaScript function will be invoked when the associated DOM element is submitted. Typically you will only want to use this on `form` elements.
 
-When you use the `submit` binding on a form, Knockout will prevent the browser's default submit action for that form. In other words, the browser will call your handler function but will *not* submit the form to the server. This is a useful default because when you use the `submit` binding, it's because you're trying to add alternative behavior and don't want form submission to interfere.
+When you use the `submit` binding on a form, Knockout will prevent the browser's default submit action for that form. In other words, the browser will call your handler function but will *not* submit the form to the server. This is a useful default because when you use the `submit` binding, it's normally because you're using the form as an interface to your view model, not as a regular HTML form. If you *do* want to let the form submit like a normal HTML form, just return `true` from your `submit` handler.
 
 ### Example
     <form data-bind="submit: doSomething">
@@ -37,7 +37,7 @@ Instead of using `submit` on the form, you *could* use `click` on the submit but
 
    * None
 
-### Notes:
+### Notes
 
 For information about how to pass additional parameters to your submit handler function, or how to control the `this` handle when invoking functions that aren't on your view model, see the notes relating to the [[click binding|click-binding]]. All the notes on that page apply to `submit` handlers too.
 

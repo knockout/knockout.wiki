@@ -1,8 +1,6 @@
 ### Purpose
 The `click` binding adds an event handler so that your chosen JavaScript function will be invoked when the associated DOM element is clicked. This is most commonly used with elements like `button`, `input`, and `a`, but actually works with any visible DOM element.
 
-Knockout will also prevent the click event from taking any default action. This means that if you use the `click` binding on an `a` tag (a link), for example, the browser will only call your handler function and will *not* navigate to the link's `href`. This is a useful default because when you use the `click` binding, it's because you're trying to add alternative behavior and don't want link navigation to interfere.
-
 ### Example
     <div>
         You've clicked <span data-bind="text: numberOfClicks"></span> times
@@ -45,7 +43,13 @@ The easiest way to pass parameters is to wrap up the handler in a function liter
 
 Now, KO will call your function literal without passing any parameters (because it doesn't have any parameters to pass to you...), and then your function literal will call `viewModel.myFunction()`, passing parameters `'param1'` and `'param2'`.
 
-### Note 2: Controlling the `this` handle
+### Note 2: Allowing the default click action
+
+By default, Knockout will prevent the click event from taking any default action. This means that if you use the `click` binding on an `a` tag (a link), for example, the browser will only call your handler function and will *not* navigate to the link's `href`. This is a useful default because when you use the `click` binding, it's normally because you're using the link as part of a UI that manipulates your view model, not as a regular hyperlink to another web page.
+
+However, if you *do* want to let the default click action proceed, just return `true` from your `click` handler function. 
+
+### Note 3: Controlling the `this` handle
 
 *Beginners may wish to ignore this section, as it's rarely something you'll need to care about. Advanced KO users may want to know about it, though.*
 
