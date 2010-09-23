@@ -61,9 +61,10 @@ If you want `this` to refer to some other object (usually because you're calling
 
 2. If you don't use the function literal syntax but instead simply reference a function object directly, as in the `incrementClickCount` example at the top of this page, you can use `bind` to make the callback set `this` to any object of your choice. For example
 <div></div>
-         <button data-bind="click: someObject.someFunction.bind(someObject)">`
+         <button data-bind="click: someObject.someFunction.bind(someObject)">
              Click me
          </button> 
+<div></div>
 
 If you're a C# or Java developer, you might wonder why with option 2 it's necessary to `bind` the function to a particular object, especially when you're already referencing it as `someObject.someFunction`. The reason is that, in JavaScript, functions themselves aren't part of classes - they're standalone objects in their own right. More than one object might hold a reference to the exact same `someFunction` function object, so when that function object is invoked, which object gets to be `this`? The runtime doesn't know unless you bind the function object to a specified object. KO by default sets it to be your view model, but you can override that using `bind`.
 
