@@ -21,9 +21,9 @@ Note: For text boxes, drop-down lists, and all non-checkable form controls, use 
     <p>Send me spam: <input type="checkbox" data-bind="checked: wantsSpam" /></p>
     <div data-bind="visible: wantsSpam">
     	Preferred flavor of spam:
-    	<div><input type="radio" name="spamChoices" value="cherry" data-bind="checked: spamFlavor" /> Cherry</div>
-    	<div><input type="radio" name="spamChoices" value="almond" data-bind="checked: spamFlavor" /> Almond</div>
-    	<div><input type="radio" name="spamChoices" value="msg" data-bind="checked: spamFlavor" /> Monosodium Glutamate</div>
+    	<div><input type="radio" name="flavorGroup" value="cherry" data-bind="checked: spamFlavor" /> Cherry</div>
+    	<div><input type="radio" name="flavorGroup" value="almond" data-bind="checked: spamFlavor" /> Almond</div>
+    	<div><input type="radio" name="flavorGroup" value="msg" data-bind="checked: spamFlavor" /> Monosodium Glutamate</div>
     </div>
     
     <script type="text/javascript">
@@ -33,7 +33,7 @@ Note: For text boxes, drop-down lists, and all non-checkable form controls, use 
 	    };
 	    
 	    // ... then later ...
-	    viewModel.spamFlavor('msg'); // Now only Monosodium Glutamate is checked
+	    viewModel.spamFlavor("msg"); // Now only Monosodium Glutamate is checked
     </script>
 
 ### Parameters
@@ -42,15 +42,15 @@ Note: For text boxes, drop-down lists, and all non-checkable form controls, use 
    
    KO sets the element's checked state to match your parameter value. Any previous checked state will be overwritten. The way your parameter is interpreted depends on what type of element you're binding to:
    
-   * For **checkboxes**, KO will set the element to be *checked* when the parameter value is **true**, and **unchecked** when it is **false**. If the value isn't actually boolean, it will be interpreted loosely. This means that nonzero numbers and non-`null` objects and non-empty strings will all be interpreted as `true`, whereas zero, `null`, `undefined`, and empty strings will be interpreted as `false`.
+   * For **checkboxes**, KO will set the element to be *checked* when the parameter value is `true`, and *unchecked* when it is `false`. If you give a value that isn't actually boolean, it will be interpreted loosely. This means that nonzero numbers and non-`null` objects and non-empty strings will all be interpreted as `true`, whereas zero, `null`, `undefined`, and empty strings will be interpreted as `false`.
    
      When the user checks or uncheckes the checkbox, KO will set your model property to `true` or `false` accordingly.
    
-   * For **radio buttons**, KO will set the element to be *checked* if and only if the parameter value equals the radio button node's `value` attribute. So, your parameter value should be a string.
+   * For **radio buttons**, KO will set the element to be *checked* if and only if the parameter value equals the radio button node's `value` attribute. So, your parameter value should be a string. In the previous example, the radio button with `value="almond"` was checked only when the view model's `spamFlavor` property was equal to `"almond"`.
    
-     When the user changes which radio button is selected, KO will set your model property to equal the `value` attribute of the selected radio button.
+     When the user changes which radio button is selected, KO will set your model property to equal the `value` attribute of the selected radio button. In the preceding example, clicking on the radio button with `value="cherry"` would set `viewModel.spamFlavor` to be `"cherry"`.
      
-     Of course, this is most useful when you have multiple radio button elements bound to a single model property. To ensure that only *one* of those radio buttons can be checked at any one time, you should set all their `name` attributes to an arbitrary common value (e.g., the value `spamChoices` in the preceding example) - doing this puts them into a group where only one can be selected.
+     Of course, this is most useful when you have multiple radio button elements bound to a single model property. To ensure that only *one* of those radio buttons can be checked at any one time, you should set all their `name` attributes to an arbitrary common value (e.g., the value `flavorGroup` in the preceding example) - doing this puts them into a group where only one can be selected.
    
    If your parameter is an observable value, the binding will update the element's checked state whenever the value changes. If the parameter isn't observable, it will only set the element's checked state once and will not update it again later.   
       
