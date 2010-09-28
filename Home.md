@@ -23,7 +23,7 @@ Contents
         1. [[The <code>disable</code> bindings|disable-binding]]        
         1. [[The <code>value</code> binding|value-binding]]
         1. [[The <code>checked</code> binding|checked-binding]]
-        1. [[The <code>options</code> bindings|options-binding]]
+        1. [[The <code>options</code> binding|options-binding]]
         1. [[The <code>selectedOptions</code> binding|selectedOptions-binding]]
         1. [[The <code>uniqueName</code> binding|uniqueName-binding]]
     1. Rendering *templates*
