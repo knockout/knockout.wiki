@@ -37,7 +37,7 @@ The `data-bind` attribute isn't native to HTML, though it is perfectly OK (it's 
 
 To activate Knockout, add the following line to a `<script>` block:
 	
-	ko.applyBindings(document.body, myViewModel);
+	ko.applyBindings(myViewModel);
 	
 You can either put the script block at the bottom of your HTML document, or you can put it at the top and wrap the contents in a DOM-ready handler such as [jQuery's `$` function](http://api.jquery.com/jQuery/#jQuery3).
 
@@ -47,11 +47,13 @@ That does it! Now, your view will display as if you'd written the following HTML
 
 In case you're wondering what the parameters to `ko.applyBindings` do,
 
-* The first parameter defines which part of the document we want to search for `data-bind` attributes. In this case, we're saying `document.body`, meaning 'everything'. You could restrict the activation to a smaller region if you want to have multiple view models, each associated with different regions.
+* The first parameter says what view model object you want to use with the declarative bindings it activates
 
-* The second parameter says what view model object you want to use with the declarative bindings it activates
+* Optionally, you can pass a second parameter to define which part of the document you want to search for `data-bind` attributes. For example, `ko.applyBindings(myViewModel, document.getElementById('someElementId'))`. This restricts the activation to the element with ID `someElementId` and its descendants, which is useful if you want to have multiple view models and associate each with a different region of the page.
 
 Pretty simple, really.
+
+**Important** - this documentation refers to Knockout version 1.1.0pre. If you're using an older version of Knockout, e.g., 1.0.5, you need to pass parameters to `ko.applyBindings` in the opposite order, e.g., `ko.applyBindings(document.body, myViewModel)`.
 
 # Observables
 
