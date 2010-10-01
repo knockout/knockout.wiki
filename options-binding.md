@@ -95,4 +95,4 @@ That's because the `options` binding tries to be independent of the `value` bind
 
 ### Dependencies
 
-None, other than the core Knockout library.
+None, other than the core Knockout library. 
