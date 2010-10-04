@@ -86,6 +86,10 @@ Note: For a multi-select list, to set which of the options are selected, or to r
      Similar to `optionsText`, you can also pass an additional parameter called `optionsValue` to specify which of the objects' properties should be used to set the `value` attribute on the `<option>` elements that KO generates. 
      	
      Typically you'd only want to do this as a way of ensuring that KO can correctly retain selection when you update the set of available options. For example, if you're repeatedly getting a list of "car" objects via Ajax calls and want to ensure that the selected car is preserved, you might need to set `optionsValue` to `"carId"` or whatever unique identifier each "car" object has, otherwise KO won't necessarily know which of the previous "car" objects corresponds to which of the new ones.
+     
+   * `selectedOptions`
+   
+     For a multi-select list, you can read and write the selection state using `selectedOptions`. Technically this is a separate binding, so it has [[its own documentation|selectedOptions-binding]].
 
 ### Note: Selection is preserved when setting/changing options
 
