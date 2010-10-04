@@ -1,5 +1,5 @@
 ### Purpose
-The `uniqueName` binding ensure that the associated DOM element has a nonempty `name` attribute. If the DOM element did not have a `name` attribute, this binding gives it one and sets it to some unique string value.
+The `uniqueName` binding ensures that the associated DOM element has a nonempty `name` attribute. If the DOM element did not have a `name` attribute, this binding gives it one and sets it to some unique string value.
 
 You won't need to use this often. It's only useful in a few rare cases, e.g.:
 
