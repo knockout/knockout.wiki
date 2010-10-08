@@ -58,7 +58,7 @@ For more details about these `observableArray` functions, see the equivalent doc
 
 `observableArray` adds some more useful methods that aren't found on JavaScript arrays by default:
 
- * `myObservableArray.remove('Boris')` removes all values that equal `'Boris'` and returns them as an array
+ * `myObservableArray.remove(someItem)` removes all values that equal `someItem` and returns them as an array
  * `myObservableArray.remove(function(item) { return item.age < 18 })` removes all values whose `age` property is less than 18, and returns them as an array
  * `myObservableArray.removeAll(['Chad', 132, undefined])` removes all values that equal `'Chad'`, `123`, or `undefined` and returns them as an array
 
