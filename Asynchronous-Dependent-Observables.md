@@ -28,3 +28,16 @@ ko.dependentObservable(function() {
 
 The reason why the `$.ajax` call is wrapped inside a `ko.dependentObservable` is to ensure the request will be issued not just once when this code first runs, but also re-issued each time any query parameter changes. Automatic dependency tracking will detect the dependencies on `pageIndex`, `sortColumn`, and `sortDirection` and force re-evaluation when they change.
 
+This technique works fine, but if you're doing it a lot, wouldn't it be nicer to eliminate the separate `queryResults` observable and just emit the output directly from your dependent observable somehow? Yes, and here's how...
+
+## Dependent Observables that return deferred results
+
+A common mechanism for handling asynchronous operations is to have some object that represents the operation in progress: 
+
+* .NET developers may be familiar with the [Task Parallel Library](http://msdn.microsoft.com/en-us/library/dd460717.aspx) and [Task<T>](http://msdn.microsoft.com/en-us/library/dd321424.aspx)
+* Ruby developers may know about [EventMachine](http://rubyeventmachine.com/) and its [Deferrables](http://eventmachine.rubyforge.org/EventMachine/Deferrable.html)
+* If you use jQuery, you might know about its [$.Deferred](http://api.jquery.com/category/deferred-object/) objects
+
+What `Task<T>`, `Deferrable`, and `$.Deferred` all have in common is that they represent the _present-or-future_ availability of some result value. They all give you a way to add a callback so you'll be notified when the result becomes available (or you'll be called back immediately if the result is already available).
+
+So, what if your dependent observable was to return a `$.Deferred` object to represent an Ajax request that it issued? 
