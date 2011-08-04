@@ -71,6 +71,54 @@ this.queryResults = asyncDependentObservable(function() {
 }, this);
 ```
 
-You can then bind `queryResults` to your DOM elements in the usual way.
+You can then bind `queryResults` to your DOM elements in the usual way. **Try it out - here's a [live example on jsFiddle.net](http://jsfiddle.net/8Pzuj/)**
 
-**Try it out - here's a [live example on jsFiddle.net](http://jsfiddle.net/8Pzuj/)**
+## A more sophisticated implementation
+
+What you've just seen may be perfectly sufficient in many cases, but you might want to add more functionality. For example,
+
+* Gracefully handling result values that are either asynchronous (e.g., `$.Deferred`), synchronous (regular JavaScript objects), or just null
+* Coping with out-of-order responses - ensuring that your dependent observable's value only ever represents the most-recently-requested data, even if the Ajax requests complete in a different order
+* Exposing an `inProgress` sub-property so you can display a "loading" indicator in your UI
+
+Here's a more sophisticated implementation that handles all of these things:
+
+```javascript
+function asyncDependentObservable(evaluator, owner) {
+    var result = ko.observable(), currentDeferred;
+    result.inProgress = ko.observable(false); // Track whether we're waiting for a result
+    
+    ko.dependentObservable(function() {
+        // Abort any in-flight evaluation to ensure we only notify with the latest value
+        if (currentDeferred) { currentDeferred.reject(); }
+        
+        var evaluatorResult = evaluator.call(owner);
+        // Cope with both asynchronous and synchronous values
+        if (evaluatorResult && (typeof evaluatorResult.done == "function")) { // Async
+            result.inProgress(true);
+            currentDeferred = $.Deferred().done(function(data) {
+                result.inProgress(false);
+                result(data);
+            });
+            evaluatorResult.done(currentDeferred.resolve);
+        } else // Sync
+            result(evaluatorResult);
+    });
+    
+    return result;
+}
+```
+
+**Try it out - here's a [live example on jsFiddle.net](http://jsfiddle.net/uv5AG/)**
+
+## Future possibilities
+
+With Knockout 1.3, it will be possible to express this kind of facility as an "extender", so you could turn any dependent observable into a `$.Deferred`-aware one like this:
+
+```javascript
+this.someData = ko.dependentObservable(function() { /* ... */ }, this).extend({ async: true });
+```
+
+When KO 1.3 is released, this page will be updated to show that technique.
+
+Alternatively, if the community would find it useful, we could consider enhancing all `ko.dependentObservable`s so they are natively aware of `$.Deferred` result types and automatically expose such results asynchronously.
