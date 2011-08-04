@@ -2,7 +2,7 @@ This _Recipes Wiki_ is a collection of tips for using Knockout in a range of com
 
 ### Contents (note: writing in progress)
 
-* Asynchronous dependent observables - great for creating dependent observables whose values come from Ajax requests
+* [[Asynchronous dependent observables][asyncDependentObservables]] - great for creating dependent observables whose values come from Ajax requests
 * Dirty tracking - a way of keeping track of whether or not the user has modified some data structure
 
 ### Contributions
