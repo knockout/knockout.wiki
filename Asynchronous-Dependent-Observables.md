@@ -72,3 +72,5 @@ this.queryResults = asyncDependentObservable(function() {
 ```
 
 You can then bind `queryResults` to your DOM elements in the usual way.
+
+**Try it out - here's a [live example on jsFiddle.net](http://jsfiddle.net/8Pzuj/)**
