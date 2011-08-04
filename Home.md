@@ -6,7 +6,7 @@
 * [Examples](http://knockoutjs.com/examples/)
 * [20-minute "Getting Started" video](http://channel9.msdn.com/Events/MIX/MIX11/FRM08)
 
-## Learning more
+## Going deeper
 
 * [Forum](http://groups.google.com/group/knockoutjs)
-* [[Recipes wiki]]
+* [[Recipes wiki]] - discover and share handy techniques for using Knockout in common scenarios
