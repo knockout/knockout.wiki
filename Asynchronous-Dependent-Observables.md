@@ -110,7 +110,6 @@ function asyncDependentObservable(evaluator, owner) {
 ```
 
 **Try it out - here's a [live example on jsFiddle.net](http://jsfiddle.net/uv5AG/)**
-<iframe style="width: 100%; height: 300px" src="http://jsfiddle.net/uv5AG/embedded/"></iframe>
 
 ## Future possibilities
 
