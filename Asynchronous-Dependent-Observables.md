@@ -2,7 +2,7 @@ Dependent observables have to return a value synchronously. But what if you want
 
 For example, you might have a set of observables to represent query parameters, e.g.,
 
-    this.page = ko.observable(0);
+    this.pageIndex = ko.observable(0);
     this.sortColumn = ko.observable("lastName");
     this.sortOrder = ko.observable("asc");
 
@@ -14,13 +14,13 @@ The traditional way to capture an asynchronous result is to set up a further obs
 
     this.queryResults = ko.observable();
     ko.dependentObservable(function() {
-        // Whenever "page", "sortColumn", or "sortDirection" change, this function will re-run and issue
+        // Whenever "pageIndex", "sortColumn", or "sortDirection" change, this function will re-run and issue
         // an Ajax request. When the Ajax request completes, assign the resulting value to "queryResults"
         $.ajax("someUrl", {
-            data: { pageIndex: this.page, sortBy: this.sortColumn, sortDirection: this.sortOrder },
+            data: { pageNum: this.pageIndex, sortBy: this.sortColumn, sortDirection: this.sortOrder },
             success: this.queryResults
         });
     }, this);
 
-The reason why the `$.ajax` call is wrapped inside a `ko.dependentObservable` is to ensure the request will be issued not just once when this code first runs, but also re-issued each time any query parameter changes. Automatic dependency tracking will detect the dependencies on `page`, `sortColumn`, and `sortDirection` and force re-evaluation when they change.
+The reason why the `$.ajax` call is wrapped inside a `ko.dependentObservable` is to ensure the request will be issued not just once when this code first runs, but also re-issued each time any query parameter changes. Automatic dependency tracking will detect the dependencies on `pageIndex`, `sortColumn`, and `sortDirection` and force re-evaluation when they change.
 
