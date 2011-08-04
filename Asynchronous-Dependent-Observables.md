@@ -40,4 +40,35 @@ A common mechanism for handling asynchronous operations is to have some object t
 
 What `Task<T>`, `Deferrable`, and `$.Deferred` all have in common is that they represent the _present-or-future_ availability of some result value. They all give you a way to add a callback so you'll be notified when the result becomes available (or you'll be called back immediately if the result is already available).
 
-So, what if your dependent observable was to return a `$.Deferred` object to represent an Ajax request that it issued? 
+So, what if your dependent observable was to return a `$.Deferred` object to represent an Ajax request that it issued? That technique would almost completely handle our requirements here. 
+
+The one thing that technique _wouldn't_ handle, though, is letting you easily use regular bindings to display the result, because regular bindings don't understand `$.Deferred` values. To solve this, you can create a standard wrapper around a dependent observable that captures the output for any `$.Deferred` value and transfers it onto some other, normal observable, so you can apply bindings to that other observable in the normal way.
+
+Here's a simple implementation:
+
+```javascript
+function asyncDependentObservable(evaluator, owner) {
+    var result = ko.observable();
+    
+    ko.dependentObservable(function() {
+        // Get the $.Deferred value, and then set up a callback so that when it's done,
+        // the output is transferred onto our "result" observable
+        evaluator.call(owner).done(result);
+    });
+    
+    return result;
+}
+```
+
+You can then use this, `asyncDependentObservable`, in place of a regular dependent observable, and its result will appear asynchronously after any of its dependencies change. For example,
+
+```javascript
+this.queryResults = asyncDependentObservable(function() {
+    // Whenever "pageIndex", "sortColumn", or "sortDirection" change, this function will re-run
+    return $.ajax("someUrl", {
+        data: { pageNum: this.pageIndex, sortBy: this.sortColumn, sortDirection: this.sortOrder }
+    });
+}, this);
+```
+
+You can then bind `queryResults` to your DOM elements in the usual way.
