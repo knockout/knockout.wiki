@@ -9,4 +9,4 @@
 ## Going deeper
 
 * [Forum](http://groups.google.com/group/knockoutjs)
-* [[Recipes wiki]] - discover and share handy techniques for using Knockout in common scenarios
+* [[Recipes]] - discover and share handy techniques for using Knockout in common scenarios
