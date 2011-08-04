@@ -34,7 +34,7 @@ This technique works fine, but if you're doing it a lot, wouldn't it be nicer to
 
 A common mechanism for handling asynchronous operations is to have some object that represents the operation in progress: 
 
-* .NET developers may be familiar with the [Task Parallel Library](http://msdn.microsoft.com/en-us/library/dd460717.aspx) and [Task<T>](http://msdn.microsoft.com/en-us/library/dd321424.aspx)
+* .NET developers may be familiar with the [Task Parallel Library](http://msdn.microsoft.com/en-us/library/dd460717.aspx) and [Task&lt;T&gt;](http://msdn.microsoft.com/en-us/library/dd321424.aspx)
 * Ruby developers may know about [EventMachine](http://rubyeventmachine.com/) and its [Deferrables](http://eventmachine.rubyforge.org/EventMachine/Deferrable.html)
 * If you use jQuery, you might know about its [$.Deferred](http://api.jquery.com/category/deferred-object/) objects
 
