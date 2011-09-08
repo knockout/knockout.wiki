@@ -10,4 +10,4 @@
 
 * [Forum](http://groups.google.com/group/knockoutjs)
 * [[Recipes]] - discover and share handy techniques for using Knockout in common scenarios
-* [Plugins](Plugins) - Additions and extensions to Knockout.
+* [[Plugins]] - Plugins and enhancements for Knockout.
