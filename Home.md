@@ -9,5 +9,5 @@
 ## Going deeper
 
 * [Forum](http://groups.google.com/group/knockoutjs)
-* [[Recipes]] - discover and share handy techniques for using Knockout in common scenarios
+* [[Recipes]] - Discover and share handy techniques for using Knockout in common scenarios
 * [[Plugins]] - Plugins and enhancements for Knockout
