@@ -2,5 +2,9 @@
 * [[Bindings - tinyMCE]]
 * [[Bindings - jqueryui widgets]]
 
+## Other Repositories:
 [thelinuxlich / knockout_bindings](https://github.com/thelinuxlich /knockout_bindings)
 Some Knockout bindings for jQueryUI, jQuery Validation plugin and jQuery mask plugin
+
+[madcapnmckay/Knockout-UI](https://github.com/madcapnmckay/Knockout-UI)
+Knockout UI is a collection of UI components based on Knockout and JQuery UI.
