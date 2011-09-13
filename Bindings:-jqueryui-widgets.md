@@ -3,6 +3,7 @@ http://jsfiddle.net/medmunds/4Xjtq/
 
 ### Code
 https://gist.github.com/889400
+
 ```javascript
 // knockout-jquery-ui-widget.js
 // Copyright (c) 2011, Planapple, Inc.
