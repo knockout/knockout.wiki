@@ -1,6 +1,7 @@
 ## List of Bindings
 * [[Bindings - tinyMCE]]
 * [[Bindings - jqueryui widgets]]
+* [[Bindings - contenteditable]]
 
 ## Other Repositories:
 [thelinuxlich / knockout_bindings](https://github.com/thelinuxlich /knockout_bindings)
