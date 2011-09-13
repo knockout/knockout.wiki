@@ -5,3 +5,5 @@ Here is a list of known plugins and enhancements for Knockout. Note that these a
 * [knockout.namespaces](https://github.com/hunterloftis/knockout.namespaces) - Multiple KnockoutJS ViewModels (separated by namespaces). Compatible with the global namespace as well (standard global 'data-bind' ViewModel).
 * [Knockout.js-External-Template-Engine](https://github.com/ifandelse/Knockout.js-External-Template-Engine) - he Knockout.js External Template Engine extends the original Knockout.js jQuery template engine to allow you to load external templates.
 * [Knockout.model plugin](https://github.com/thelinuxlich/knockout.model) - A base model for Knockout.js entities, also see [discussion](groups.google.com/group/knockoutjs/browse_thread/thread/ebd8b2f2cc4fff72/80b67d7d4602c17d).
+* [Knockout.live plugin](https://github.com/thelinuxlich/knockout.live.plugin) - A Knockout plugin that syncs observable variables between all clients automatically.
+* [Knockout.underscore plugin](https://github.com/thelinuxlich/knockout.live.plugin) - Adds Underscore methods to Knockout Observable Array.
