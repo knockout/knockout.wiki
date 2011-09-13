@@ -1,2 +1,2 @@
 ## List of Bindings
-* [[Bindings tinyMCE]]
+* [[Bindings - tinyMCE]]
