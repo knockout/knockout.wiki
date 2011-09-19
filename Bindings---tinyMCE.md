@@ -5,8 +5,10 @@ http://jsfiddle.net/rniemeyer/na9hD/
 ```javascript
 ko.bindingHandlers.tinymce = {
     init: function (element, valueAccessor, allBindingsAccessor, context) {
-        var options = allBindingsAccessor().tinymceOptions || {};
+        var options    = allBindingsAccessor().tinymceOptions || {};
         var modelValue = valueAccessor();
+        var value      = ko.utils.unwrapObservable(valueAccessor());
+        var el         = $(element)
 
         //handle edits made in the editor
         options.setup = function (ed) {
@@ -17,26 +19,33 @@ ko.bindingHandlers.tinymce = {
             });
         };
 
-        //handle destroying an editor (based on what jQuery plugin does)
+        //handle destroying an editor 
         ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-            $(element).parent().find("span.mceEditor,div.mceEditor").each(function (i, node) {
-                var ed = tinyMCE.get(node.id.replace(/_parent$/, ""));
-                if (ed) {
-                    ed.remove();
-                }
-            });
+            setTimeout(function(){$(element).tinymce().remove()}, 0)
         });
 
         //$(element).tinymce(options);
         setTimeout(function() { $(element).tinymce(options); }, 0);
+        el.html(value);
 
     },
     update: function (element, valueAccessor, allBindingsAccessor, context) {
-        //handle programmatic updates to the observable
+        var el = $(element)
         var value = ko.utils.unwrapObservable(valueAccessor());
-        $(element).html(value);
+        var id = el.attr('id')
+        //
+        //handle programmatic updates to the observable
+        // also makes sure it doesn't update it if it's the same. 
+        // otherwise, it will reload the instance, causing the cursor to jump.
+        if (id !== 'undefined' ){
+            var content = tinyMCE.getInstanceById(id).getContent({format: 'raw'})
+            if (content !== value) {
+                el.html(value);
+            }
+        }
     }
 };
+
 ```
 
-Created by Ryan Niemeyer
+Initial version by Ryan Niemeyer. Updated by Scott Messinger
