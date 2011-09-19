@@ -7,11 +7,11 @@ I love Knockout.  It’s changed the way I think about web design permanently.  
 ***
 ### Dependencies
 For this to work, you will need several pieces in your project.  
-•	Jquery – version 1.6.3
-•	Jquery Tmp – version 1.0.0 pre
-•	Knockout – version 1.3beta
-•	Knockout Mapping Plugin
-•	Jquery Tablesorter Plugin (optional)
+* Jquery – version 1.6.3
+* Jquery Tmp – version 1.0.0 pre
+* Knockout – version 1.3beta
+* Knockout Mapping Plugin
+* Jquery Tablesorter Plugin (optional)
 
 These script files need to be included in the order shown above.
 
