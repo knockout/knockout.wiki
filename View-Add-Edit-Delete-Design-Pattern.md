@@ -30,3 +30,36 @@ I tend to work on data sets that are manageable in size.  I’m talking <1000 re
 6. The record editor has a CANCEL feature that allows the user to make changes on the form, but upon cancel see no changes in the grid.
 7. Clicking SAVE in the editor results in the record being submitted to the server, the editor hidden, and the grid refreshed to contain the new/updated information.
 This design pattern is everywhere in my applications, so I’ve taken a lot of time to narrow down the most relevant bits.  Of course, there are other considerations like conditional select controls and form validation, but these 7 items are the non-negotiable pieces IMHO.
+
+
+### 1. Grid of Records
+
+First, we need a way to fetch our data from the server.  I am leaving out that portion of the process.  I’ll leave it to you to work out a method to get and compile valid JSON results for a collection of objects.  I’m just going to show you how I fetch them in my view model.
+I’ve created a little re-usable script to fetch JSON data and return it as a javascript object.  As with most of my Javascript, I like to store re-usable code in its own namespace. 
+`myUtes.AjaxtoJSON = function (params) 
+    var param = new Object();
+    param.serviceName = params.serviceName;
+    param.methodName = params.methodName;
+    param.zeroValue = params.zeroValue;
+    param.serviceData = params.serviceData;
+    param.async = params.async || false;
+
+    var result;
+
+    $.ajax({
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        url: myUtes.getRootUrl() + "Webservices/" + param.serviceName + ".asmx/" + param.methodName,
+        data: JSON.stringify(param.serviceData),
+        async: param.async,
+        dataType: "json",
+        success: function (data, textResponse) {
+            result = $.parseJSON(data.d);
+            if (param.zeroValue) {
+                result.unshift(param.zeroValue);
+            }
+        }
+    });
+    return result;
+
+`
