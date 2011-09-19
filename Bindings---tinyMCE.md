@@ -1,5 +1,5 @@
 ## Demonstration
-http://jsfiddle.net/rniemeyer/na9hD/
+http://jsfiddle.net/scottmessinger/yJ5GV/2/
 
 ## Code
 ```javascript
