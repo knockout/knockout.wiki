@@ -461,7 +461,147 @@ With that, I think we are ready for the HTML portion of our editor.
                         <input type="text" class="required" name="Email" data-bound="value: Email" />
                     </li>
                     <li>
+                        <label>Address</label>
+                        <input type="text" class="required" name="Address1" data-bound="value: Address1" />
+                    </li>
+                    <li>
+                        <label>City</label>
+                        <input type="text" class="required" name="City" data-bound="value: City" />
+                    </li>
+                    <li>
+                        <label>State</label>
+                        <input type="text" class="required" name="State" data-bound="value: State" />
+                    </li>
+                    <li>
                         <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.doSave($data,0) ;}">Save</a>
                         <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.showEditor(false); }">Cancel</a>
                     </li>
+                </ul>  
+            </fieldset>
+        </div>
+```
+
+As with our grid, I've wrapped the editor in a div that is dependent on the `showEditor()` observable.  As a quick aside, I find the flashing associated with knockout-bound HTML elements is a little undesirable so I usually make my object wrappers hidden by default (`class="hidden"` with the css:  `.hidden { display:none;} `).  
+
+`<div id="editor" data-bind="showHide: showEditor()" class="hidden">`
+
+
+Inside this wrapper we have an unordered list that will contain all our bound controls.
+
+`<ul class="plain" data-bind="with:SelectedRecord()">`
+
+On bigger forms I like to give users Save/Cancel controls at the top and bottom of the form.  Here are those controls.
+
+```HTML
+                    <li>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.doSave($data,0) ;}">Save</a>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.showEditor(false); }">Cancel</a>
+                    </li>
+```
+
+Notice that the Save button uses the `doSave()` function passing the current $data (`SelectedRow()`) and a `dodelete` value of "0".
+
+And each of the list items contain a bound control.  For example:
+
+```HTML
+                    <li>
+                        <label>First Name</label>
+                        <input type="text" class="required" name="FirstName" data-bound="value: FirstName" />
+                    </li>
+```
+
+
+
+Here is the entire approach in one view.
+
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Person Editor Sample</title>
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script src="js/jquery.tmpl.js" type="text/javascript"></script>
+    <script src="js/knockout/knockout_latest.js" type="text/javascript"></script>
+    <script src="js/knockout/knockout.mapping.js" type="text/javascript"></script>
+    <script src="js/tablesorter.js" type="text/javascript"></script>
+    <script src="js/myUtes.js" type="text/javascript"></script>
+    
+</head>
+<script language="javascript">
+var baseModel = function(){
+    this.PersonID = ko.observable(0);
+    this.FirstName = ko.observable("");
+    this.LastName = ko.observable("");
+    this.Email = ko.observable("");
+    this.Address1 = ko.observable("");
+    this.City = ko.observable("");
+    this.State = ko.observable("");
+}
+
+var pageViewModel = {
+        tablesorter: function () {
+            setTimeout(function () {
+                if (pageViewModel.collection().length != 0) {
+                    $(".tablesorter").trigger("update");
+                    var sorting = [[1, 1], [0, 0]];
+                    $(".tablesorter").trigger("sorton", [sorting]);
+                }
+            }, 10);
+        },
+        collection: ko.mapping.fromJS(
+            myUtes.AjaxtoJSON({
+                serviceName: "PeopleService",
+                methodName: "GetPeople",
+                serviceData: [],
+                async: false
+            })
+        ),
+        startEdit: function (data) {
+            var d;
+            if (data) {
+                d = data;
+                this.isNew(false);
+            } else {
+                d = new baseModel();
+                this.isNew(true);
+            }
+
+            this.selected(d);
+            this.showEditor(true);
+        },
+        isNew: ko.observable(true),
+        showEditor: ko.observable(false),
+        selected: ko.observable(new baseModel()),
+        cancelEdit: function () {
+            this.showEditor(false);
+        },
+doSave: function (data, dodelete) {
+            var conf = true;
+            var commit = false;
+            var dt = new Object();
+            dt.data = ko.toJS(ko.utils.unwrapObservable(data));
+            dt.DoDelete = dodelete;
+            if (dodelete == 1) {
+                conf = confirm("This cannot be undone.   Are you sure?");
+            } else {
+                commit = $("#form1").valid();
+            }
+
+            if (conf && commit) {
+                ko.mapping.fromJS(myUtes.AjaxtoJSON({
+                    serviceName: "PeopleServices",
+                    methodName: "AlterPeopleData",
+                    serviceData: dt,
+                    async: false
+                }), pageViewModel.collection);
+
+                this.showEditor(false);
+            };
+        }
+
+}
+
+
+</script>
+
 ```
