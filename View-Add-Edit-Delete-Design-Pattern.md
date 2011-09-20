@@ -524,10 +524,66 @@ Here is the entire approach in one view.
     <script src="js/knockout/knockout_latest.js" type="text/javascript"></script>
     <script src="js/knockout/knockout.mapping.js" type="text/javascript"></script>
     <script src="js/tablesorter.js" type="text/javascript"></script>
-    <script src="js/myUtes.js" type="text/javascript"></script>
     
 </head>
 <script language="javascript">
+
+
+
+/***********this section is pulled from my typical Utility.js include**************/
+function namespace(namespaceString) {
+    var parts = namespaceString.split('.'),
+        parent = window,
+        currentPart = '';    
+
+    for(var i = 0, length = parts.length; i < length; i++) {
+        currentPart = parts[i];
+        parent[currentPart] = parent[currentPart] || {};
+        parent = parent[currentPart];
+    }
+
+    return parent;
+}
+
+var myUtes = namespace("MyCompany.MyProject.MyUtes");
+myUtes.getRootUrl = function () {
+    var currentURL = document.URL;
+    var rootPosition = currentURL.indexOf("/", 7);
+    var relativeHomeUrl = currentURL.substring(0, rootPosition + 1);
+    return relativeHomeUrl + "EnvironmentWeb/";
+};
+
+myUtes.AjaxtoJSON = function (params) {
+    var param = new Object();
+    param.serviceName = params.serviceName;
+    param.methodName = params.methodName;
+    param.zeroValue = params.zeroValue;
+    param.serviceData = params.serviceData;
+    param.async = params.async || false;
+
+    var result;
+
+    $.ajax({
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        url: myUtes.getRootUrl() + "Webservices/" + param.serviceName + ".asmx/" + param.methodName,
+        data: JSON.stringify(param.serviceData),
+        async: param.async,
+        dataType: "json",
+        success: function (data, textResponse) {
+            result = $.parseJSON(data.d);
+            if (param.zeroValue) {
+                result.unshift(param.zeroValue);
+            }
+        }
+    });
+    return result;
+
+}
+
+/**********************************************************************************/
+
+
 var baseModel = function(){
     this.PersonID = ko.observable(0);
     this.FirstName = ko.observable("");
@@ -564,8 +620,7 @@ var pageViewModel = {
             } else {
                 d = new baseModel();
                 this.isNew(true);
-            }
-
+            };
             this.selected(d);
             this.showEditor(true);
         },
@@ -575,7 +630,7 @@ var pageViewModel = {
         cancelEdit: function () {
             this.showEditor(false);
         },
-doSave: function (data, dodelete) {
+        doSave: function (data, dodelete) {
             var conf = true;
             var commit = false;
             var dt = new Object();
@@ -600,6 +655,29 @@ doSave: function (data, dodelete) {
         }
 
 }
+
+/******************I Keep these custom bindings in a central place as well, but included here for clarity*******/
+ko.bindingHandlers.showHide = {
+    init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
+        var val = ko.utils.unwrapObservable(valueAccessor());
+        if (val) {
+            $(element).show("fast");
+        } else {
+            $(element).hide("fast");
+        }
+    },
+    update: function (element, valueAccessor, allBindingsAccessor, viewModel) {
+
+        var val = ko.utils.unwrapObservable(valueAccessor());
+
+        if (val) { $(element).show("fast"); }
+        else { $(element).hide("fast"); }
+    }
+};
+
+/*************************************************************************************************/
+
+
 
 
 </script>
