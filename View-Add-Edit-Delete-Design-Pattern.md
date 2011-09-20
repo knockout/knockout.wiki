@@ -211,7 +211,7 @@ I use `isNew` to show or hide portions of the editor.
 
 Now, let's look at the grid HTML.
 
-``html
+```html
         <div id="details" data-bind="showHide: !showEditor()" class="hidden">
             <a href="#" data-bind="click: function() {pageViewModel.startEdit()}" class="linkButton">Add a Detail Record</a>
             <table class="tablesorter" id="listTable" style="width:auto;">
@@ -241,7 +241,7 @@ Now, let's look at the grid HTML.
                 </tfoot>
             </table>
         </div>
-``
+```
 
 First, the whole grid is wrapped in a `<div>` tag with a data binding of:
 
