@@ -579,7 +579,26 @@ myUtes.AjaxtoJSON = function (params) {
     });
     return result;
 
-}
+};
+
+
+ko.bindingHandlers.showHide = {
+    init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
+        var val = ko.utils.unwrapObservable(valueAccessor());
+        if (val) {
+            $(element).show("fast");
+        } else {
+            $(element).hide("fast");
+        }
+    },
+    update: function (element, valueAccessor, allBindingsAccessor, viewModel) {
+
+        var val = ko.utils.unwrapObservable(valueAccessor());
+
+        if (val) { $(element).show("fast"); }
+        else { $(element).hide("fast"); }
+    }
+};
 
 /**********************************************************************************/
 
@@ -654,32 +673,105 @@ var pageViewModel = {
             };
         }
 
-}
-
-/******************I Keep these custom bindings in a central place as well, but included here for clarity*******/
-ko.bindingHandlers.showHide = {
-    init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-        var val = ko.utils.unwrapObservable(valueAccessor());
-        if (val) {
-            $(element).show("fast");
-        } else {
-            $(element).hide("fast");
-        }
-    },
-    update: function (element, valueAccessor, allBindingsAccessor, viewModel) {
-
-        var val = ko.utils.unwrapObservable(valueAccessor());
-
-        if (val) { $(element).show("fast"); }
-        else { $(element).hide("fast"); }
-    }
 };
 
-/*************************************************************************************************/
+pageViewModel.SelectedRecord = ko.dependentObservable(function () {
+        var selected = this.selected();
+        var result = ko.utils.arrayFilter(this.collection(), function (item) {
+            return item == selected
+        });
+        if (result.length != 0) {
+            result = ko.toJS(result)[0];
+            var observable = ko.mapping.fromJS(result);
+            return observable;
+        } else {
+            return new baseModel();
+        };
+    }, pageViewModel); 
 
+    $(document).ready(function () {
+        //configure the table sorter
+        $(".tablesorter").tablesorter();
+        //apply the data bindings
+        ko.applyBindings(pageViewModel);
 
-
+        //hook up validation
+        validator = $("#form1").not(":date").validate({
+            onsubmit: false,
+            errorElement: "div"
+        });
 
 </script>
+
+<body>
+        <div id="details" data-bind="showHide: !showEditor()" class="hidden">
+            <a href="#" data-bind="click: function() {pageViewModel.startEdit()}" class="linkButton">Add a Detail Record</a>
+            <table class="tablesorter" id="listTable" style="width:auto;">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Email</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody data-bind="foreach: collection, postAction: tablesorter()">
+                    <tr>
+                        <td data-bind="text: FirstName() + ' ' + LastName()"></td>
+                        <td data-bind="text: Address1"></td>
+                        <td data-bind="text: Email"></td>
+                        <td>
+                            <a href="#" class="linkButton" data-bind="click: function() {  pageViewModel.startEdit($data); }">Edit</a>
+                            <a href="#" class="linkButton" data-bind="click: function() {  pageViewModel.doSave($data,1); }">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot data-bind="visible: !pageViewModel.hasRecords()">
+                    <tr>
+                        <td colspan="4"><span>No People have been entered.</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+       <div id="editor" data-bind="showHide: showEditor()" class="hidden">
+            <fieldset style="background:#ffc;">
+                <legend>Detail Editor</legend>
+                <ul class="plain" data-bind="with:SelectedRecord()">
+                    <li>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.doSave($data,0) ;}">Save</a>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.showEditor(false) }">Cancel</a>
+                    </li>
+                    <li>
+                        <label>First Name</label>
+                        <input type="text" class="required" name="FirstName" data-bound="value: FirstName" />
+                    </li>
+                    <li>
+                        <label>Last Name</label>
+                        <input type="text" class="required" name="LastName" data-bound="value: LastName" />
+                    </li>
+                    <li>
+                        <label>Email</label>
+                        <input type="text" class="required" name="Email" data-bound="value: Email" />
+                    </li>
+                    <li>
+                        <label>Address</label>
+                        <input type="text" class="required" name="Address1" data-bound="value: Address1" />
+                    </li>
+                    <li>
+                        <label>City</label>
+                        <input type="text" class="required" name="City" data-bound="value: City" />
+                    </li>
+                    <li>
+                        <label>State</label>
+                        <input type="text" class="required" name="State" data-bound="value: State" />
+                    </li>
+                    <li>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.doSave($data,0) ;}">Save</a>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.showEditor(false); }">Cancel</a>
+                    </li>
+                </ul>  
+            </fieldset>
+        </div>
+</body>
 
 ```
