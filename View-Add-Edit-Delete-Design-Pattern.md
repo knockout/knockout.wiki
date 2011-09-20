@@ -135,6 +135,8 @@ var pageViewModel = {
 ```
 
 The model above are the essentials for displaying my grid.  Let's look at each part.
+
+
 ```javascript
         tablesorter: function () {
             setTimeout(function () {
@@ -146,7 +148,10 @@ The model above are the essentials for displaying my grid.  Let's look at each p
             }, 10);
         }
 ```
-This piece hooks up my Table Sorter plugin.  Notice that I am looking at whether any records are found or not.  This is important because tablesorter.js does not like to trigger updates and sorts on empty `<tbody>` tags.  Also note that the whole thing is wrapped in a timeout.  This has to do with letting Knockout finish the template binding before the table is sorted and stripped.  
+`tablsorter` hooks up my Table Sorter plugin.  Notice that I am looking at whether any records are found or not.
+      `if(pageViewModel.collection().length != 0)`  
+
+This is important because tablesorter.js does not like to trigger updates and sorts on empty `<tbody>` tags.  Also note that the whole thing is wrapped in a timeout.  This has to do with letting Knockout finish the template binding before the table is sorted and stripped.  
 
 ```javascript
         collection: ko.mapping.fromJS(
@@ -161,3 +166,28 @@ This piece hooks up my Table Sorter plugin.  Notice that I am looking at whether
 
 `collection:` is the heart and soul of the view model.  This will hold all of the People objects called from the server and be used as the observable bound to our table rows.  In this example I am not sending any serviceData in to my ajax function, but of course this is where you could add filters and search parameters, etc.
 
+```javascript
+startEdit: function (data) {
+            var d;
+            if (data) {
+                d = data;
+                this.isNew(false);
+            } else {
+                d = new baseModel();
+                this.isNew(true);
+            }
+
+            this.selected(d);
+            this.showEditor(true);
+        }
+```
+
+`startEdit` will be triggered in one of two ways.  First - when adding a new record, and second - when editing an existing record.  When we want to add a new record we will pass NOTHING to startEdit() and thus the logic above tells knockout to set our `selected:` observable to our `baseModel()`.  This is extremely helpful in that our editor bindings will then reflect a clean blank record with any defaults we've defined in our baseModel.
+
+Otherwise, we will be calling `startEdit` with a click event on our table row.  At that time we'll pass the row data to startEdit and thus, startEdit will set `selected:` to the row data.
+
+`showEditor` is a simple binary observable that we use to toggle elements in our HTML between our editor view and read-only view.
+
+'isNew' is another binary observable that I've left in this example even though I'm not using it.  I use this for forms where certain information should be suppressed when adding a new record versus editing an existing record.  This comes up quite often.  For instance I have one project where a person is added.  After they are added I want to add more many-to-one pieces of information (like a picture, interests, etc) but I don't want to make those features available until they've committed the initial record and acquired a new Person ID.
+
+`selected:` is the last piece for now.  This observable is set to our baseModel by default, but as each row is selected for editing, it is used to stored the "active" data.  
