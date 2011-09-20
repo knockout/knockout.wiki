@@ -437,3 +437,31 @@ Admittedly this is NOT the most efficient way of handling things.  An astute obs
 I can see a different approach where you have your service return ONLY the Person object that was committed to the database - and then using the ko.utils.arrayFilter technique find the value in your table that was changed and update it.  Or if it was a new value, push the new value into your `collection` array.  
 
 
+With that, I think we are ready for the HTML portion of our editor.
+
+```html
+       <div id="editor" data-bind="showHide: showEditor()" class="hidden">
+            <fieldset style="background:#ffc;">
+                <legend>Detail Editor</legend>
+                <ul class="plain" data-bind="with:SelectedRecord()">
+                    <li>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.doSave($data,0) ;}">Save</a>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.showEditor(false) }">Cancel</a>
+                    </li>
+                    <li>
+                        <label>First Name</label>
+                        <input type="text" class="required" name="FirstName" data-bound="value: FirstName" />
+                    </li>
+                    <li>
+                        <label>Last Name</label>
+                        <input type="text" class="required" name="LastName" data-bound="value: LastName" />
+                    </li>
+                    <li>
+                        <label>Email</label>
+                        <input type="text" class="required" name="Email" data-bound="value: Email" />
+                    </li>
+                    <li>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.doSave($data,0) ;}">Save</a>
+                        <a href="#" class="linkButton" data-bind="click: function() { pageViewModel.showEditor(false); }">Cancel</a>
+                    </li>
+```
