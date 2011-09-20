@@ -31,12 +31,13 @@ I tend to work on data sets that are manageable in size.  I’m talking <1000 re
 7. Clicking SAVE in the editor results in the record being submitted to the server, the editor hidden, and the grid refreshed to contain the new/updated information.
 This design pattern is everywhere in my applications, so I’ve taken a lot of time to narrow down the most relevant bits.  Of course, there are other considerations like conditional select controls and form validation, but these 7 items are the non-negotiable pieces IMHO.
 
+### 0. Base Model
+Before we can start building this model and HTML we will define our "base" data model.  This has a ton of advantages and only really on serious drawback.  As for the advantages, I'll let the rest of this article speak to that.  The disadvantage is de-coupling your data model from your server-side model.  We will be creating a javascript/knockout representation of an "object" that will need to be maintained against whatever your server needs.  In my experience, when I change the data model on the server-side, I have to make changes to my client side stuff, so this isn't a big deal - but it is one more thing to remember.
 
-### 1. Grid of Records
+Here is a simple base model for our example:
 
-First, we need a way to fetch our data from the server.  I am leaving out that portion of the process.  I’ll leave it to you to work out a method to get and compile valid JSON results for a collection of objects.  I’m just going to show you how I fetch them in my view model.
-I’ve created a little re-usable script to fetch JSON data and return it as a javascript object.  As with most of my Javascript, I like to store re-usable code in its own namespace. 
-`myUtes.AjaxtoJSON = function (params) 
+```javascript
+myUtes.AjaxtoJSON = function (params) 
     var param = new Object();
     param.serviceName = params.serviceName;
     param.methodName = params.methodName;
@@ -61,5 +62,38 @@ I’ve created a little re-usable script to fetch JSON data and return it as a j
         }
     });
     return result;
+```
 
-`
+### 1. Grid of Records
+
+First, we need a way to fetch our data from the server.  I am leaving out that portion of the process.  I’ll leave it to you to work out a method to get and compile valid JSON results for a collection of objects.  I’m just going to show you how I fetch them in my view model.
+I’ve created a little re-usable script to fetch JSON data and return it as a javascript object.  As with most of my Javascript, I like to store re-usable code in its own namespace. 
+
+
+```javascript
+myUtes.AjaxtoJSON = function (params) 
+    var param = new Object();
+    param.serviceName = params.serviceName;
+    param.methodName = params.methodName;
+    param.zeroValue = params.zeroValue;
+    param.serviceData = params.serviceData;
+    param.async = params.async || false;
+
+    var result;
+
+    $.ajax({
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        url: myUtes.getRootUrl() + "Webservices/" + param.serviceName + ".asmx/" + param.methodName,
+        data: JSON.stringify(param.serviceData),
+        async: param.async,
+        dataType: "json",
+        success: function (data, textResponse) {
+            result = $.parseJSON(data.d);
+            if (param.zeroValue) {
+                result.unshift(param.zeroValue);
+            }
+        }
+    });
+    return result;
+```
