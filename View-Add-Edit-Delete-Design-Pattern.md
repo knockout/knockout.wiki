@@ -57,8 +57,8 @@ I’ve created a little re-usable script to fetch JSON data and return it as a j
 ```javascript
 myUtes.AjaxtoJSON = function (params) 
     var param = new Object();
-    param.serviceName = params.serviceName;
-    param.methodName = params.methodName;
+    param.serviceName = params.serviceName || "";
+    param.methodName = params.methodName || "";
     param.zeroValue = params.zeroValue;
     param.serviceData = params.serviceData;
     param.async = params.async || false;
