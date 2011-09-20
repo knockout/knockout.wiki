@@ -6,14 +6,12 @@ I love Knockout.  It’s changed the way I think about web design permanently.  
 
 ***
 ### Dependencies
-For this to work, you will need several pieces in your project.
-1. Jquery - version 1.6.3
-2. Jquery tmp - version 1.0.0 pre
-3. Knockout – version 1.3beta
-4. Knockout Mapping Plugin
-5. Jquery Tablesorter Plugin (optional)
 
-These script files need to be included in the order shown above.
+1. Jquery - version 1.6.3
+2. Jquery tmpl - 1.0.0pre
+3. Knockout - version 1.3beta
+4. Knockout Mapping plugin
+5. Jquery Table Sorter plugin
 
 ### Warning
 This isn’t a best-practice or full-description blog.  This is a method I’ve worked out that seems to be working for me.  Could there be a more efficient way of doing things?  Can’t there always?  So, take what I’ve done here with a grain of salt.  I’ve already found spots in the approach below that scream inefficient and am working on some ways of tightening that up.
