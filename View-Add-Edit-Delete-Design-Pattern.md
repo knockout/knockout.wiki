@@ -1,5 +1,5 @@
 # View / Add / Edit / Delete Design Patter
-## Using Knockout.js with Web Application
+
 I write a lot of web applications.  In general, to me this means a front end web page containing data from a database fetched through services.  Specifically, I use .Net technology for all of this technology.
 Recently I started working with Knockout.js.  This client-side scripting technology lays quite comfortably between the presentation layer and the data layer fulfilling the design pattern known as MVVM – Model View View Model.
 I love Knockout.  It’s changed the way I think about web design permanently.  And this is a good thing.  In this article I will be exploring one re-usable technique I’ve been employing to handle the very common task of Viewing, Editing, Adding, and Deleting records from a web page.  
