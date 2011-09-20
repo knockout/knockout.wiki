@@ -247,4 +247,31 @@ First, the whole grid is wrapped in a `<div>` tag with a data binding of:
 
 `data-bind="showHide: !showEditor()" class="hidden"`
 
-`showHide` is a 
+`showHide` is a a little knockout custom binding I've added that spices up the UI with some jquery effect.  It's a simple True/False observable that uses jquery's show() and hide() methods to manipulate the DOM element.
+
+```javascript
+
+ko.bindingHandlers.showHide = {
+    init: function (element, valueAccessor, allBindingsAccessor, viewModel) {
+        var val = ko.utils.unwrapObservable(valueAccessor());
+        if (val) {
+            $(element).show("fast");
+        } else {
+            $(element).hide("fast");
+        }
+    },
+    update: function (element, valueAccessor, allBindingsAccessor, viewModel) {
+
+        var val = ko.utils.unwrapObservable(valueAccessor());
+
+        if (val) { $(element).show("fast"); }
+        else { $(element).hide("fast"); }
+    }
+};
+
+```
+
+
+The next piece is an "Add" button above the grid.  This button contains click-event binding that will call our startEdit() function passing in NO DATA telling startEdit() that we want a blank record.
+`data-bind="click: function() {pageViewModel.startEdit()}"`
+
