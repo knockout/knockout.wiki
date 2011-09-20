@@ -98,13 +98,66 @@ OK - we should be ready to start building our view model.
 
 ```javascript
 var pageViewModel = {
+        tablesorter: function () {
+            setTimeout(function () {
+                if (pageViewModel.collection().length != 0) {
+                    $(".tablesorter").trigger("update");
+                    var sorting = [[1, 1], [0, 0]];
+                    $(".tablesorter").trigger("sorton", [sorting]);
+                }
+            }, 10);
+        },
         collection: ko.mapping.fromJS(
             myUtes.AjaxtoJSON({
                 serviceName: "PeopleService",
                 methodName: "GetPeople",
-                serviceData: { WasteID: q.WasteID, WasteDetailID: 0 },
+                serviceData: [],
+                async: false
+            })
+        ),
+        startEdit: function (data) {
+            var d;
+            if (data) {
+                d = data;
+                this.isNew(false);
+            } else {
+                d = new baseModel();
+                this.isNew(true);
+            }
+
+            this.selected(d);
+            this.showEditor(true);
+        },
+        isNew: ko.observable(true),
+        showEditor: ko.observable(false),
+        selected: ko.observable(new baseModel()),
+}
+```
+
+The model above are the essentials for displaying my grid.  Let's look at each part.
+```javascript
+        tablesorter: function () {
+            setTimeout(function () {
+                if (pageViewModel.collection().length != 0) {
+                    $(".tablesorter").trigger("update");
+                    var sorting = [[1, 1], [0, 0]];
+                    $(".tablesorter").trigger("sorton", [sorting]);
+                }
+            }, 10);
+        }
+```
+This piece hooks up my Table Sorter plugin.  Notice that I am looking at whether any records are found or not.  This is important because tablesorter.js does not like to trigger updates and sorts on empty `<tbody>` tags.  Also note that the whole thing is wrapped in a timeout.  This has to do with letting Knockout finish the template binding before the table is sorted and stripped.  
+
+```javascript
+        collection: ko.mapping.fromJS(
+            myUtes.AjaxtoJSON({
+                serviceName: "PeopleService",
+                methodName: "GetPeople",
+                serviceData: [],
                 async: false
             })
         )
-}
 ```
+
+`collection:` is the heart and soul of the view model.  This will hold all of the People objects called from the server and be used as the observable bound to our table rows.  In this example I am not sending any serviceData in to my ajax function, but of course this is where you could add filters and search parameters, etc.
+
