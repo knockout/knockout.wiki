@@ -146,6 +146,9 @@ var pageViewModel = {
         isNew: ko.observable(true),
         showEditor: ko.observable(false),
         selected: ko.observable(new baseModel()),
+        cancelEdit: function () {
+            this.showEditor(false);
+        }
 }
 ```
 
@@ -207,7 +210,9 @@ Otherwise, we will be calling `startEdit` with a click event on our table row.  
 
 I use `isNew` to show or hide portions of the editor.
 
-`selected:` is the last piece for now.  This observable is set to our baseModel by default, but as each row is selected for editing, it is used to stored the "active" data.  
+`selected:` observable is set to our baseModel by default, but as each row is selected for editing, it is used to stored the "active" data. 
+
+`cancelEdit` is a Binary observable that we will use as a click event on our Cancel button in the UI.  Right now it just serves to toggle the views between read-only and editor, but of course you could handle other data cleanup when a user cancels editing. 
 
 Now, let's look at the grid HTML.
 
@@ -342,7 +347,35 @@ And of course, if we are adding a new record, we'll just return a new version of
 
 `return new baseModel();`
 
-
 In summary - we do not want to bind our Editor HTML to `selected` because we would have a hard time trying to cancel any changes our users make.  Instead, we will bind our Editor to `SelectedRecord`.  And it's this `SelectedRecord` that we'll use when sending data down to our server function.
 
 
+Let's take a look now at the work-horse of this approash:  `doSave()`
+
+```javascript
+doSave: function (data, dodelete) {
+            var conf = true;
+            var commit = false;
+            var dt = new Object();
+            dt.data = ko.toJS(ko.utils.unwrapObservable(data));
+            dt.DoDelete = dodelete;
+            if (dodelete == 1) {
+                conf = confirm("This cannot be undone.   Are you sure?");
+            } else {
+                commit = $("#form1").valid();
+            }
+
+            if (conf && commit) {
+                ko.mapping.fromJS(myUtes.AjaxtoJSON({
+                    serviceName: "PeopleServices",
+                    methodName: "AlterPeopleData",
+                    serviceData: dt,
+                    async: false
+                }), pageViewModel.collection);
+
+                this.showEditor(false);
+            };
+        }
+```
+
+This is part of our `pageViewModel` and handles all the data manipulation from client-side to server-side.  That includes adding, editing, and deleting records.
