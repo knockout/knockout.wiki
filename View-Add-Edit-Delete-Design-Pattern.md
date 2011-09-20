@@ -296,3 +296,22 @@ So - there you have it.  Step 1  :)
 Now, don't go trying to implement this yet.  We have several more pieces to put in place.
 
 ###2 Editor
+If you have been following so far, you will note that we are using a startEdit() function that sets the value of an observable called `selected:`.  It would be great to just pass that to our editor - but there is one big UI/User Expectation problem - **what about CANCEL?**  Users have to be able to change their mind before committing changes.  If they type a few new words in a control then decide they don't want those values then we need to let them back out.  Otherwise, why have Save/Cancel buttons at all?
+
+Because of this editing convention we need a third observable:  SelectedRecord.  But, because this value is bound to our `selected` observable, we'll make it a dependantObservable.
+
+```javascript
+    pageViewModel.SelectedRecord = ko.dependentObservable(function () {
+        var selected = this.selected();
+        var result = ko.utils.arrayFilter(this.collection(), function (item) {
+            return item == selected
+        });
+        if (result.length != 0) {
+            result = ko.toJS(result)[0];
+            var observable = ko.mapping.fromJS(result);
+            return observable;
+        } else {
+            return new baseModel();
+        };
+    }, pageViewModel); 
+``` 
