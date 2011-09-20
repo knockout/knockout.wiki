@@ -205,4 +205,40 @@ Otherwise, we will be calling `startEdit` with a click event on our table row.  
 
 `isNew` is another binary observable that I've left in this example even though I'm not using it.  I use this for forms where certain information should be suppressed when adding a new record versus editing an existing record.  This comes up quite often.  For instance I have one project where a person is added.  After they are added I want to add more many-to-one pieces of information (like a picture, interests, etc) but I don't want to make those features available until they've committed the initial record and acquired a new Person ID.
 
+I use `isNew` to show or hide portions of the editor.
+
 `selected:` is the last piece for now.  This observable is set to our baseModel by default, but as each row is selected for editing, it is used to stored the "active" data.  
+
+Now, let's look at the grid HTML.
+
+```html
+        <div id="details" data-bind="showHide: !showEditor()" class="hidden">
+            <a href="#" data-bind="click: function() {pageViewModel.startEdit()}" class="linkButton">Add a Detail Record</a>
+            <table class="tablesorter" id="listTable" style="width:auto;">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Email</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody data-bind="foreach: collection, postAction: tablesorter()">
+                    <tr>
+                        <td data-bind="text: FirstName() + ' ' + LastName()"></td>
+                        <td data-bind="text: Address1"></td>
+                        <td data-bind="text: Email"></td>
+                        <td>
+                            <a href="#" class="linkButton" data-bind="click: function() {  pageViewModel.startEdit($data); }">Edit</a>
+                            <a href="#" class="linkButton" data-bind="click: function() {  pageViewModel.doSave($data,1); }">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot data-bind="visible: !pageViewModel.hasRecords()">
+                    <tr>
+                        <td colspan="4"><span>No People have been entered.</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+```
