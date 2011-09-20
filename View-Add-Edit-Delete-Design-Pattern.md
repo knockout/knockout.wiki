@@ -51,7 +51,7 @@ var baseModel = function(){
 
 ### 1. Grid of Records
 
-We need a way to fetch our data from the server.  I am leaving out that portion of the process.  I’ll leave it to you to work out a method to get and compile valid JSON results for a collection of objects.  I’m just going to show you how I fetch them in my view model.
+We need a way to fetch our data from the server.  I’ll leave it to you to work out a method to get and compile valid JSON results for a collection of objects.  I’m just going to show you how I fetch them in my view model.
 I’ve created a little re-usable script to fetch JSON data and return it as a javascript object.  As with most of my Javascript, I like to store re-usable code in its own namespace.  My utility namespace is called "myUtes" which you will see popping up from time to time in this code.
 
 
