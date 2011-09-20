@@ -330,7 +330,7 @@ Next we create a `result` variable that will be bound to an item from our `colle
 
 Now, when we are adding new records, result will be empty.  That's OK, because we will handle that with a bit of simple logic: `if (result.length != 0)`
 
-Inside this IF logic is where the magic happens.  We want `SelectedRecord` to be an observable, but we don't want it to be *the* observable from our `collection` array.  If we did that, we would get the non-cancelable behavior mentioned above.  So, we'll effectively "unwrap" the result, turn it in to an object, and map it to our desire output.
+Inside this IF logic is where the magic happens.  We want `SelectedRecord` to be an observable, but we don't want it to be *the* observable from our `collection` array.  If we did that, we would get the non-cancelable behavior mentioned above.  So, we'll effectively "unwrap" the result, turn it in to an object, and map it to our desire output.  I've made some assumptions about your data model here that you will not have duplicate records.  Thus, we only want to "top" record in our collection - `ko.toJS(result)[0]`
 
 ```javascript
             result = ko.toJS(result)[0];
