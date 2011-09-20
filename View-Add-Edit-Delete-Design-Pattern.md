@@ -93,6 +93,22 @@ myUtes.getRootUrl = function () {
 };
 ```
 
+I should also mention that `zeroValue` is another little trick I like to use.  Many times I will use this AjaxtoJSON function to retrieve choices used in a `select`.  It is very handy to occasionally make these dropdowns contain something like "Choose One" at the top when the value is optional.  However, it is too hacky for my tastes to put "Choose One" in my database.  So, I use `zeroValue` to store a "first choice" that gets pushed in to my result.  A typical call would look something like this.
+
+```javascript
+            myUtes.AjaxtoJSON({
+                serviceName: "PeopleServices",
+                methodName: "GetCountryNames",
+                serviceData: [],
+                async: false,
+                zeroValue: { CountryID: "0", CountryName: "Select One" }
+            })
+```
+
+In the above example, we could call for a list of Countries and get an added element pushed in to the array with the value of "0" and a choice text of : Select One.
+
+
+
 OK - we should be ready to start building our view model.
 
 ```javascript
