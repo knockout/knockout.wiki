@@ -204,15 +204,15 @@ startEdit: function (data) {
 
 Otherwise, we will be calling `startEdit` with a click event on our table row.  At that time we'll pass the row data to startEdit and thus, startEdit will set `selected:` to the row data.
 
-`showEditor` is a simple binary observable that we use to toggle elements in our HTML between our editor view and read-only view.
+`showEditor` is a simple boolean observable that we use to toggle elements in our HTML between our editor view and read-only view.
 
-`isNew` is another binary observable that I've left in this example even though I'm not using it.  I use this for forms where certain information should be suppressed when adding a new record versus editing an existing record.  This comes up quite often.  For instance I have one project where a person is added.  After they are added I want to add more many-to-one pieces of information (like a picture, interests, etc) but I don't want to make those features available until they've committed the initial record and acquired a new Person ID.
+`isNew` is another boolean observable that I've left in this example even though I'm not using it.  I use this for forms where certain information should be suppressed when adding a new record versus editing an existing record.  This comes up quite often.  For instance I have one project where a person is added.  After they are added I want to add more many-to-one pieces of information (like a picture, interests, etc) but I don't want to make those features available until they've committed the initial record and acquired a new Person ID.
 
 I use `isNew` to show or hide portions of the editor.
 
 `selected:` observable is set to our baseModel by default, but as each row is selected for editing, it is used to stored the "active" data. 
 
-`cancelEdit` is a Binary observable that we will use as a click event on our Cancel button in the UI.  Right now it just serves to toggle the views between read-only and editor, but of course you could handle other data cleanup when a user cancels editing. 
+`cancelEdit` is a function we will use as a click event on our Cancel button in the UI.  Right now it just serves to toggle the views between read-only and editor, but of course you could handle other data cleanup when a user cancels editing. 
 
 Now, let's look at the grid HTML.
 
@@ -379,3 +379,14 @@ doSave: function (data, dodelete) {
 ```
 
 This is part of our `pageViewModel` and handles all the data manipulation from client-side to server-side.  That includes adding, editing, and deleting records.
+
+`doSave()` accepts two variables
+
+1. `data`
+   A knockout observable that represents our baseModel with values that have been set through the UI.
+
+2. `dodelete` 
+   A binary value (1 or 0) that 
+
+
+`var conf` will be used when we want to prompt the user for confirmation that the save action is OK with them.  Typically I do this whenever DELETING records, but you could fire this logic whenever it makes sense for your UI.
