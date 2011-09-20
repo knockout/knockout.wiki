@@ -93,3 +93,18 @@ myUtes.getRootUrl = function () {
     return relativeHomeUrl + "SolutionRootName/";
 };
 ```
+
+OK - we should be ready to start building our view model.
+
+```javascript
+var pageViewModel = {
+        collection: ko.mapping.fromJS(
+            myUtes.AjaxtoJSON({
+                serviceName: "PeopleService",
+                methodName: "GetPeople",
+                serviceData: { WasteID: q.WasteID, WasteDetailID: 0 },
+                async: false
+            })
+        )
+}
+```
