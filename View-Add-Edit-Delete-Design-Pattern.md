@@ -288,3 +288,11 @@ Each cell of a tbody row just contains simple binding to collection elements, bu
 2. Delete Button - `data-bind="click: function() {  pageViewModel.doSave($data,1); }"`
    This is the first time we've seen the `doSave()` function referenced.  I haven't talked about that one, but you can see it's passing the data from this row as well as a second parameter.  This parameter we'll use to determine whether we're adding or deleting.  More on that later.
 
+And at the bottom we have our tfoot that is bound to whether our collection has any records or not.
+`data-bind="visible: !pageViewModel.hasRecords()"`
+
+So - there you have it.  Step 1  :)
+
+Now, don't go trying to implement this yet.  We have several more pieces to put in place.
+
+###2 Editor
