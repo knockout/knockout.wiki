@@ -280,7 +280,12 @@ Next we have our table itself.  The table and thead have no bindings.  The tbody
 
 `data-bind="foreach: collection, postAction: tablesorter()"`
 
-Each cell of a tbody row just contains simple binding to collection elements, but the last cell contains two buttons.  
+Each cell of a tbody row just contains simple binding to collection elements, but the last cell contains two buttons. 
+
+1. Edit Button
+
+2. Delete Button
+ 
 1. Edit Button - `data-bind="click: function() {  pageViewModel.startEdit($data); }"` 
    This simply calls our startEdit() function on click and passes the data attached to this row.
 2. Delete Button - `data-bind="click: function() {  pageViewModel.doSave($data,1); }"`
