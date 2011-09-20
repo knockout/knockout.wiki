@@ -203,6 +203,6 @@ Otherwise, we will be calling `startEdit` with a click event on our table row.  
 
 `showEditor` is a simple binary observable that we use to toggle elements in our HTML between our editor view and read-only view.
 
-'isNew' is another binary observable that I've left in this example even though I'm not using it.  I use this for forms where certain information should be suppressed when adding a new record versus editing an existing record.  This comes up quite often.  For instance I have one project where a person is added.  After they are added I want to add more many-to-one pieces of information (like a picture, interests, etc) but I don't want to make those features available until they've committed the initial record and acquired a new Person ID.
+`isNew` is another binary observable that I've left in this example even though I'm not using it.  I use this for forms where certain information should be suppressed when adding a new record versus editing an existing record.  This comes up quite often.  For instance I have one project where a person is added.  After they are added I want to add more many-to-one pieces of information (like a picture, interests, etc) but I don't want to make those features available until they've committed the initial record and acquired a new Person ID.
 
 `selected:` is the last piece for now.  This observable is set to our baseModel by default, but as each row is selected for editing, it is used to stored the "active" data.  
