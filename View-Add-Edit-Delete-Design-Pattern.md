@@ -430,7 +430,7 @@ With that out of the way, we make sure we're ok to proceed by checking both conf
             };
 ```
 
-Take special not of what I'm doing here - `ko.mapping.fromJS(<function>, <observable array>)`.  My web method "AlterPeopleData" returns my collection data with the updated values.  So, using the Knockout Mapping plugin and ko 1.3 I can simply tell knockout to take the result of the method and overwrite the `collection` obserable array.  This array is bound to my table...and thus, my UI will be rebound with the most accurate values from the server.  
+Take special note of what I'm doing here - `ko.mapping.fromJS(<function>, <observable array>)`.  My web method "AlterPeopleData" returns my collection data with the updated values.  So, using the Knockout Mapping plugin and ko 1.3 I can simply tell knockout to take the result of the method and overwrite the `collection` obserable array.  This array is bound to my table...and thus, my UI will be rebound with the most accurate values from the server.  
 
 Admittedly this is NOT the most efficient way of handling things.  An astute observer will note that I'm retrieving ALL of the records from the server when in fact I've only alters (or inserted) one record.  This is inefficient I agree.   However, it does avoid issues of asynchronousity.  Every time my table of result is drawn I **know** they are the most recent and accurate values.  And for datasets less than a few hundred values, I've found this approach and the speed is manageable.
 
