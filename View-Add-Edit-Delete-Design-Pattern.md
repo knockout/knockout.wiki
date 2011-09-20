@@ -550,7 +550,7 @@ myUtes.getRootUrl = function () {
     var currentURL = document.URL;
     var rootPosition = currentURL.indexOf("/", 7);
     var relativeHomeUrl = currentURL.substring(0, rootPosition + 1);
-    return relativeHomeUrl + "EnvironmentWeb/";
+    return relativeHomeUrl + "MyProject/";
 };
 
 myUtes.AjaxtoJSON = function (params) {
