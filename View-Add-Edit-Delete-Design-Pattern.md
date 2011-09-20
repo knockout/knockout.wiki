@@ -27,6 +27,7 @@ I tend to work on data sets that are manageable in size.  I’m talking <1000 re
 5. Clicking the Delete button prompts a “confirm”, which then will proceed to removing the record from the database, and ultimately from the grid.
 6. The record editor has a CANCEL feature that allows the user to make changes on the form, but upon cancel see no changes in the grid.
 7. Clicking SAVE in the editor results in the record being submitted to the server, the editor hidden, and the grid refreshed to contain the new/updated information.
+
 This design pattern is everywhere in my applications, so I’ve taken a lot of time to narrow down the most relevant bits.  Of course, there are other considerations like conditional select controls and form validation, but these 7 items are the non-negotiable pieces IMHO.
 
 ### 0. Base Model
