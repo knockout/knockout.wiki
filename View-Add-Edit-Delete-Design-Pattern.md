@@ -282,12 +282,9 @@ Next we have our table itself.  The table and thead have no bindings.  The tbody
 
 Each cell of a tbody row just contains simple binding to collection elements, but the last cell contains two buttons. 
 
-1. Edit Button
-
-2. Delete Button
- 
 1. Edit Button - `data-bind="click: function() {  pageViewModel.startEdit($data); }"` 
    This simply calls our startEdit() function on click and passes the data attached to this row.
+
 2. Delete Button - `data-bind="click: function() {  pageViewModel.doSave($data,1); }"`
    This is the first time we've seen the `doSave()` function referenced.  I haven't talked about that one, but you can see it's passing the data from this row as well as a second parameter.  This parameter we'll use to determine whether we're adding or deleting.  More on that later.
 
