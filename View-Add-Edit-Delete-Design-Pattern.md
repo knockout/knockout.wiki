@@ -34,7 +34,26 @@ This design pattern is everywhere in my applications, so I’ve taken a lot of t
 ### 0. Base Model
 Before we can start building this model and HTML we will define our "base" data model.  This has a ton of advantages and only really on serious drawback.  As for the advantages, I'll let the rest of this article speak to that.  The disadvantage is de-coupling your data model from your server-side model.  We will be creating a javascript/knockout representation of an "object" that will need to be maintained against whatever your server needs.  In my experience, when I change the data model on the server-side, I have to make changes to my client side stuff, so this isn't a big deal - but it is one more thing to remember.
 
-Here is a simple base model for our example:
+We will use this base model as the initial value of our form and any time we want to insert data.  So, the values we give the observables will also act as default values.
+
+Here is a simple base model for our example.  
+
+```javascript
+var baseModel = function(){
+    this.FirstName = ko.observable("");
+    this.LastName = ko.observable("");
+    this.Email = ko.observable("");
+    this.Address1 = ko.observable("");
+    this.City = ko.observable("");
+    this.State = ko.observable("");
+}
+```
+
+### 1. Grid of Records
+
+We need a way to fetch our data from the server.  I am leaving out that portion of the process.  I’ll leave it to you to work out a method to get and compile valid JSON results for a collection of objects.  I’m just going to show you how I fetch them in my view model.
+I’ve created a little re-usable script to fetch JSON data and return it as a javascript object.  As with most of my Javascript, I like to store re-usable code in its own namespace.  My utility namespace is called "myUtes" which you will see popping up from time to time in this code.
+
 
 ```javascript
 myUtes.AjaxtoJSON = function (params) 
@@ -64,36 +83,13 @@ myUtes.AjaxtoJSON = function (params)
     return result;
 ```
 
-### 1. Grid of Records
-
-First, we need a way to fetch our data from the server.  I am leaving out that portion of the process.  I’ll leave it to you to work out a method to get and compile valid JSON results for a collection of objects.  I’m just going to show you how I fetch them in my view model.
-I’ve created a little re-usable script to fetch JSON data and return it as a javascript object.  As with most of my Javascript, I like to store re-usable code in its own namespace. 
-
+The code above shouldn't look to complicated.  There is one piece I've come to rely heavily on.  I have a little utility javascript that determines the Root Url of the page using the script.  This is a very nice way of making reusable code that needs to know where the page sits in the solution.
 
 ```javascript
-myUtes.AjaxtoJSON = function (params) 
-    var param = new Object();
-    param.serviceName = params.serviceName;
-    param.methodName = params.methodName;
-    param.zeroValue = params.zeroValue;
-    param.serviceData = params.serviceData;
-    param.async = params.async || false;
-
-    var result;
-
-    $.ajax({
-        type: "POST",
-        contentType: "application/json; charset=utf-8",
-        url: myUtes.getRootUrl() + "Webservices/" + param.serviceName + ".asmx/" + param.methodName,
-        data: JSON.stringify(param.serviceData),
-        async: param.async,
-        dataType: "json",
-        success: function (data, textResponse) {
-            result = $.parseJSON(data.d);
-            if (param.zeroValue) {
-                result.unshift(param.zeroValue);
-            }
-        }
-    });
-    return result;
+myUtes.getRootUrl = function () {
+    var currentURL = document.URL;
+    var rootPosition = currentURL.indexOf("/", 7);
+    var relativeHomeUrl = currentURL.substring(0, rootPosition + 1);
+    return relativeHomeUrl + "EnvironmentWeb/";
+};
 ```
