@@ -315,3 +315,34 @@ Because of this editing convention we need a third observable:  SelectedRecord. 
         };
     }, pageViewModel); 
 ``` 
+
+There are some critical parts here.  First, note that we are making the whole thing dependent on `selected`'s value. 
+
+`var selected = this.selected();`
+
+Next we create a `result` variable that will be bound to an item from our `collection` object map. 
+
+```javascript
+        var result = ko.utils.arrayFilter(this.collection(), function (item) {
+            return item == selected
+        });
+```
+
+Now, when we are adding new records, result will be empty.  That's OK, because we will handle that with a bit of simple logic: `if (result.length != 0)`
+
+Inside this IF logic is where the magic happens.  We want `SelectedRecord` to be an observable, but we don't want it to be *the* observable from our `collection` array.  If we did that, we would get the non-cancelable behavior mentioned above.  So, we'll effectively "unwrap" the result, turn it in to an object, and map it to our desire output.
+
+```javascript
+            result = ko.toJS(result)[0];
+            var observable = ko.mapping.fromJS(result);
+            return observable;
+```
+
+And of course, if we are adding a new record, we'll just return a new version of our baseModel:
+
+`return new baseModel();`
+
+
+In summary - we do not want to bind our Editor HTML to `selected` because we would have a hard time trying to cancel any changes our users make.  Instead, we will bind our Editor to `SelectedRecord`.  And it's this `SelectedRecord` that we'll use when sending data down to our server function.
+
+
