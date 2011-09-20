@@ -39,6 +39,7 @@ Here is a simple base model for our example.
 
 ```javascript
 var baseModel = function(){
+    this.PersonID = ko.observable(0);
     this.FirstName = ko.observable("");
     this.LastName = ko.observable("");
     this.Email = ko.observable("");
@@ -385,8 +386,31 @@ This is part of our `pageViewModel` and handles all the data manipulation from c
 1. `data`
    A knockout observable that represents our baseModel with values that have been set through the UI.
 
-2. `dodelete` 
-   A binary value (1 or 0) that 
+2. `dodelete` A binary value (1 or 0) that I use for two purposes:  determine whether to obtain user confirmation and passed to my AlterPeopleData web service as a signal of intent for this record. 
 
 
 `var conf` will be used when we want to prompt the user for confirmation that the save action is OK with them.  Typically I do this whenever DELETING records, but you could fire this logic whenever it makes sense for your UI.
+
+'var commit' is used in conjunction with Adding/Editing records and specifically will be set to the value of my form validator.  This is a very clean way of asking the UI if the form is valid.  If not, all the validation errors will trigger.  And if so, we can continue with our DB work.
+
+`var dt` is an object I create to send to my web method.  As a convention I like to send two items to my "Alter" methods - Data and DoDelete.  My methods expect Data to be an object that matches what my server-side code expects to find for a Person object.  
+
+In the following line I set the `.data` portion of my dt variable to the `SelectedRecord` observable values.
+
+`dt.data = ko.toJS(ko.utils.unwrapObservable(data));`
+
+Notice that I am unwrapping the observable and turning it in to a JS object.  This removes all the knockout syntax and leaves me with a pretty clean object to pass to my server.
+
+I then set the value for dt.DoDelete:
+
+`dt.DoDelete = dodelete;`
+
+Now for the logic:  If the user is Deleting, let's get their permission - and if they are Editing/Adding, let's validate the form.
+
+```javascript
+            if (dodelete == 1) {
+                conf = confirm("This cannot be undone.   Are you sure?");
+            } else {
+                commit = $("#form1").valid();
+            }
+```
