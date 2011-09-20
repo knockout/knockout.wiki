@@ -391,7 +391,7 @@ This is part of our `pageViewModel` and handles all the data manipulation from c
 
 `var conf` will be used when we want to prompt the user for confirmation that the save action is OK with them.  Typically I do this whenever DELETING records, but you could fire this logic whenever it makes sense for your UI.
 
-'var commit' is used in conjunction with Adding/Editing records and specifically will be set to the value of my form validator.  This is a very clean way of asking the UI if the form is valid.  If not, all the validation errors will trigger.  And if so, we can continue with our DB work.
+`var commit` is used in conjunction with Adding/Editing records and specifically will be set to the value of my form validator.  This is a very clean way of asking the UI if the form is valid.  If not, all the validation errors will trigger.  And if so, we can continue with our DB work.
 
 `var dt` is an object I create to send to my web method.  As a convention I like to send two items to my "Alter" methods - Data and DoDelete.  My methods expect Data to be an object that matches what my server-side code expects to find for a Person object.  
 
