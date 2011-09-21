@@ -356,7 +356,7 @@ Let's take a look now at the work-horse of this approash:  `doSave()`
 ```javascript
 doSave: function (data, dodelete) {
             var conf = true;
-            var commit = false;
+            var commit = true;
             var dt = new Object();
             dt.data = ko.toJS(ko.utils.unwrapObservable(data));
             dt.DoDelete = dodelete;
