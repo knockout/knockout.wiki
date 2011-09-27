@@ -26,7 +26,7 @@ ko.bindingHandlers.tinymce = {
 
         //$(element).tinymce(options);
         setTimeout(function() { $(element).tinymce(options); }, 0);
-        el.html(value);
+        el.val(value); //el.html if your node is not a textarea
 
     },
     update: function (element, valueAccessor, allBindingsAccessor, context) {
@@ -37,7 +37,7 @@ ko.bindingHandlers.tinymce = {
         //handle programmatic updates to the observable
         // also makes sure it doesn't update it if it's the same. 
         // otherwise, it will reload the instance, causing the cursor to jump.
-        if (id !== undefined ){
+        if (id !== undefined && id !== '') {
             var content = tinyMCE.getInstanceById(id).getContent({format: 'raw'})
             if (content !== value) {
                 el.html(value);
