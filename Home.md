@@ -12,3 +12,4 @@
 * [[Recipes]] - Discover and share handy techniques for using Knockout in common scenarios
 * [[Plugins]] - Plugins and enhancements for Knockout
 * [[Bindings]] - Examples of custom bindings (e.g. jqueryui, tinyMCE, etc)
+* [[Structuring a Knockout App]] - Various ways to structure an app.
