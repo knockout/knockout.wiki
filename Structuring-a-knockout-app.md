@@ -2,4 +2,4 @@
 
 * [[Scott's Method]]
 
-Scott uses Backbone's router and amplify.js to handle ajax.
+Scott uses Backbone's router for routing, amplify.js for ajax, and uses dirty tracking to automatically save his models when they change.
