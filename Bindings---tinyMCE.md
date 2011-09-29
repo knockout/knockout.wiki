@@ -54,7 +54,7 @@ ko.bindingHandlers.tinymce = {
         //handle programmatic updates to the observable
         // also makes sure it doesn't update it if it's the same.
         // otherwise, it will reload the instance, causing the cursor to jump.
-        if (id !== undefined) {
+        if (id !== undefined && id !== '') {
             var content = tinyMCE.getInstanceById(id).getContent({ format: 'raw' });
             if (content !== value) {
                 el.val(value);
