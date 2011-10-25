@@ -8,3 +8,4 @@ Here is a list of known plugins and enhancements for Knockout. Note that these a
 * [Knockout.live plugin](https://github.com/thelinuxlich/knockout.live.plugin) - A Knockout plugin that syncs observable variables between all clients automatically.
 * [Knockout.underscore plugin](https://github.com/thelinuxlich/knockout.live.plugin) - Adds Underscore methods to Knockout Observable Array.
 * [Knock-Knock validation](https://github.com/Enome/knockknock) - Small validation library.
+* [Knockout Validation](https://github.com/ericmbarnard/Knockout-Validation) - Validation Plugin that provides native validation rules and extensible rule system for custom validation.
