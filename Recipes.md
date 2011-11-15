@@ -5,9 +5,9 @@ This _Recipes Wiki_ is a collection of tips for using Knockout in a range of com
 * [Asynchronous dependent observables](Asynchronous-Dependent-Observables) - great for creating dependent observables whose values come from Ajax requests
 * [Dirty tracking](Dirty-Tracking) - a way of keeping track of whether or not the user has modified some data structure
 * jQuery UI Autocomplete - See [Knockout with JQuery UI Autocomplete](http://groups.google.com/group/knockoutjs/browse_thread/thread/1844788ee32ca0) and example on [jsfiddle](http://jsfiddle.net/rniemeyer/YNCTY/)
+* [Using Knockout with ASP.NET MVC](Using-KO-With-AspNetMvc)
 * Todo: [Validation](Validation)
 * Todo: [Using Knockout with CoffeeScript](Using-KO-With-CoffeeScript)
-* Todo: [Using Knockout with ASP.NET MVC](Using-KO-With-AspNetMvc)
 * Todo: [Using Knockout with Ruby on Rails](Using-KO-With-Rails)
 * Todo: [Using Knockout with Node.js](Using-KO-With-Nodejs)
 
