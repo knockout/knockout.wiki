@@ -6,6 +6,7 @@ This _Recipes Wiki_ is a collection of tips for using Knockout in a range of com
 * [Dirty tracking](Dirty-Tracking) - a way of keeping track of whether or not the user has modified some data structure
 * jQuery UI Autocomplete - See [Knockout with JQuery UI Autocomplete](http://groups.google.com/group/knockoutjs/browse_thread/thread/1844788ee32ca0) and example on [jsfiddle](http://jsfiddle.net/rniemeyer/YNCTY/)
 * [Using Knockout with ASP.NET MVC](Using-KO-With-AspNetMvc)
+* [Knockout N-Level Undo Example](http://jsfiddle.net/paultyng/TmvCs/)
 * Todo: [Validation](Validation)
 * Todo: [Using Knockout with CoffeeScript](Using-KO-With-CoffeeScript)
 * Todo: [Using Knockout with Ruby on Rails](Using-KO-With-Rails)
