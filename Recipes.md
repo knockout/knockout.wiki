@@ -7,7 +7,7 @@ This _Recipes Wiki_ is a collection of tips for using Knockout in a range of com
 * jQuery UI Autocomplete - See [Knockout with JQuery UI Autocomplete](http://groups.google.com/group/knockoutjs/browse_thread/thread/1844788ee32ca0) and example on [jsfiddle](http://jsfiddle.net/rniemeyer/YNCTY/)
 * [Using Knockout with ASP.NET MVC](Using-KO-With-AspNetMvc)
 * [Knockout N-Level Undo Example](http://jsfiddle.net/paultyng/TmvCs/)
-* [[Structuring a Knockout App]] - Various ways to structure an app.
+* [[Scott's Method]] - Scott uses Backbone's router for routing, amplify.js for ajax, and uses dirty tracking to automatically save his models when they change.
 * Todo: [Validation](Validation)
 * Todo: [Using Knockout with CoffeeScript](Using-KO-With-CoffeeScript)
 * Todo: [Using Knockout with Ruby on Rails](Using-KO-With-Rails)
