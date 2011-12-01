@@ -6,7 +6,7 @@ Here is a list of known plugins and enhancements for Knockout. Note that these a
 * [Knockout.js-External-Template-Engine](https://github.com/ifandelse/Knockout.js-External-Template-Engine) - he Knockout.js External Template Engine extends the original Knockout.js jQuery template engine to allow you to load external templates.
 * [Knockout.model plugin](https://github.com/thelinuxlich/knockout.model) - A base model for Knockout.js entities, also see [discussion](http://groups.google.com/group/knockoutjs/browse_thread/thread/ebd8b2f2cc4fff72/80b67d7d4602c17d).
 * [Knockout.live plugin](https://github.com/thelinuxlich/knockout.live.plugin) - A Knockout plugin that syncs observable variables between all clients automatically.
-* [Knockout.underscore plugin](https://github.com/thelinuxlich/knockout.live.plugin) - Adds Underscore methods to Knockout Observable Array.
+* [Knockout.underscore plugin](https://github.com/thelinuxlich/knockout.underscore.plugin) - Adds Underscore methods to Knockout Observable Array.
 * [Knock-Knock validation](https://github.com/Enome/knockknock) - Small validation library.
 * [Knockout Validation](https://github.com/ericmbarnard/Knockout-Validation) - Validation Plugin that provides native validation rules and extensible rule system for custom validation.
 * [Knockout ACL binding](https://github.com/plcgi1/knockout.viewNavWithAcl) - plugin for show/hide buttons,links corresponding to server data
