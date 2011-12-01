@@ -82,3 +82,35 @@ Here is the source for the binding:
             }
         }
     };
+
+Another way to use this binding is to create a new binding using this function:
+
+    var createAsyncBinding = function(binding, newname) {
+        if (typeof newname == 'undefined') {
+            newname = binding + 'Async';
+        }
+        var makeAsyncValueAccessor = function(valueAccessor) {
+            return function() { var r = {}; r[binding] = valueAccessor(); return r; };
+        };
+        ko.bindingHandlers[newname] = {
+            'init' : function(node, valueAccessor, parsedBindingsAccessor, viewModel, bindingContextInstance) {
+                return ko.bindingHandlers['async']['init'](node, makeAsyncValueAccessor(valueAccessor),
+                    parsedBindingsAccessor, viewModel, bindingContextInstance);
+            }
+        }
+    };
+
+Calling the function will create a new binding:
+
+    createAsyncBinding('visible');    // will create a visibleAsync binding
+ 
+Now the above example can be redone as:
+
+    <!-- ko foreach: navigation.pages -->
+    <div class="body row scroll-y" data-bind="
+            visibleAsync: isCurrent,
+            attr: { id: 'content' + id },
+            template: { name: id, 'if': isLoaded, afterRender: afterRender }">
+    </div>
+    <!-- /ko -->
+
