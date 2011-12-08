@@ -22,4 +22,4 @@ Example:
         </tbody>
     </table>
 
-Here's a [demonstation fiddle](http://jsfiddle.net/mbest/NBmjh/).
+Here's a [demonstation fiddle](http://jsfiddle.net/mbest/NBmjh/) and an [expanded fiddle](http://jsfiddle.net/Koviko/z7gj7/) comparing it to attr (thanks Koviko).
