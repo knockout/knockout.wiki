@@ -21,3 +21,5 @@ Example:
             </tr>
         </tbody>
     </table>
+
+Here's a [demonstation fiddle](http://jsfiddle.net/mbest/NBmjh/).
