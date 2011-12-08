@@ -3,6 +3,7 @@
 * [[Bindings - jqueryui widgets]]
 * [[Bindings - contenteditable]]
 * [[Bindings - async]] The async wrapper binding can be used to isolate bindings.
+* [[Bindings - class]] Set an arbitrary css class for an element.
 
 ## Other Repositories:
 [thelinuxlich / knockout_bindings](https://github.com/thelinuxlich /knockout_bindings)
