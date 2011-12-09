@@ -11,9 +11,9 @@ Here's a custom binding that allows you run a function after an element is updat
         }
     };
 
-Here's (a fiddle showing it working)[http://jsfiddle.net/mbest/wfXzT/] and also showing that it doesn't work if you use it with the template binding (because templates are updated by a separate process).
+Here's [a fiddle showing it working](http://jsfiddle.net/mbest/wfXzT/) and also showing that it doesn't work if you use it with the template binding (because templates are updated by a separate process).
 
-I've been working (on an update to Knockout)[https://github.com/mbest/knockout/tree/async_bindings] that doesn't call each update function every time. This change breaks the funcionality of the runafter binding. So here's runafter changed to work with that version of Knockout.
+I've been working [on an update to Knockout](https://github.com/mbest/knockout/tree/async_bindings) that doesn't call each update function every time. This change breaks the funcionality of the runafter binding. So here's runafter changed to work with that version of Knockout.
 
     ko.bindingHandlers['runafter'] = {
         'update': function(element, valueAccessor, allBindingsAccessor) {
