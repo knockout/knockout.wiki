@@ -11,6 +11,19 @@ This binding allows you set an arbitrary css class for an element. It requires j
         }
     };
 
+Here's an alternate version that uses Knockout only (no jQuery):
+
+    ko.bindingHandlers['class'] = {
+        'update': function(element, valueAccessor) {
+            if (element['__ko__previousClassValue__']) {
+                ko.utils.toggleDomNodeCssClass(element, element['__ko__previousClassValue__'], false);
+            }
+            var value = ko.utils.unwrapObservable(valueAccessor());
+            ko.utils.toggleDomNodeCssClass(element, value, true);
+            element['__ko__previousClassValue__'] = value;
+        }
+    };
+
 Example:
 
     <table>
