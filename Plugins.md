@@ -10,3 +10,4 @@ Here is a list of known plugins and enhancements for Knockout. Note that these a
 * [Knock-Knock validation](https://github.com/Enome/knockknock) - Small validation library.
 * [Knockout Validation](https://github.com/ericmbarnard/Knockout-Validation) - Validation Plugin that provides native validation rules and extensible rule system for custom validation.
 * [Knockout ACL binding](https://github.com/plcgi1/knockout.viewNavWithAcl) - plugin for show/hide buttons,links corresponding to server data
+* [A Javascript ORM that uses Knockout](https://github.com/EntitySpaces/entityspaces.js) - A complete ORM solution which uses ko.observables as properties and supports hierarchical data models
