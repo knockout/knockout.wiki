@@ -6,6 +6,7 @@
 * [[Bindings - class]] - Set an arbitrary css class for an element.
 * [[Bindings: runafter]] - Run a function each time after an element is updated.
 * [repeat](https://github.com/mbest/knockout-repeat) - repeat an element (faster replacement for foreach)
+* [switch/case](https://github.com/mbest/knockout-switch-case) - powerful control flow bindings
 
 ## Other Repositories:
 [thelinuxlich / knockout_bindings](https://github.com/thelinuxlich /knockout_bindings)
