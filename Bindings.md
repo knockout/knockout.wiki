@@ -13,3 +13,6 @@ Some Knockout bindings for jQueryUI, jQuery Validation plugin and jQuery mask pl
 
 [madcapnmckay/Knockout-UI](https://github.com/madcapnmckay/Knockout-UI)
 Knockout UI is a collection of UI components based on Knockout and JQuery UI.
+
+[ericmbarnard/KoGrid](https://github.com/ericmbarnard/KoGrid)
+A Knockout DataGrid
