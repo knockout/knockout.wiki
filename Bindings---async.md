@@ -70,7 +70,7 @@ Here is the source for the binding:
                     return function () {
                         if (!isInit && typeof binding["init"] == "function") {
                             var initResult = binding["init"](node, makeValueAccessor(bindingKey), 
-                                parsedBindingsAccessor, iewModel, bindingContextInstance);
+                                parsedBindingsAccessor, viewModel, bindingContextInstance);
                             isInit = true;
                         }
                         if (typeof binding["update"] == "function") {
