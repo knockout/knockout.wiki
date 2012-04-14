@@ -9,8 +9,9 @@ Here is a list of known plugins and enhancements for Knockout. Note that these a
 * [Knockout.Namespaces](https://github.com/hunterloftis/knockout.namespaces) - Multiple KnockoutJS ViewModels (separated by namespaces). Compatible with the global namespace as well (standard global 'data-bind' ViewModel).
 * [Knockout.Repeat](https://github.com/mbest/knockout-repeat) - Replaces foreach in many instances and is faster and simpler for some tasks.
 * [Knockout.SwitchCase](https://github.com/mbest/knockout-switch-case) - Provides the classic switch/case construct to Knockout.
-* [Knockout.underscore](https://github.com/thelinuxlich/knockout.underscore.plugin) - Adds Underscore methods to Knockout Observable Array.
-* [Knockout.validation](https://github.com/ericmbarnard/Knockout-Validation) - Validation Plugin that provides native validation rules and extensible rule system for custom validation.
+* [Knockout.Underscore](https://github.com/thelinuxlich/knockout.underscore.plugin) - Adds Underscore methods to Knockout Observable Array.
+* [Knockout.Validation](https://github.com/ericmbarnard/Knockout-Validation) - Validation Plugin that provides native validation rules and extensible rule system for custom validation.
+
 
 * [Knockout.js-External-Template-Engine](https://github.com/ifandelse/Knockout.js-External-Template-Engine) - The Knockout.js External Template Engine extends Knockout.js to allow both native & jQuery templates to be loaded on-demand from an external resource (i.e. - external HTML file).
 * [Knockout-UI](https://github.com/madcapnmckay/Knockout-UI) - Knockout UI is a collection of UI components based on Knockout and JQuery UI.
