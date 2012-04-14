@@ -1,5 +1,11 @@
 Here is a list of known plugins and enhancements for Knockout. Note that these are unofficial (caveat developer :). Plugin Developers, please feel free to add your contributions!
 
+* [Entity Spaces](https://github.com/EntitySpaces/entityspaces.js)<br/>
+A complete ORM solution which uses ko.observables as properties and supports hierarchical data models
+
+* [Knockout.ACL](https://github.com/plcgi1/knockout.viewNavWithAcl)<br/>
+plugin for show/hide buttons,links corresponding to server data
+
 * [Knockout.Dictionary](https://github.com/jamesfoster/knockout.observableDictionary)<br/>
 A comprehensive implementation of an observable dictionary.
 
@@ -9,6 +15,9 @@ Modifies parts of Knockout’s observable/subscription system to use deferred up
 * [Knockout.Editables](https://github.com/romanych/ko.editables)<br/>
 Easy way to manage changes of observables and view models with commit/rollback functionality and `hasChanges` flag.
 <br/>See [simple example](http://romanych.github.com/ko.editables/basic-sample.html) and a bit [advanced](http://romanych.github.com/ko.editables/advanced-sample.html)
+
+* [Knockout.External-Template-Engine](https://github.com/ifandelse/Knockout.js-External-Template-Engine)<br/>
+The Knockout.js External Template Engine extends Knockout.js to allow both native & jQuery templates to be loaded on-demand from an external resource (i.e. - external HTML file).
 
 * [Knockout.Model](https://github.com/thelinuxlich/knockout.model)<br/>
 Base model for Knockout.js entities, also see [discussion](http://groups.google.com/group/knockoutjs/browse_thread/thread/ebd8b2f2cc4fff72/80b67d7d4602c17d).
@@ -35,17 +44,8 @@ Adds Underscore methods to Knockout Observable Array.
 * [Knockout.Validation](https://github.com/ericmbarnard/Knockout-Validation)<br/>
 Validation plugin that provides native validation rules and extensible rule system for custom validation.
 
-* [Knockout.js-External-Template-Engine](https://github.com/ifandelse/Knockout.js-External-Template-Engine)<br/>
-The Knockout.js External Template Engine extends Knockout.js to allow both native & jQuery templates to be loaded on-demand from an external resource (i.e. - external HTML file).
-
-* [Knockout-UI](https://github.com/madcapnmckay/Knockout-UI)<br/>
+* [Knockout UI](https://github.com/madcapnmckay/Knockout-UI)<br/>
 Knockout UI is a collection of UI components based on Knockout and JQuery UI.
 
 * [Knock-Knock validation](https://github.com/Enome/knockknock)<br/>
 Small validation library.
-
-* [Knockout ACL binding](https://github.com/plcgi1/knockout.viewNavWithAcl)<br/>
-plugin for show/hide buttons,links corresponding to server data
-
-* [A Javascript ORM that uses Knockout](https://github.com/EntitySpaces/entityspaces.js)<br/>
-A complete ORM solution which uses ko.observables as properties and supports hierarchical data models
