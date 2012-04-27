@@ -31,11 +31,9 @@ var App = {
 
 ### Router.js
 Download the latest backbone.js and include the JS in your app.
+
 ```javascript
 App.Router = Backbone.Router.extend({
-
- 
-
     routes : {
         "" : "home"
         ,"!/:username" : "show_user"
@@ -80,11 +78,9 @@ App.fetchers = {
             }
         )
     }
-
     ,user :  function(username, cb){
         // ....
     }
-
     ,unit : function(data, cb){
         // ....
     }
