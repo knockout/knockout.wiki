@@ -8,6 +8,7 @@ This _Recipes Wiki_ is a collection of tips for using Knockout in a range of com
 * [Using Knockout with ASP.NET MVC](Using-KO-with-ASP.NET-MVC)
 * [Knockout N-Level Undo Example](http://jsfiddle.net/paultyng/TmvCs/)
 * [[Scott's Method]] - Scott uses Backbone's router for routing, amplify.js for ajax, and uses dirty tracking to automatically save his models when they change.
+* [Google FastButton knockout binding for mobile web apps](http://www.iknuth.com/2012/07/google-fastbuttons-implemented-as-a-knockoutjs-custom-binding/)
 * Todo: [Validation](Validation)
 * Todo: [Using Knockout with CoffeeScript](Using-KO-With-CoffeeScript)
 * Todo: [Using Knockout with Ruby on Rails](Using-KO-With-Rails)
