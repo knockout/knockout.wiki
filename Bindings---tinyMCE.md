@@ -19,6 +19,17 @@ ko.bindingHandlers.tinymce = {
                 }
             });
 
+           ed.onPaste.add(function (ed, evt) { // The paste event for the mouse paste fix.
+                var dom = ed.dom;
+                var doc = ed.getDoc();
+
+                if (ko.isWriteableObservable(modelValue)) {
+                    console.log(ed);
+                    setTimeout(function () { modelValue(ed.getContent({ format: 'raw' })); }, 10);
+                }
+
+            });
+
             ed.onInit.add(function (ed, evt) { // Make sure observable is updated when leaving editor.
                 var dom = ed.dom;
                 var doc = ed.getDoc();
