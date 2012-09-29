@@ -3,16 +3,20 @@ http://jsfiddle.net/scottmessinger/yJ5GV/2/
 
 ## Code
 ```javascript
+jQuery(function($) {
+var instances_by_id = {} // needed for referencing instances during updates.
+  , init_queue = $.Deferred() // jQuery deferred object used for creating TinyMCE instances synchronously
+  , init_queue_next = init_queue;
+init_queue.resolve();
 ko.bindingHandlers.tinymce = {
     init: function (element, valueAccessor, allBindingsAccessor, context) {
+		var init_arguments = arguments;
         var options = allBindingsAccessor().tinymceOptions || {};
         var modelValue = valueAccessor();
         var value = ko.utils.unwrapObservable(valueAccessor());
         var el = $(element);
 
-
         options.setup = function (ed) {
-
             ed.onChange.add(function (editor, l) { //handle edits made in the editor. Updates after an undo point is reached.
                 if (ko.isWriteableObservable(modelValue)) {
                     modelValue(l.content);
@@ -24,7 +28,6 @@ ko.bindingHandlers.tinymce = {
                 var doc = ed.getDoc();
 
                 if (ko.isWriteableObservable(modelValue)) {
-                    console.log(ed);
                     setTimeout(function () { modelValue(ed.getContent({ format: 'raw' })); }, 10);
                 }
 
@@ -52,10 +55,34 @@ ko.bindingHandlers.tinymce = {
             });
         });
 
-        //$(element).tinymce(options);
-        setTimeout(function () { $(element).tinymce(options); }, 0);
-        el.val(value);
+        // TinyMCE attaches to the element by DOM id, so we need to make one for the element if it doesn't have one already.
+        if (!element.id) {
+            element.id = tinyMCE.DOM.uniqueId();
+        }
 
+        // create each tinyMCE instance synchronously. This addresses an issue when working with foreach bindings
+        init_queue_next = init_queue_next.pipe(function () {
+            var defer = $.Deferred();
+            var init_options = $.extend({}, options, {
+                mode: 'none',
+                init_instance_callback: function(instance) {
+                    instances_by_id[element.id] = instance;
+                    ko.bindingHandlers.tinymce.update.apply(undefined,init_arguments);
+                    defer.resolve(element.id);
+                    if (options.hasOwnProperty("init_instance_callback")) {
+                        options.init_instance_callback(instance);
+                    }
+                }
+            });
+            setTimeout(function() {
+                tinyMCE.init(init_options);
+                setTimeout(function () {
+                    tinyMCE.execCommand("mceAddControl", true, element.id);
+                }, 0);
+            },0);
+            return defer.promise();
+        });
+        el.val(value);
     },
     update: function (element, valueAccessor, allBindingsAccessor, context) {
         var el = $(element);
@@ -65,15 +92,16 @@ ko.bindingHandlers.tinymce = {
         //handle programmatic updates to the observable
         // also makes sure it doesn't update it if it's the same.
         // otherwise, it will reload the instance, causing the cursor to jump.
-        if (id !== undefined && id !== '') {
-            var content = tinyMCE.getInstanceById(id).getContent({ format: 'raw' });
+        if (id !== undefined && id !== '' && instances_by_id.hasOwnProperty(id)) {
+            var content = instances_by_id[id].getContent({ format: 'raw' });
             if (content !== value) {
                 el.val(value);
             }
         }
     }
 };
+});
 
 ```
 
-Initial version by Ryan Niemeyer. Updated by Scott Messinger and Frederik Raabye.
+Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, and Thomas Hallock.
