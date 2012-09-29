@@ -10,7 +10,7 @@ var instances_by_id = {} // needed for referencing instances during updates.
 init_queue.resolve();
 ko.bindingHandlers.tinymce = {
     init: function (element, valueAccessor, allBindingsAccessor, context) {
-		var init_arguments = arguments;
+        var init_arguments = arguments;
         var options = allBindingsAccessor().tinymceOptions || {};
         var modelValue = valueAccessor();
         var value = ko.utils.unwrapObservable(valueAccessor());
