@@ -3,7 +3,7 @@ http://jsfiddle.net/scottmessinger/yJ5GV/2/
 
 ## Code
 ```javascript
-jQuery(function($) {
+(function($) {
 var instances_by_id = {} // needed for referencing instances during updates.
   , init_queue = $.Deferred() // jQuery deferred object used for creating TinyMCE instances synchronously
   , init_queue_next = init_queue;
@@ -100,7 +100,7 @@ ko.bindingHandlers.tinymce = {
         }
     }
 };
-});
+}(jQuery));
 
 ```
 
