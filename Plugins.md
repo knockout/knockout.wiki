@@ -52,3 +52,9 @@ Small validation library.
 
 * [hookpunch.js](https://github.com/mightystassen/hookpunch.js)<br/>
 Adds state tracking and basic undo/revert functionality. Array filters for returning only changed/new objects.
+
+* [Knockout jqGridBinding](https://github.com/CraigCav/Knockout-jqGridBinding)<br/>
+A grid binding plugin that provides basic integration with the JqGrid jQuery plugin.
+
+* [ko.datasource](https://github.com/CraigCav/ko.datasource)<br/>
+Datasource Components for KnockoutJs for paging, sorting and filtering remote sources.
