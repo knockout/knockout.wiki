@@ -3,7 +3,6 @@
 * [Project homepage](http://knockoutjs.com)
 * [Interactive tutorials](http://learn.knockoutjs.com) - great for getting started - no need to download anything!
 * [Documentation](http://knockoutjs.com/documentation/introduction.html)
-* [[API Reference]]
 * [Examples](http://knockoutjs.com/examples/)
 * [20-minute "Getting Started" video](http://channel9.msdn.com/Events/MIX/MIX11/FRM08)
 
