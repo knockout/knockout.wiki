@@ -11,6 +11,7 @@ This _Recipes Wiki_ is a collection of tips for using Knockout in a range of com
 * [Google FastButton knockout binding for mobile web apps](http://www.iknuth.com/2012/07/google-fastbuttons-implemented-as-a-knockoutjs-custom-binding/) - Eliminate the 300ms delay for click events on mobile devices.
 * [SVG and MVVM with Knockout](http://www.codeproject.com/Articles/438671/MVVM-with-HTML5-KnockoutJS-SVG) - Henry Tan Setiawan explains how you can build SVG graphics with KO and the MVVM pattern
 * [SVG Graphics - Trajectory simulator](http://www.codeproject.com/Articles/439427/Trajectory-Motion-Simulator-with-HTML5-SVG-Knockou) - Henry Tan Setiawan demonstrates using Knockout to create dynamic SVG graphics
+* [Use an observable as a jQuery promise](Use-an-observable-as-a-jQuery-promise)
 * Todo: [Validation](Validation)
 * Todo: [Using Knockout with CoffeeScript](Using-KO-With-CoffeeScript)
 * Todo: [Using Knockout with Ruby on Rails](Using-KO-With-Rails)
