@@ -58,3 +58,6 @@ A grid binding plugin that provides basic integration with the JqGrid jQuery plu
 
 * [ko.datasource](https://github.com/CraigCav/ko.datasource)<br/>
 Datasource Components for KnockoutJs for paging, sorting and filtering remote sources.
+
+* [Knockout-Kendo](http://rniemeyer.github.com/knockout-kendo/)<br/>
+Provides support for binding with Telerik Kendo widgets
