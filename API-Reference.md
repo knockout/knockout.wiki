@@ -1,5 +1,29 @@
+# Alphabetical
+[attr](#attr)  
+[checked](#checked)  
+[click](#click)  
+[css](#css)  
+[disable](#disable)  
+[enable](#enable)  
+[event](#event)  
+[foreach](#foreach)  
+[hasfocus](#hasfocus)  
+[html](#html)  
+[if](#if)  
+[ifnot](#ifnot)  
+[options](#options)  
+[selectedOptions](#selectedOptions)  
+[style](#style)  
+[submit](#submit)  
+[template](#template)  
+[text](#text)  
+[uniqueName](#text)  
+[value](#value)   
+[visible](#visible)  
+[with](#with)
+
 # Bindings
-## attr
+## <a id="attr"></a>attr
 ### Purpose
 Set the value of any attribute for the DOM node.
 ### Parameter
@@ -10,14 +34,18 @@ A JavaScript object in which the property names correspond to attribute names, a
 ## checked
 ### Purpose
 Tie the state of a checkbox or radio button form control to a view model.
-### Methods
+### Mechanisms
 * checkbox state tied to a boolean observable
-When tied to an observable, the javascript thruthiness determines the checked state of the checkbox. When checked it will set the observable to true, when unchecked to false.
-* checkbox state tied to a observable array
-
-When tied to an observableArray, the checkbox's value attribute is used to determine the checked state of the checkbox. If the value is found in the array, it will be checked. If the user checks the box, the value will be added to the array. If unchecked, the value will be removed from the array.
+ + The javascript thruthiness of the observable determines the checked state of the checkbox.
+ + When checked it will set the observable to true.
+ + When unchecked it will set the observable to false.
+* checkbox state tied to an observableArray
+ + If the value of the checkbox's value attribute is found in the array, it will be checked.
+ + When checked, the value will be added to the array.
+ + When unchecked, the value will be removed from the array.
 * radio state tied to an observable value
-Tied to an observable value, if the radio's value attribute matches the observable's value, it will be checked.
+ + If the value of the radio's value attribute matches the observable's value, it will be checked.
+ + When checked, the observable will be set to the radio's value attribute.
 
 ## click
 ## css
