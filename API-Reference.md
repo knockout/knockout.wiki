@@ -41,7 +41,7 @@ Tie the state of a checkbox or radio button form control to a view model.
  + Checking it will set the observable to true.
  + Unchecking it will set the observable to false.
 * **checkbox** state tied to an observableArray
- + Pattern: manipulate a set (or subset of a set), each checkbox tied to one element
+ + Pattern: control the inclusion of an element in a set
  + Initially, if the checkbox's value attribute is found in the array, it will be checked.
  + Checking it will add the value to the array.
  + Unchecking it will remove the value from the array.
