@@ -47,3 +47,5 @@ function tristateRadioObservable(observable) {
 	});
 };
 ```
+# Note
+This is not necessary if there are two possible *textual* values which need to be tristated. This helps in the case where the values must be converted to actual javascript boolean types rather than mere strings, since you can't set a radio's value attribute to a javascript boolean type (that I'm aware of).
