@@ -46,7 +46,7 @@ Tie the state of a checkbox or radio button form control to a view model.
  + Checking it will add the value to the array.
  + Unchecking it will remove the value from the array.
 * **radio** state tied to an observable
- + Pattern: select the value of an enum
+ + Pattern: select the value of an enum (each radio representing one possible value)
  + Initially, if the radio's value attribute matches the observable's value, it will be checked.
  + Checking it will set the observable to the radio's value attribute.
 
