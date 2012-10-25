@@ -27,7 +27,7 @@
 ### Purpose
 Set the value of any attribute of the DOM node.
 ### Parameter
-A JavaScript object in which the property names correspond to attribute names, and the values correspond to the attribute values. If an observable is referenced the value will be updated accordingly.
+A JavaScript object in which the property names correspond to attribute names, and the values correspond to the attribute values. If an observable is referenced the value will be updated accordingly (a one-way binding though).
 ### Example
 `<a data-bind="attr: {'href': url, 'title': linkTitle}">link text</a>`
 
