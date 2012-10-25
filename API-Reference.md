@@ -90,11 +90,11 @@ What you can do
 - plugins
 
 # Common Plugins and Integrations
-mapping
-throttle
-AMD
-RequireJS
-sammy
+- mapping
+- throttle
+- AMD
+- RequireJS
+- sammy
 
 # Resources
 main project website
