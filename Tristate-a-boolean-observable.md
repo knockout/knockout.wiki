@@ -42,7 +42,6 @@ function tristateRadioObservable(observable) {
 			}                
 		},
 		write: function(value) {
-			//alert('got: ' + value);
 			observable(value == 't');
 		}
 	});
