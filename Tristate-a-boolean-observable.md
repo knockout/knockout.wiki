@@ -1,3 +1,4 @@
+# dummy
 # Use Case
 You store a some boolean attribute on a record. However, you require data entry to provide an affirmative selection into either of the true or false state, and must therefore default it to an unknown state.
 
