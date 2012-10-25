@@ -31,7 +31,7 @@ A JavaScript object in which the property names correspond to attribute names, a
 ### Example
 `<a data-bind="attr: {'href': url, 'title': linkTitle}">link text</a>`
 
-## checked
+## <a id="checked"></a>checked
 ### Purpose
 Tie the state of a checkbox or radio button form control to a view model.
 ### Mechanisms
@@ -44,8 +44,11 @@ Tie the state of a checkbox or radio button form control to a view model.
  + Checking it will add the value to the array.
  + Unchecking it will remove the value from the array.
 * **radio** state tied to an observable value
- + Initially, if the value of the radio's value attribute matches the observable's value, it will be checked.
+ + Initially, if the radio's value attribute matches the observable's value, it will be checked.
  + Checking it will set the observable to the radio's value attribute.
+
+### Notes
+Binding order affects checked. In most cases, if using the value binding together with the checked binding, you will want to specify the value binding first. E.g. `data-bind="value: val, checked: checkedValue"` (for both checkbox and radio buttons).
 
 ## click
 ## css
