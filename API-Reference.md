@@ -35,15 +35,18 @@ A JavaScript object in which the property names correspond to attribute names, a
 ### Purpose
 Tie the state of a checkbox or radio button form control to a view model.
 ### Mechanisms
-* **checkbox** state tied to a boolean observable
+* **checkbox** state tied to an observable
+ + Pattern: control a boolean
  + Initially, the javascript thruthiness of the observable determines the checked state of the checkbox.
  + Checking it will set the observable to true.
  + Unchecking it will set the observable to false.
 * **checkbox** state tied to an observableArray
- + Initially, if the value of the checkbox's value attribute is found in the array, it will be checked.
+ + Pattern: manipulate a set (or subset of a set), each checkbox tied to one element
+ + Initially, if the checkbox's value attribute is found in the array, it will be checked.
  + Checking it will add the value to the array.
  + Unchecking it will remove the value from the array.
-* **radio** state tied to an observable value
+* **radio** state tied to an observable
+ + Pattern: select the value of an enum
  + Initially, if the radio's value attribute matches the observable's value, it will be checked.
  + Checking it will set the observable to the radio's value attribute.
 
