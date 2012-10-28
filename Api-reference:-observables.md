@@ -1,6 +1,6 @@
-[Computed](#Computed)
-[Observable](#Observable)
-[ObservableArrays](#ObservableArrays)
+[Computed](#Computed)  
+[Observable](#Observable)  
+[ObservableArrays](#ObservableArrays)  
 
 # <a id="Computed"></a>Computed
 # <a id="Observable"></a>Observable
