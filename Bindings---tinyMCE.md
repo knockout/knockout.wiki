@@ -48,9 +48,14 @@ ko.bindingHandlers.tinymce = {
         //handle destroying an editor (based on what jQuery plugin does)
         ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
             $(element).parent().find("span.mceEditor,div.mceEditor").each(function (i, node) {
-                var ed = tinyMCE.get(node.id.replace(/_parent$/, ""));
+                var tid = node.id.replace( /_parent$/, '' );
+                var ed = tinyMCE.get(tid);
                 if (ed) {
                     ed.remove();
+                    // remove referenced instance if possible.
+                    if(instances_by_id[tid]){
+                      delete instances_by_id[tid];
+                    }
                 }
             });
         });
