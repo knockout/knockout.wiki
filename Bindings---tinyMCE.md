@@ -23,6 +23,13 @@ ko.bindingHandlers.tinymce = {
                 }
             });
 
+            //This is required if you want the HTML Edit Source button to work correctly
+            ed.onBeforeSetContent.add(function (editor, l) { 
+                if (ko.isWriteableObservable(modelValue)) {
+                    modelValue(l.content);
+                }
+            });
+
            ed.onPaste.add(function (ed, evt) { // The paste event for the mouse paste fix.
                 var dom = ed.dom;
                 var doc = ed.getDoc();
