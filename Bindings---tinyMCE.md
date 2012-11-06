@@ -31,7 +31,6 @@ ko.bindingHandlers.tinymce = {
             });
 
            ed.onPaste.add(function (ed, evt) { // The paste event for the mouse paste fix.
-                var dom = ed.dom;
                 var doc = ed.getDoc();
 
                 if (ko.isWriteableObservable(modelValue)) {
@@ -41,7 +40,6 @@ ko.bindingHandlers.tinymce = {
             });
 
             ed.onInit.add(function (ed, evt) { // Make sure observable is updated when leaving editor.
-                var dom = ed.dom;
                 var doc = ed.getDoc();
                 tinymce.dom.Event.add(doc, 'blur', function (e) {
                     if (ko.isWriteableObservable(modelValue)) {
@@ -116,4 +114,4 @@ ko.bindingHandlers.tinymce = {
 
 ```
 
-Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, and Thomas Hallock.
+Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, Thomas Hallock and Drew Freyling.
