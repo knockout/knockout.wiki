@@ -61,3 +61,6 @@ Datasource Components for KnockoutJs for paging, sorting and filtering remote so
 
 * [Knockout-Kendo](http://rniemeyer.github.com/knockout-kendo/)<br/>
 Provides support for binding with Telerik Kendo widgets
+
+* [Knockout-binding-selector](https://github.com/cwdoh/Knockout-Binding-Selector/)<br/>
+Provides conditional binding-overloading for knockoutJs.
