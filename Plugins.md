@@ -64,3 +64,6 @@ Provides support for binding with Telerik Kendo widgets
 
 * [Knockout-binding-selector](https://github.com/cwdoh/Knockout-Binding-Selector/)<br/>
 Provides conditional binding-overloading for knockoutJs.
+
+* [Knockout-Reactor] (https://github.com/ZiadJ/knockoutjs-reactor)<br/>
+Adds the watch function to help simplify the creation of dependencies.
