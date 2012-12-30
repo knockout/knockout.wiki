@@ -67,3 +67,8 @@ Provides conditional binding-overloading for knockoutJs.
 
 * [Knockout-Reactor] (https://github.com/ZiadJ/knockoutjs-reactor)<br/>
 Adds the watch function to help simplify the creation of dependencies.
+
+* [KnockoutApp] (https://github.com/paglias/KnockoutApp)<br/>
+A small framework for building apps with KnockoutJS.<br/>
+It provides a **Model**, a **Collection** to store models and a **Sync** class to communicate with the server.<br/>
+See also the [discussion](https://groups.google.com/d/topic/knockoutjs/qY61iiZkpEY/discussion) on the forum.
