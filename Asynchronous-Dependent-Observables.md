@@ -121,4 +121,6 @@ this.someData = ko.dependentObservable(function() { /* ... */ }, this).extend({ 
 
 When KO 1.3 is released, this page will be updated to show that technique.
 
+**UPDATE**: See [Throttle extender example](http://knockoutjs.com/documentation/throttle-extender.html)
+
 Alternatively, if the community would find it useful, we could consider enhancing all `ko.dependentObservable`s so they are natively aware of `$.Deferred` result types and automatically expose such results asynchronously.
