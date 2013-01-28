@@ -7,6 +7,7 @@ You want to specify the target url in the `href` of an `<a>` tag but tie specifi
 These handlers modify:
 * the `href` attribute on `<a>` tags
 * the `src` attribute on `<img>` tags
+* the `action` attribute on `<form>` tags
 
 # Dependencies
 * requires [URI.js](http://medialize.github.com/URI.js/)
@@ -21,8 +22,8 @@ These handlers modify:
  *  urlq KO binding handler
  *
  *  Purpose:
- *  Control a url's query parameters for href attribute of <a> tags, or src
- *  attribute of <img> tags
+ *  Control a url's query parameters for href attribute of <a> tags, src
+ *  attribute of <img> tags, action attribute of <form> tags
  *
  *  Dependencies:
  *  Requires URI.js from: http://medialize.github.com/URI.js/
@@ -55,6 +56,8 @@ ko.bindingHandlers.urlq = {
 			attr = 'src';
 		} else if (tagName == "a") {
 			attr = 'href';
+		} else if (tagName == "form") {
+			attr = 'action';
 		} else {
 			return;
 		}
@@ -110,6 +113,8 @@ ko.bindingHandlers.urlt = {
 			attr = 'src';
 		} else if (tagName == "a") {
 			attr = 'href';
+		} else if (tagName == "form") {
+			attr = 'action';
 		} else {
 			return;
 		}
@@ -123,6 +128,8 @@ ko.bindingHandlers.urlt = {
 			attr = 'src';
 		} else if (tagName == "a") {
 			attr = 'href';
+		} else if (tagName == "form") {
+			attr = 'action';
 		} else {
 			return;
 		}
