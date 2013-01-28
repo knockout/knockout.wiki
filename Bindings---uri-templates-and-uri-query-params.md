@@ -74,7 +74,7 @@ ko.bindingHandlers.urlq = {
 				url.addSearch(paramName, paramValue);
 			}
 		}
-		element.setAttribute(attr, url.resource());
+		element.setAttribute(attr, url.toString());
 	}
 };
 
@@ -134,7 +134,7 @@ ko.bindingHandlers.urlt = {
 			return;
 		}
 		element.setAttribute(attr,
-				    URI.expand(element[url_template_saved], value).resource());
+				    URI.expand(element[url_template_saved], value).toString());
 	}
 };
 ```
