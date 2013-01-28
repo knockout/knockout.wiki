@@ -15,6 +15,14 @@ These handlers modify:
 * urlt requires the template functionality of URI.js--choose accordingly when building your download
 * could be rewritten to work with [miuri.js](https://github.com/radmen/miuri.js) and/or some other URI-template library without trouble
 
+# Example
+```html
+<ul data-bind="foreach: mylist">
+<li><a href="/page?foo=bar" data-bind="urlq: { id: id }">edit</a> <span data-bind="text: description"></span></li>
+</ul>
+```
+Produces `href="/page?foo=bar&id=123"`
+
 # Code
 ```javascript
 /*****************************************************************************
