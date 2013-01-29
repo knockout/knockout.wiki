@@ -27,10 +27,28 @@ Produces `href="/page?foo=bar&id=123"`
 ```javascript
 /*****************************************************************************
  *
+ *  helper used by both urlq and urlt binding handlers
+ *
+ ****************************************************************************/
+function urlAttrForTagName(element) {
+	//var tagName = ko.utils.tagNameLower(element);
+	var tagName = element && element.tagName && element.tagName.toLowerCase();
+	if (tagName == "img") {
+		return 'src';
+	} else if (tagName == "a") {
+		return 'href';
+	} else if (tagName == "form") {
+		return 'action';
+	} else {
+		return;
+	}
+}
+/*****************************************************************************
+ *
  *  urlq KO binding handler
  *
  *  Purpose:
- *  Control a url's query parameters for href attribute of <a> tags, src
+ *  Control a url's query parameters for href attribute of <a> tags,  src
  *  attribute of <img> tags, action attribute of <form> tags
  *
  *  Dependencies:
@@ -54,27 +72,21 @@ Produces `href="/page?foo=bar&id=123"`
  ****************************************************************************/
 ko.bindingHandlers.urlq = {
 	update: function(element, valueAccessor) {
-		var value = ko.utils.unwrapObservable(valueAccessor()) || {};
+		var value;
 		var paramName;
 		var paramValue;
-		var attr;
 		var url;
-		var tagName = ko.utils.tagNameLower(element);
-		if (tagName == "img") {
-			attr = 'src';
-		} else if (tagName == "a") {
-			attr = 'href';
-		} else if (tagName == "form") {
-			attr = 'action';
-		} else {
+		var attr = urlAttrForTagName(element);
+		if (!attr) {
 			return;
 		}
-		url = URI(element.getAttribute(attr));
+		url   = URI(element.getAttribute(attr));
+		value = ko.utils.unwrapObservable(valueAccessor()) || {};
 		for (paramName in value) {
 			if (typeof paramName != "string") {
 				continue;
 			}
-			var paramValue = ko.utils.unwrapObservable(value[paramName]);
+			paramValue = ko.utils.unwrapObservable(value[paramName]);
 			url.removeSearch(paramName);
 			if (paramValue !== null &&
 			    paramValue != undefined)
@@ -115,34 +127,21 @@ ko.bindingHandlers.urlq = {
 var url_template_saved = '__ko__urlt_template_saved';
 ko.bindingHandlers.urlt = {
 	init: function(element) {
-		var attr;
-		var tagName = ko.utils.tagNameLower(element);
-		if (tagName == "img") {
-			attr = 'src';
-		} else if (tagName == "a") {
-			attr = 'href';
-		} else if (tagName == "form") {
-			attr = 'action';
-		} else {
+		var attr = urlAttrForTagName(element);
+		if (!attr) {
 			return;
 		}
 		element[url_template_saved] = element.getAttribute(attr);
 	},
 	update: function(element, valueAccessor) {
-		var value = ko.toJS(ko.utils.unwrapObservable(valueAccessor()) || {});
-		var attr;
-		var tagName = ko.utils.tagNameLower(element);
-		if (tagName == "img") {
-			attr = 'src';
-		} else if (tagName == "a") {
-			attr = 'href';
-		} else if (tagName == "form") {
-			attr = 'action';
-		} else {
+		var value;
+		var attr = urlAttrForTagName(element);
+		if (!attr) {
 			return;
 		}
+		value = ko.toJS(ko.utils.unwrapObservable(valueAccessor()) || {});
 		element.setAttribute(attr,
-				    URI.expand(element[url_template_saved], value).toString());
+				     URI.expand(element[url_template_saved], value).toString());
 	}
 };
 ```
