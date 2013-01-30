@@ -74,4 +74,8 @@ It provides a **Model**, a **Collection** to store models and a **Sync** class t
 
 * [Pagerjs] (https://github.com/finnsson/pagerjs)<br/>
 The Single Page Application Framework for KnockoutJS.<br/>
+
+* [Observable templates] (https://github.com/GilesBradshaw/Knockout.js-Observable-Template-Engine)
+Get templates from observables - including SVG
+
 See also the [discussion](https://groups.google.com/d/topic/knockoutjs/qY61iiZkpEY/discussion) on the forum.
