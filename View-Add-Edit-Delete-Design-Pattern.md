@@ -282,7 +282,7 @@ The next piece is an "Add" button above the grid.  This button contains click-ev
 `data-bind="click: function() {pageViewModel.startEdit()}"`
 
 
-Next we have our table itself.  The table and thead have no bindings.  The tbody is bound to the `collection` observable.  it also has a `postAction` that will trigger our `tablesorter` logic.
+Next we have our table itself.  The table and thead have no bindings.  The tbody is bound to the `collection` observable.  it also has a `postAction` that will trigger our `tablesorter` logic. Note that `postAction` is not an existing binding; it is simply a placeholder name used to ensure that our `tablesorter` function is called when the bindings are evaluated.
 
 `data-bind="foreach: collection, postAction: tablesorter()"`
 
