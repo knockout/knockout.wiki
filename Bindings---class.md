@@ -35,4 +35,46 @@ Example:
         </tbody>
     </table>
 
-Here's a [demonstation fiddle](http://jsfiddle.net/mbest/NBmjh/) and an [expanded fiddle](http://jsfiddle.net/Koviko/z7gj7/) comparing it to attr (thanks Koviko).
+Here's a [demonstration fiddle](http://jsfiddle.net/mbest/NBmjh/) and an [expanded fiddle](http://jsfiddle.net/Koviko/z7gj7/) comparing it to `attr` (thanks Koviko).
+
+## Observable Array support
+
+Here's an example of the binding which accepts either a single observable or an observable array:
+
+```js
+//
+// Observable CSS Class Binding
+//
+ko.bindingHandlers.cssClass = {
+    update: function (element, valueAccessor) {
+        var cssClass = ko.utils.unwrapObservable(valueAccessor()),
+            prevCssClass = element['__ko__previousClassValue__'];
+        
+        if (Object.prototype.toString.call(prevCssClass) === '[object Array]') {
+            prevCssClass = prevCssClass.concat();
+            
+            ko.utils.arrayForEach(prevCssClass, function (classAccessor) {
+                var value = ko.utils.unwrapObservable(classAccessor);
+                ko.utils.toggleDomNodeCssClass(element, value, false);
+            });
+        } else if (prevCssClass) {
+            ko.utils.toggleDomNodeCssClass(element, prevCssClass, false);
+        }
+        
+        if (Object.prototype.toString.call(cssClass) === '[object Array]') {
+            cssClass = cssClass.concat();
+            
+            ko.utils.arrayForEach(cssClass, function (classAccessor) {
+                var value = ko.utils.unwrapObservable(classAccessor);
+                ko.utils.toggleDomNodeCssClass(element, value, true);
+            });
+        } else if (cssClass) {
+            ko.utils.toggleDomNodeCssClass(element, cssClass, true);
+        }
+        
+        element['__ko__previousClassValue__'] = cssClass;
+    }
+};
+```
+
+Here's an [example Fiddle illustrating its use](http://jsfiddle.net/kamranayub/3ahUA/).
