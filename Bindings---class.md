@@ -54,38 +54,28 @@ Here's an example of the binding which accepts either a single observable or an 
 ko.bindingHandlers['class'] = {
     update: function (element, valueAccessor) {
         var currentValue = ko.utils.unwrapObservable(valueAccessor()),
-            prevValue = element['__ko__previousClassValue__'];
+            prevValue = element['__ko__previousClassValue__'],
+            
+            // Handles updating adding/removing classes
+            addOrRemoveClasses = function (singleValueOrArray, shouldHaveClass) {
+                if (Object.prototype.toString.call(singleValueOrArray) === '[object Array]') {          
+                    ko.utils.arrayForEach(singleValueOrArray, function (cssClass) {
+                      var value = ko.utils.unwrapObservable(cssClass);
+                      ko.utils.toggleDomNodeCssClass(element, value, shouldHaveClass);
+                    });
+                } else if (singleValueOrArray) {
+                    ko.utils.toggleDomNodeCssClass(element, singleValueOrArray, shouldHaveClass);
+                }
+            };
         
         // Remove old value(s) (preserves any existing CSS classes)
-        if (Object.prototype.toString.call(prevValue) === '[object Array]') {
-          
-            // Store a copy of the array
-            prevValue = prevValue.concat();
-            
-            ko.utils.arrayForEach(prevValue, function (cssClass) {
-              var value = ko.utils.unwrapObservable(cssClass);
-              ko.utils.toggleDomNodeCssClass(element, value, false);
-            });
-        } else if (prevValue) {
-            ko.utils.toggleDomNodeCssClass(element, prevValue, false);
-        }
+        addOrRemoveClasses(prevValue, false);
         
         // Set new value(s)
-        if (Object.prototype.toString.call(currentValue) === '[object Array]') {
-          
-            // Store a copy of the array
-            currentValue = currentValue.concat();
-            
-            ko.utils.arrayForEach(currentValue, function (cssClass) {
-              var value = ko.utils.unwrapObservable(cssClass);
-              ko.utils.toggleDomNodeCssClass(element, value, true);
-            });
-        } else if (currentValue) {
-            ko.utils.toggleDomNodeCssClass(element, currentValue, true);
-        }
+        addOrRemoveClasses(currentValue, true);
         
-        // Set previous value
-        element['__ko__previousClassValue__'] = currentValue;
+        // Store a copy of the current value
+        element['__ko__previousClassValue__'] = currentValue.concat();
     }
 };
 ```
