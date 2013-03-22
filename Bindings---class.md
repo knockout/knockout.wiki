@@ -1,5 +1,6 @@
 This binding allows you set an arbitrary css class for an element. It requires jQuery.
 
+```js
     ko.bindingHandlers['class'] = {
         'update': function(element, valueAccessor) {
             if (element['__ko__previousClassValue__']) {
@@ -10,9 +11,11 @@ This binding allows you set an arbitrary css class for an element. It requires j
             element['__ko__previousClassValue__'] = value;
         }
     };
+```
 
 Here's an alternate version that uses Knockout only (no jQuery):
 
+```js
     ko.bindingHandlers['class'] = {
         'update': function(element, valueAccessor) {
             if (element['__ko__previousClassValue__']) {
@@ -23,9 +26,11 @@ Here's an alternate version that uses Knockout only (no jQuery):
             element['__ko__previousClassValue__'] = value;
         }
     };
+```
 
 Example:
 
+```html
     <table>
         <tbody data-bind="foreach: datasets">
             <tr data-bind="class: rowClass">
@@ -34,6 +39,7 @@ Example:
             </tr>
         </tbody>
     </table>
+```
 
 Here's a [demonstration fiddle](http://jsfiddle.net/mbest/NBmjh/) and an [expanded fiddle](http://jsfiddle.net/Koviko/z7gj7/) comparing it to `attr` (thanks Koviko).
 
@@ -45,34 +51,41 @@ Here's an example of the binding which accepts either a single observable or an 
 //
 // Observable CSS Class Binding
 //
-ko.bindingHandlers.cssClass = {
+ko.bindingHandlers['class'] = {
     update: function (element, valueAccessor) {
-        var cssClass = ko.utils.unwrapObservable(valueAccessor()),
-            prevCssClass = element['__ko__previousClassValue__'];
+        var currentValue = ko.utils.unwrapObservable(valueAccessor()),
+            prevValue = element['__ko__previousClassValue__'];
         
-        if (Object.prototype.toString.call(prevCssClass) === '[object Array]') {
-            prevCssClass = prevCssClass.concat();
+        // Remove old value(s) (preserves any existing CSS classes)
+        if (Object.prototype.toString.call(prevValue) === '[object Array]') {
+          
+            // Store a copy of the array
+            prevValue = prevValue.concat();
             
-            ko.utils.arrayForEach(prevCssClass, function (classAccessor) {
-                var value = ko.utils.unwrapObservable(classAccessor);
-                ko.utils.toggleDomNodeCssClass(element, value, false);
+            ko.utils.arrayForEach(prevValue, function (cssClass) {
+              var value = ko.utils.unwrapObservable(cssClass);
+              ko.utils.toggleDomNodeCssClass(element, value, false);
             });
-        } else if (prevCssClass) {
-            ko.utils.toggleDomNodeCssClass(element, prevCssClass, false);
+        } else if (prevValue) {
+            ko.utils.toggleDomNodeCssClass(element, prevValue, false);
         }
         
-        if (Object.prototype.toString.call(cssClass) === '[object Array]') {
-            cssClass = cssClass.concat();
+        // Set new value(s)
+        if (Object.prototype.toString.call(currentValue) === '[object Array]') {
+          
+            // Store a copy of the array
+            currentValue = currentValue.concat();
             
-            ko.utils.arrayForEach(cssClass, function (classAccessor) {
-                var value = ko.utils.unwrapObservable(classAccessor);
-                ko.utils.toggleDomNodeCssClass(element, value, true);
+            ko.utils.arrayForEach(currentValue, function (cssClass) {
+              var value = ko.utils.unwrapObservable(cssClass);
+              ko.utils.toggleDomNodeCssClass(element, value, true);
             });
-        } else if (cssClass) {
-            ko.utils.toggleDomNodeCssClass(element, cssClass, true);
+        } else if (currentValue) {
+            ko.utils.toggleDomNodeCssClass(element, currentValue, true);
         }
         
-        element['__ko__previousClassValue__'] = cssClass;
+        // Set previous value
+        element['__ko__previousClassValue__'] = currentValue;
     }
 };
 ```
