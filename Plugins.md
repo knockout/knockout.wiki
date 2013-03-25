@@ -6,6 +6,9 @@ A complete ORM solution which uses ko.observables as properties and supports hie
 * [Knockout.ACL](https://github.com/plcgi1/knockout.viewNavWithAcl)<br/>
 plugin for show/hide buttons,links corresponding to server data
 
+* [Knockout-Bootstrap](http://billpull.github.com/knockout-bootstrap/)<br/>
+Custom Bindings that utilize Twitter Bootstrap JS plugins
+
 * [Knockout.Dictionary](https://github.com/jamesfoster/knockout.observableDictionary)<br/>
 A comprehensive implementation of an observable dictionary.
 
