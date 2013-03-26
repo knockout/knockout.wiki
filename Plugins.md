@@ -81,4 +81,7 @@ The Single Page Application Framework for KnockoutJS.<br/>
 * [Observable templates] (https://github.com/GilesBradshaw/Knockout.js-Observable-Template-Engine)
 Get templates from observables - including SVG
 
+* [KoExtensions] (https://github.com/hoonzis/KoExtensions)<br/>
+Adds additional bindings to Knockout: **Map** for vizualization on google maps, **Piechart** for rendering any collection as D3JS based pie chart, **Datapicker** to bind input element as bootstrap style date-picker.
+
 See also the [discussion](https://groups.google.com/d/topic/knockoutjs/qY61iiZkpEY/discussion) on the forum.
