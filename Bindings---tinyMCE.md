@@ -114,4 +114,6 @@ ko.bindingHandlers.tinymce = {
 
 ```
 
+Note: to get this to work I had to change the setTimeout intervals to 10 for both setTimeout calls in init_queue_next. Hope this helps somebody else. (Kevin Jones)
+
 Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, Thomas Hallock and Drew Freyling.
