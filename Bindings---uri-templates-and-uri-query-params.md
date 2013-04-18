@@ -18,10 +18,18 @@ These handlers modify:
 # Example
 ```html
 <ul data-bind="foreach: mylist">
-<li><a href="/page?foo=bar" data-bind="urlq: { id: id }">edit</a> <span data-bind="text: description"></span></li>
+<li><a href="/page?foo=bar" data-bind="urlq: { id: id }">edit</a>
+ <span data-bind="text: description"></span></li>
 </ul>
 ```
 Produces `href="/page?foo=bar&id=123"`
+```html
+<ul data-bind="foreach: mylist">
+<li><a href="/page/{foo}{?bar}" data-bind="urlt: { foo: fooValue, bar: barValue }">edit</a>
+ <span data-bind="text: description"></span></li>
+</ul>
+```
+Produces `href="/page/abc?bar=xyz"`
 
 # Code
 ```javascript
