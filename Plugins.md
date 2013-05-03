@@ -22,6 +22,18 @@ Easy way to manage changes of observables and view models with commit/rollback f
 * [Knockout.External-Template-Engine](https://github.com/ifandelse/Knockout.js-External-Template-Engine)<br/>
 The Knockout.js External Template Engine extends Knockout.js to allow both native & jQuery templates to be loaded on-demand from an external resource (i.e. - external HTML file).
 
+* [Knockout.Bootstrap](https://github.com/AndersMalmgren/Knockout.Bootstrap)<br/>
+A template bootstrapper that enables server side templates in a convention over configuration way.
+
+* [Knockout.BindingConventions](https://github.com/AndersMalmgren/Knockout.BindingConventions)<br/>
+Convention over configuration binding provider for KO.
+
+* [Knockout.Combobox](https://github.com/AndersMalmgren/Knockout.Combobox)<br/>
+Combobox binding for KO.
+
+* [Knockout.Concurrency](https://github.com/AndersMalmgren/Knockout.Concurrency)<br/>
+A Concurrency resolver plugin for KO.
+
 * [Knockout.Model](https://github.com/thelinuxlich/knockout.model)<br/>
 Base model for Knockout.js entities, also see [discussion](http://groups.google.com/group/knockoutjs/browse_thread/thread/ebd8b2f2cc4fff72/80b67d7d4602c17d).
 
