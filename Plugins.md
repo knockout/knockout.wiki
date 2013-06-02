@@ -96,4 +96,7 @@ Get templates from observables - including SVG
 * [KoExtensions] (https://github.com/hoonzis/KoExtensions)<br/>
 Adds additional bindings to Knockout: **Map** for vizualization on google maps, **Piechart** for rendering any collection as D3JS based pie chart, **Datapicker** to bind input element as bootstrap style date-picker.
 
+* [ko.extenders.date] (https://github.com/TessaHarmon/ko.extenders.date)<br />
+Simple date formatting extender based on moment.js.
+
 See also the [discussion](https://groups.google.com/d/topic/knockoutjs/qY61iiZkpEY/discussion) on the forum.
