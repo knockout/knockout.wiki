@@ -62,9 +62,6 @@ Validation plugin that provides native validation rules and extensible rule syst
 * [Knockout UI](https://github.com/madcapnmckay/Knockout-UI)<br/>
 Knockout UI is a collection of UI components based on Knockout and JQuery UI.
 
-* [Knockout Raphael](https://github.com/spatools/raphael.knockout)<br />
-Knockout integration into RaphaelJS SVG framework. Make Raphael elements attributes bound to your view models. Help to create rich UI extensions.
-
 * [Knock-Knock validation](https://github.com/Enome/knockknock)<br/>
 Small validation library.
 
