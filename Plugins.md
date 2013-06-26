@@ -65,7 +65,7 @@ Knockout UI is a collection of UI components based on Knockout and JQuery UI.
 * [Knock-Knock validation](https://github.com/Enome/knockknock)<br/>
 Small validation library.
 
-* [hookpunch.js](https://github.com/mightystassen/hookpunch.js)<br/>
+* [hookpunch.js](https://github.com/johannds/hookpunch.js)<br/>
 Adds state tracking and basic undo/revert functionality. Array filters for returning only changed/new objects.
 
 * [Knockout jqGridBinding](https://github.com/CraigCav/Knockout-jqGridBinding)<br/>
