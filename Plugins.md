@@ -36,6 +36,7 @@ A Concurrency resolver plugin for KO.
 
 * [Knockout.Model](https://github.com/thelinuxlich/knockout.model)<br/>
 Base model for Knockout.js entities, also see [discussion](http://groups.google.com/group/knockoutjs/browse_thread/thread/ebd8b2f2cc4fff72/80b67d7d4602c17d).
+It has now a more [advanced fork](https://github.com/explorigin/knockout.model)
 
 * [Knockout.Live](https://github.com/thelinuxlich/knockout.live.plugin)<br/>
 A Knockout plugin that syncs observable variables between all clients automatically.
