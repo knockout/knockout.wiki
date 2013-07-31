@@ -15,6 +15,9 @@ A comprehensive implementation of an observable dictionary.
 * [Knockout.DeferredUpdates](https://github.com/mbest/knockout-deferred-updates)<br/>
 Modifies parts of Knockout’s observable/subscription system to use deferred updates.
 
+* [Knockout.Punches](https://github.com/mbest/knockout.punches)<br/>
+A collection of enhanced binding syntaxes using Knockout 3+
+
 * [Knockout.Editables](https://github.com/romanych/ko.editables)<br/>
 Easy way to manage changes of observables and view models with commit/rollback functionality and `hasChanges` flag.
 <br/>See [simple example](http://romanych.github.com/ko.editables/basic-sample.html) and a bit [advanced](http://romanych.github.com/ko.editables/advanced-sample.html)
@@ -87,6 +90,7 @@ Adds the watch function to help simplify the creation of dependencies.
 * [KnockoutApp] (https://github.com/paglias/KnockoutApp)<br/>
 A small framework for building apps with KnockoutJS.<br/>
 It provides a **Model**, a **Collection** to store models and a **Sync** class to communicate with the server.<br/>
+See also the [discussion](https://groups.google.com/d/topic/knockoutjs/qY61iiZkpEY/discussion) on the forum.
 
 * [Pagerjs] (https://github.com/finnsson/pagerjs)<br/>
 The Single Page Application Framework for KnockoutJS.<br/>
@@ -99,5 +103,3 @@ Adds additional bindings to Knockout: **Map** for vizualization on google maps, 
 
 * [ko.extenders.date] (https://github.com/TessaHarmon/ko.extenders.date)<br />
 Simple date formatting extender based on moment.js.
-
-See also the [discussion](https://groups.google.com/d/topic/knockoutjs/qY61iiZkpEY/discussion) on the forum.
