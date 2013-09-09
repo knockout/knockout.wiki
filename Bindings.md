@@ -16,3 +16,6 @@ Knockout UI is a collection of UI components based on Knockout and JQuery UI.
 
 [ericmbarnard/KoGrid](https://github.com/ericmbarnard/KoGrid)
 A Knockout DataGrid
+
+[gvas/JQuery-UI](http://gvas.github.io/knockout-jqueryui)
+Knockout Bindings for all of the base JQuery UI widgets.
