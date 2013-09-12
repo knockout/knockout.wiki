@@ -116,4 +116,6 @@ ko.bindingHandlers.tinymce = {
 
 Note: to get this to work I had to change the setTimeout intervals to 10 for both setTimeout calls in init_queue_next. Hope this helps somebody else. (Kevin Jones)
 
+Note #2: This didn't work with TinyMCE version 4+. I got it working with 3.5.8. (Mikael Östberg).
+
 Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, Thomas Hallock and Drew Freyling.
