@@ -1,6 +1,8 @@
 ## Demonstration of original version
 http://jsfiddle.net/scottmessinger/yJ5GV/2/
 
+Updated original version: http://jsfiddle.net/MikeEast/yJ5GV/167/
+
 ## Code
 ```javascript
 (function($) {
