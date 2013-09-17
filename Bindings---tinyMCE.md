@@ -121,3 +121,84 @@ Note: to get this to work I had to change the setTimeout intervals to 10 for bot
 Note #2: This didn't work with TinyMCE version 4+. I got it working with 3.5.8. (Mikael Östberg).
 
 Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, Thomas Hallock and Drew Freyling.
+
+
+## Version for tinyMCE 4 (needs polishing)
+## Code
+```javascript
+(function ($) {
+    var instances_by_id = {}; // needed for referencing instances during updates.
+    var init_queue = $.Deferred(); // jQuery deferred object used for creating TinyMCE instances synchronously
+    init_queue.resolve();
+    
+    ko.bindingHandlers.tinymce = {
+        init: function (element, valueAccessor, allBindingsAccessor, context) {
+
+            var options = allBindingsAccessor().tinymceOptions || {};
+            var modelValue = valueAccessor();
+            var value = ko.utils.unwrapObservable(valueAccessor());
+            var $element = $(element);
+
+            options.setup = function (ed) {
+                ed.on('change', function(e) {
+                    if (ko.isWriteableObservable(modelValue)) {
+                        modelValue(ed.getContent());
+                    }
+                });
+                ed.on('keyup', function(e) {
+                    if (ko.isWriteableObservable(modelValue)) {
+                        modelValue(ed.getContent({ format: 'raw' }));
+                    }
+                });
+                ed.on('beforeSetContent', function (e, l) {
+                    if (ko.isWriteableObservable(modelValue)) {
+                        if (typeof(e.content) != 'undefined') {
+                            modelValue(e.content);
+                        }
+                    }
+                });
+            };
+
+            //handle destroying an editor 
+            ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
+                $(element).parent().find("span.mceEditor,div.mceEditor").each(function (i, node) {
+                    var tid = node.id.replace(/_parent$/, '');
+                    var ed = tinymce.get(tid);
+                    if (ed) {
+                        ed.remove();
+                        // remove referenced instance if possible.
+                        if (instances_by_id[tid]) {
+                            delete instances_by_id[tid];
+                        }
+                    }
+                });
+            });
+
+            setTimeout(function () {
+                    if (!element.id) {
+                        element.id = tinymce.DOM.uniqueId();
+                    }
+                    tinyMCE.init(options);
+                    tinymce.execCommand("mceAddEditor", true, element.id);
+            }, 0);
+            $element.html(value);
+
+        },
+        update: function (element, valueAccessor, allBindingsAccessor, context) {
+            var $element = $(element);
+            var value = ko.utils.unwrapObservable(valueAccessor());
+            var id = $element.attr('id');
+        
+            //handle programmatic updates to the observable
+            // also makes sure it doesn't update it if it's the same. 
+            // otherwise, it will reload the instance, causing the cursor to jump.
+            if (id !== undefined ) {
+                var content = tinyMCE.get(id).getContent({ format: 'raw' });
+                if (content !== value) {
+                    $element.html(value);
+                }
+            }
+        }
+    };
+}(jQuery));
+```
