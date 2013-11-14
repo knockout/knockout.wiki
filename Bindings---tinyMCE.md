@@ -142,18 +142,28 @@ Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, T
             options.setup = function (ed) {
                 ed.on('change', function (e) {
                     if (ko.isWriteableObservable(modelValue)) {
-                        modelValue(this.getContent());
+                        var current = modelValue();
+                        if(current !== this.getContent()) {
+                            modelValue(this.getContent());
+                        }
                     }
                 });
                 ed.on('keyup', function (e) {
                     if (ko.isWriteableObservable(modelValue)) {
-                        modelValue(this.getContent({ format: 'raw' }));
+                        var current = modelValue();
+                        var editorValue = this.getContent({ format: 'raw' });
+                        if(current !== editorValue) {
+                            modelValue(editorValue);
+                        }
                     }
                 });
                 ed.on('beforeSetContent', function (e, l) {
                     if (ko.isWriteableObservable(modelValue)) {
                         if (typeof (e.content) != 'undefined') {
-                            modelValue(e.content);
+                           var current = modelValue();
+                           if(current !== e.content) {
+                               modelValue(e.content);
+                           }
                         }
                     }
                 });
@@ -199,6 +209,8 @@ Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, T
                 var content = tinymceInstance.getContent({ format: 'raw' });
                 if (content !== value) {
                     $element.html(value);
+                    //this should be more proper but ctr+c, ctr+v is broken, above need fixing
+                    //tinymceInstance.setContent(value,{ format: 'raw' })
                 }
             }
         }
