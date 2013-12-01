@@ -103,3 +103,6 @@ Adds additional bindings to Knockout: **Map** for vizualization on google maps, 
 
 * [ko.extenders.date] (https://github.com/TessaHarmon/ko.extenders.date)<br />
 Simple date formatting extender based on moment.js.
+
+* [ko.types](https://github.com/manuel-guilbault/ko.types)<br />
+Extenders for restricting observables types and created binded observables for automatic value type conversion.
