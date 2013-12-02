@@ -105,4 +105,5 @@ Adds additional bindings to Knockout: **Map** for vizualization on google maps, 
 Simple date formatting extender based on moment.js.
 
 * [ko.types](https://github.com/manuel-guilbault/ko.types)<br />
-Extenders for restricting observables types and created binded observables for automatic value type conversion.
+An extender to create converter observables that are bound to their source and that convert values back and forth (ex: format to string and parse from string).
+Also, an extender for restricting the value type that can be set to an observable.
