@@ -107,3 +107,6 @@ Simple date formatting extender based on moment.js.
 * [ko.types](https://github.com/manuel-guilbault/ko.types)<br />
 An extender to create converter observables that are bound to their source and that convert values back and forth (ex: format to string and parse from string).
 Also, an extender for restricting the value type that can be set to an observable.
+
+* [ko.widget] (http://gaevoy.github.io/ko.widget)<br />
+Building block for your web application. Single Page Application, Composition, Isolation, Panels and Windows all these features are supported by **ko.widget**. It is small, powerful and easy to learn plugin for KnockoutJS.
