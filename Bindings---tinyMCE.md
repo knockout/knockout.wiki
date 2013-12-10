@@ -124,6 +124,9 @@ Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, T
 
 
 ## Version for tinyMCE 4 (needs polishing)
+
+An original version for TinyMCE 4.0 implemented with TinyMCE jQuery Plugin https://github.com/michaelpapworth/tinymce-knockout-binding
+
 ## Code
 ```javascript
 (function ($) {
