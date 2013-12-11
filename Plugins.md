@@ -110,3 +110,6 @@ Also, an extender for restricting the value type that can be set to an observabl
 
 * [ko.widget] (http://gaevoy.github.io/ko.widget)<br />
 Building block for your web application. Single Page Application, Composition, Isolation, Panels and Windows all these features are supported by **ko.widget**. It is small, powerful and easy to learn plugin for KnockoutJS.
+
+* [knockout-hint] (http://sstude.com/knockout-hint)<br />
+Knockout binding handler that allows you to display hints on the page.
