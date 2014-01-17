@@ -1,0 +1,1 @@
+There is a validation library provided by [Knockout-Contrib/Knockout-Validation](https://github.com/Knockout-Contrib/Knockout-Validation), which may be useful to you.
