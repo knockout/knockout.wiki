@@ -19,3 +19,9 @@ A Knockout DataGrid
 
 [gvas/JQuery-UI](http://gvas.github.io/knockout-jqueryui)
 Knockout Bindings for all of the base JQuery UI widgets.
+
+[Knockout-Contrib](https://github.com/Knockout-Contrib) 
+Has a Knockout Validation extension, and DataGrid
+
+[Knockout.Extensions](https://github.com/CogShift/Knockout.Extensions)
+Has a DataTable binding extension
