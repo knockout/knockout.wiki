@@ -122,10 +122,13 @@ Note #2: This didn't work with TinyMCE version 4+. I got it working with 3.5.8. 
 
 Initial version by Ryan Niemeyer. Updated by Scott Messinger, Frederik Raabye, Thomas Hallock and Drew Freyling.
 
+## Version for TinyMCE 4 & TinyMCE jQuery Plugin
 
-## Version for tinyMCE 4 (needs polishing)
+Source: https://github.com/michaelpapworth/tinymce-knockout-binding
 
-An original version for TinyMCE 4.0 implemented with TinyMCE jQuery Plugin https://github.com/michaelpapworth/tinymce-knockout-binding
+Release: https://www.nuget.org/packages/tinymce-knockout-binding
+
+## Version for TinyMCE 4 (needs polishing)
 
 ## Code
 ```javascript
