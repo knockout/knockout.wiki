@@ -1,5 +1,5 @@
 ## List of Bindings
-* [[Bindings - tinyMCE]]
+* [[Bindings - TinyMCE]]
 * [[Bindings - jqueryui widgets]]
 * [[Bindings - contenteditable]]
 * [[Bindings - async]] - The async wrapper binding can be used to isolate bindings.
