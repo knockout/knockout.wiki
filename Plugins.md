@@ -91,7 +91,7 @@ Knockout bindings for the jQuery UI widgets.
 Provides conditional binding-overloading for knockoutJs.
 
 * [Knockout-Reactor] (https://github.com/ZiadJ/knockoutjs-reactor)<br/>
-Adds the watch function to help simplify the creation of dependencies.
+Adds the ability to watch nested observables and create dependencies with minimal coding. It goes beyond the **`ko.observableArray`** function by allowing the tracking of all subscribables nested within the array elements dynamically.
 
 * [KnockoutApp] (https://github.com/paglias/KnockoutApp)<br/>
 A small framework for building apps with KnockoutJS.<br/>
