@@ -25,3 +25,24 @@ Has a Knockout Validation extension, and DataGrid
 
 [Knockout.Extensions](https://github.com/CogShift/Knockout.Extensions)
 Has a DataTable binding extension
+
+[Knockout.Modal.Colorbox](https://github.com/grofit/knockout.modal.colorbox)
+A binding for applying modal behavior bindings to the view, currently only has colorbox implementation.
+
+[Knockout.Lock](https://github.com/grofit/knockout.lock)
+A binding for locking or unlocking elements, such as forms during ajax actions etc
+
+[Knockout.Typing](https://github.com/grofit/knockout.typing)
+A binding for raising callbacks when a user types or stops typing in a field
+
+[Knockout.Files](https://github.com/grofit/knockout.files)
+A binding for loading files locally via filereader
+
+[Knockout.Gravatar](https://github.com/grofit/knockout.gravatar)
+A binding for displaying gravatar images
+
+[Knockout.Tooltip](https://github.com/grofit/knockout.tooltip)
+A binding for displaying tooltips on elements, using qtip2 for tooltip behavior
+
+[Knockout.Watermark](https://github.com/grofit/knockout.watermark)
+A binding for displaying watermarks on input fields, uses jquery watermark for behavior
