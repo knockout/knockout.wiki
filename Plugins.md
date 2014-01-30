@@ -50,6 +50,9 @@ A Knockout plugin that syncs observable variables between all clients automatica
 * [Knockout.Mapping](http://knockoutjs.com/documentation/plugins-mapping.html)<br/>
 The mapping plugin gives you a straightforward way to map a JavaScript object into a view model with the appropriate observables. 
 
+* [Knockout.Mapping.Merge](https://github.com/grofit/knockout.mapping.merge)<br/>
+An extension to the mapping plugin which allows merging of data into existing view models, this can be useful when models need updating from json but have validation rules or other extensions applied.
+
 * [Knockout.Namespaces](https://github.com/hunterloftis/knockout.namespaces)<br/>
 Multiple KnockoutJS ViewModels (separated by namespaces).<br/> 
 Compatible with the global namespace as well (standard global 'data-bind' ViewModel).
