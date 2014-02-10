@@ -124,4 +124,4 @@ Building block for your web application. Single Page Application, Composition, I
 Knockout binding handler that allows you to display hints on the page.
 
 * [knockout-groupedOptions] (https://github.com/Supertext/knockout.groupedOptions/)<br />
-A custom binding which offers <select> tags containing <optgroup> elements.
+A custom binding which offers &lt;select&gt; tags containing &lt;optgroup&gt; elements.
