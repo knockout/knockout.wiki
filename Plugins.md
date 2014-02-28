@@ -40,6 +40,9 @@ Combobox binding for KO.
 * [Knockout.Concurrency](https://github.com/AndersMalmgren/Knockout.Concurrency)<br/>
 A Concurrency resolver plugin for KO.
 
+* [Knockout.LazyLoad](https://github.com/seantimm/Knockout.LazyLoad)<br/>
+Lazy load images from your Knockout model while scrolling
+
 * [Knockout.Model](https://github.com/thelinuxlich/knockout.model)<br/>
 Base model for Knockout.js entities, also see [discussion](http://groups.google.com/group/knockoutjs/browse_thread/thread/ebd8b2f2cc4fff72/80b67d7d4602c17d).
 It has now a more [advanced fork](https://github.com/explorigin/knockout.model)
