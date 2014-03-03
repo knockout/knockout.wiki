@@ -29,6 +29,9 @@ Has a DataTable binding extension
 [Knockout.Modal.Colorbox](https://github.com/grofit/knockout.modal.colorbox)
 A binding for applying modal behavior bindings to the view, currently only has colorbox implementation.
 
+[Knockout.Tab](https://github.com/grofit/knockout.tab)
+A binding for applying tabbed behavior bindings to the view.
+
 [Knockout.Lock](https://github.com/grofit/knockout.lock)
 A binding for locking or unlocking elements, such as forms during ajax actions etc
 
