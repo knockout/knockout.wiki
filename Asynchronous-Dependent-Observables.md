@@ -119,8 +119,5 @@ With Knockout 1.3, it will be possible to express this kind of facility as an "e
 this.someData = ko.computed(function() { /* ... */ }, this).extend({ async: true });
 ```
 
-When KO 1.3 is released, this page will be updated to show that technique.
-
 A version using an extender is published here: http://smellegantcode.wordpress.com/2012/12/10/asynchronous-computed-observables-in-knockout-js/
 
-Alternatively, if the community would find it useful, we could consider enhancing all `ko.computed`s so they are natively aware of `$.Deferred` result types and automatically expose such results asynchronously.
