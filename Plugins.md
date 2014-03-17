@@ -1,5 +1,8 @@
 Here is a list of known plugins and enhancements for Knockout. Note that these are unofficial (caveat developer :). Plugin Developers, please feel free to add your contributions!
 
+* [Logger](https://github.com/onlyurei/knockout-logger-js)<br/>
+A logger that output to the page and/or the console
+
 * [Entity Spaces](https://github.com/EntitySpaces/entityspaces.js)<br/>
 A complete ORM solution which uses ko.observables as properties and supports hierarchical data models
 
