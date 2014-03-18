@@ -113,7 +113,7 @@ function asyncComputed(evaluator, owner) {
 
 ## Using an extender
 
-With Knockout 1.3, it will be possible to express this kind of facility as an "extender", so you could turn any computed observable into a `$.Deferred`-aware one like this:
+With Knockout 1.3, it became possible to express this kind of facility as an "extender", so you could turn any computed observable into a `$.Deferred`-aware one like this:
 
 ```javascript
 this.someData = ko.computed(function() { /* ... */ }, this).extend({ async: true });
