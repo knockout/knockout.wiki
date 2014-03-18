@@ -6,7 +6,7 @@ To load your view model in Ajax you can use the built in `JsonResult` functional
 
 ### ViewModel Loaded in View
 
-There multiple ways to load a static ViewModel in your view:
+Multiple ways to load a static ViewModel in your view:
 
 #### Explicit ViewModel javascript coding with value assignment
 
@@ -16,11 +16,23 @@ In your MVC view you can manually code the ViewModel class by hand and assign va
         property1: @Model.SomeValue
     };
 
-#### [`Json.Encode`](http://msdn.microsoft.com/en-us/library/system.web.helpers.json.encode.aspx) with the [`ko.mapping` plugin](http://knockoutjs.com/documentation/plugins-mapping.html)
+#### Using [Json.NET](http://james.newtonking.com/json) to JSON encode your server-side `Model` directly in your view
 
-Using this method you can serialize an object (typically your MVC Model class) directly in your Javascript code using something similar to: 
+This method avoids "[the nightmare that is JSON Dates](http://www.hanselman.com/blog/OnTheNightmareThatIsJSONDatesPlusJSONNETAndASPNETWebAPI.aspx)" because it uses [Json.NET](http://james.newtonking.com/json) instead of Microsoft's own [Json.Encode](http://msdn.microsoft.com/en-us/library/system.web.helpers.json.encode.aspx). It comes standard in newer versions of ASP.NET MVC, but you can also [get Json.NET from NuGet](https://www.nuget.org/packages/Newtonsoft.Json/).
 
-    ko.mapping.fromJS(@Json.Encode(Model))
+    @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model))
+
+##### Avoid using [Json.Encode](http://msdn.microsoft.com/en-us/library/system.web.helpers.json.encode.aspx)
+
+Like Json.NET, this method can serialize an object (typically your MVC Model class) directly in your Javascript code, but you may discover that the non-standard JSON it outputs is more trouble than it is worth.
+
+    @Json.Encode(Model)
+
+#### Using the [`ko.mapping` plugin](http://knockoutjs.com/documentation/plugins-mapping.html)
+
+The mapping plugin gives you a straightforward way to map a plain JavaScript object into a view model with the appropriate observables. This is an alternative to manually writing your own JavaScript code that constructs a view model based on some data you’ve fetched from the server. 
+
+    ko.mapping.fromJS(@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model)))
 
 #### Serializing directly to an object decorated with observables
 
