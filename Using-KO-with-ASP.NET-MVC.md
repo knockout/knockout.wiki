@@ -39,3 +39,9 @@ The mapping plugin gives you a straightforward way to map a plain JavaScript obj
 There are some third party libraries or custom code HTML helpers that can help you to automatically write out a javascript object with Knockout observables or tags with the `data-bind` attribute.  Here are a few of them:
 
  * [FluentJSON.NET](https://github.com/paultyng/FluentJson.NET)
+
+### Handle complex scenarios with custom JS view models
+
+Automated tools like those listed above are great&mdash;except when they're not. Don't forget about rolling your own JavaScript view model. Although not specific to MVC, here is a great example of just that:
+
+ * [A Simple Editor Pattern for Knockout.js](http://www.knockmeout.net/2013/01/simple-editor-pattern-knockout-js.html)
