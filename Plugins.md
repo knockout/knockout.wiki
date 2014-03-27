@@ -131,3 +131,6 @@ Knockout binding handler that allows you to display hints on the page.
 
 * [knockout.groupedOptions] (https://github.com/Supertext/knockout.groupedOptions/)<br />
 A custom binding which offers &lt;select&gt; tags containing &lt;optgroup&gt; elements.
+
+* [knockout-relational] (https://github.com/asaake/knockout-relational)<br />
+relational model mapping library. attributes is knockout observable.
