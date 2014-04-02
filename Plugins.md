@@ -137,3 +137,6 @@ relational model mapping library. attributes is knockout observable.
 
 * [knockout-bindings-coffee-script-plugin] (https://github.com/asaake/knockout-bindings-coffee-script-plugin)<br />
 Add the CoffeeScript syntax to Knockout data-bind syntax.
+
+* [knockout-Memento] (https://github.com/mmjr/Knockout-Memento)<br />
+Attach observable's to undo/redo stacks.
