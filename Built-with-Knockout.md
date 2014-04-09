@@ -1,21 +1,18 @@
-[Abstract - An opensource drafting tool](http://brislink.github.io/Abstract/)
+If you want to add your project, use a 2nd level heading and a link for the title, and if you like you can write something about working with knockout as well as provide a screenshot (but let's keep it to one per project.)
 
-Abstract is a preview on demand markdown editor that allows you to save you drafts right in the browser. Uses knockout.js extensively 
+## [Abstract - An opensource drafting tool](http://brislink.github.io/Abstract/)
 
-
-## Screenshots
-
-###Editor
+Abstract is a preview on demand markdown editor that allows you to save you drafts right in the browser. Uses knockout.js extensively. [Repo on GitHub](https://github.com/brislink/Abstract).
 
 ![editor](http://farm8.staticflickr.com/7423/8909643011_0e94ef06a4_o.gif)
 
-###preview
 
-![preview](http://farm4.staticflickr.com/3834/8909643267_c11828a3e1_o.gif)
-
-
-checkout the [repository](https://github.com/brislink/Abstract) for a complete list of features
-
-[BootStrapToday - Intelligent Workspace for Smart Teams](http://bootstraptoday.com)
+## [BootStrapToday - Intelligent Workspace for Smart Teams](http://bootstraptoday.com)
 
 [![BootStrapToday-Ticket Detail](http://blog.bootstraptoday.com/assets/ticket-Copy.png)](http://bootstraptoday.com)
+
+## [Giflr - a front-end web app for making animated GIF images](http://giflr.com)
+
+Giflr uses knockout to tie together all logic of the interface. I've ([this is me](https://github.com/fredrikekelund)) thoroughly enjoyed working with knockout for this personal project, and feel it provides both immense power and ease of use.
+
+![Giflr in action](http://i.imgur.com/Fm1HlmQ.png)
