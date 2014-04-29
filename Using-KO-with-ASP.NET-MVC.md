@@ -18,11 +18,13 @@ In your MVC view you can manually code the ViewModel class by hand and assign va
 
 #### Using [Json.NET](http://james.newtonking.com/json) to JSON encode your server-side `Model` directly in your view
 
-This method avoids "[the nightmare that is JSON Dates](http://www.hanselman.com/blog/OnTheNightmareThatIsJSONDatesPlusJSONNETAndASPNETWebAPI.aspx)" because it uses [Json.NET](http://james.newtonking.com/json) instead of Microsoft's own [Json.Encode](http://msdn.microsoft.com/en-us/library/system.web.helpers.json.encode.aspx). It comes standard in newer versions of ASP.NET MVC, but you can also [get Json.NET from NuGet](https://www.nuget.org/packages/Newtonsoft.Json/).
+This method avoids "[the nightmare that is JSON Dates](http://www.hanselman.com/blog/OnTheNightmareThatIsJSONDatesPlusJSONNETAndASPNETWebAPI.aspx)" because it uses [Json.NET](http://james.newtonking.com/json) instead of Microsoft's own [Json.Encode](http://msdn.microsoft.com/en-us/library/system.web.helpers.json.encode.aspx). It comes standard in newer versions of ASP.NET MVC, but you can also [get Json.NET from NuGet](https://www.nuget.org/packages/Newtonsoft.Json/). Note the use of the JavaScript method `JSON.parse` and `HttpUtility.JavaScriptStringEncode` server-side to avoid injection issues by escaping output.
 
-    @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model))
+    JSON.parse("@Html.Raw(HttpUtility.JavaScriptStringEncode(
+        JsonConvert.SerializeObject(Model)
+    ))");
 
-##### Avoid using [Json.Encode](http://msdn.microsoft.com/en-us/library/system.web.helpers.json.encode.aspx)
+#### Using [Json.Encode](http://msdn.microsoft.com/en-us/library/system.web.helpers.json.encode.aspx)
 
 Like Json.NET, this method can serialize an object (typically your MVC Model class) directly in your Javascript code, but you may discover that the non-standard JSON it outputs is more trouble than it is worth.
 
