@@ -137,3 +137,6 @@ relational model mapping library. attributes is knockout observable.
 
 * [knockout-Memento] (https://github.com/mmjr/Knockout-Memento)<br />
 Attach observable's to undo/redo stacks.
+
+* [ko-validate](https://github.com/tyrsius/ko-validate)<br />
+Knockout validation with a flexible extender and a custom binding handler.
