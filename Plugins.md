@@ -140,3 +140,6 @@ Attach observable's to undo/redo stacks.
 
 * [ko-validate](https://github.com/tyrsius/ko-validate)<br />
 Knockout validation with a flexible extender and a custom binding handler.
+
+* [ko.routing](http://www.mvc-controls.com/free_software/ko_routing)<br />
+ko.routing is a light, flexible router for knockout.
