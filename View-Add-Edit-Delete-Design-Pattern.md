@@ -1,20 +1,20 @@
-# View / Add / Edit / Delete Design Patter
+# View / Add / Edit / Delete Design Pattern
 
-I write a lot of web applications.  In general, to me this means a front end web page containing data from a database fetched through services.  Specifically, I use .Net technology for the server-side functionality.
-Recently I started working with Knockout.js.  This client-side scripting technology lays quite comfortably between the presentation layer and the data layer fulfilling the design pattern known as MVVM – Model View View Model.
-I love Knockout.  It’s changed the way I think about web design permanently.  And this is a good thing.  In this article I will be exploring one re-usable technique I’ve been employing to handle the very common task of Viewing, Editing, Adding, and Deleting records from a web page.  
+I write a lot of web applications.  In general, to me this means a front end web page containing data from a database fetched through services.  Specifically, I use ASP.NET technology for the server-side functionality.
+Recently I started working with Knockout.js.  This client-side scripting technology lays quite comfortably between the presentation layer and the data layer fulfilling the design pattern known as MVVM – Model View View-Model.
+I love Knockout.  It’s changed the way I think about web design permanently.  And this is a good thing.  In this article I will be exploring one re-usable technique I've been employing to handle the very common task of Viewing, Editing, Adding, and Deleting records from a web page.  
 
 ***
 ### Dependencies
 
-1. Jquery - version 1.6.3
-2. Jquery tmpl - 1.0.0pre
+1. jQuery - version 1.6.3
+2. jQuery tmpl - 1.0.0pre
 3. Knockout - version 1.3beta
 4. Knockout Mapping plugin
-5. Jquery Table Sorter plugin
+5. jQuery Table Sorter plugin
 
 ### Warning
-This isn’t a best-practice or full-description blog.  This is a method I’ve worked out that seems to be working for me.  Could there be a more efficient way of doing things?  Can’t there always?  So, take what I’ve done here with a grain of salt.  I’ve already found spots in the approach below that scream inefficient and am working on some ways of tightening that up.
+This isn't a best-practice or full-description blog.  This is a method I've worked out that seems to be working for me.  Could there be a more efficient way of doing things?  Can’t there always?  So, take what I've done here with a grain of salt.  I've already found spots in the approach below that scream inefficient and am working on some ways of tightening that up.
 
 ### Assumptions
 I tend to work on data sets that are manageable in size.  I’m talking <1000 records at a time.  If you are working on giant data sets with millions of records, I’m pretty sure the approach below is going to be a bit too slow.  And by a bit, I mean, unmanageably slow!
@@ -28,10 +28,10 @@ I tend to work on data sets that are manageable in size.  I’m talking <1000 re
 6. The record editor has a CANCEL feature that allows the user to make changes on the form, but upon cancel see no changes in the grid.
 7. Clicking SAVE in the editor results in the record being submitted to the server, the editor hidden, and the grid refreshed to contain the new/updated information.
 
-This design pattern is everywhere in my applications, so I’ve taken a lot of time to narrow down the most relevant bits.  Of course, there are other considerations like conditional select controls and form validation, but these 7 items are the non-negotiable pieces IMHO.
+This design pattern is everywhere in my applications, so I've taken a lot of time to narrow down the most relevant bits.  Of course, there are other considerations like conditional select controls and form validation, but these 7 items are the non-negotiable pieces IMHO.
 
 ### 0. Base Model
-Before we can start building this model and HTML we will define our "base" data model.  This has a ton of advantages and only really on serious drawback.  As for the advantages, I'll let the rest of this article speak to that.  The disadvantage is de-coupling your data model from your server-side model.  We will be creating a javascript/knockout representation of an "object" that will need to be maintained against whatever your server needs.  In my experience, when I change the data model on the server-side, I have to make changes to my client side stuff, so this isn't a big deal - but it is one more thing to remember.
+Before we can start building this model and HTML we will define our "base" data model.  This has a ton of advantages and only really on serious drawback.  As for the advantages, I'll let the rest of this article speak to that.  The disadvantage is decoupling your data model from your server-side model.  We will be creating a JavaScript/Knockout representation of an "object" that will need to be maintained against whatever your server needs.  In my experience, when I change the data model on the server-side, I have to make changes to my client side stuff, so this isn't a big deal - but it is one more thing to remember.
 
 We will use this base model as the initial value of our form and any time we want to insert data.  So, the values we give the observables will also act as default values.
 
@@ -52,7 +52,7 @@ var baseModel = function(){
 ### 1. Grid of Records
 
 We need a way to fetch our data from the server.  I’ll leave it to you to work out a method to get and compile valid JSON results for a collection of objects.  I’m just going to show you how I fetch them in my view model.
-I’ve created a little re-usable script to fetch JSON data and return it as a javascript object.  As with most of my Javascript, I like to store re-usable code in its own namespace.  My utility namespace is called "myUtes" which you will see popping up from time to time in this code.
+I've created a little re-usable script to fetch JSON data and return it as a JavaScript object.  As with most of my JavaScript, I like to store re-usable code in its own namespace.  My utility namespace is called `myUtes` which you will see popping up from time to time in this code.
 
 
 ```javascript
@@ -83,7 +83,7 @@ myUtes.AjaxtoJSON = function (params)
     return result;
 ```
 
-The code above shouldn't look to complicated.  There is one piece I've come to rely heavily on.  I have a little utility javascript that determines the Root Url of the page using the script.  This is a very nice way of making reusable code that needs to know where the page sits in the solution.
+The code above shouldn't look to complicated.  There is one piece I've come to rely heavily on.  I have a little utility JavaScript that determines the Root URL of the page using the script.  This is a very nice way of making reusable code that needs to know where the page sits in the solution.
 
 ```javascript
 myUtes.getRootUrl = function () {
@@ -94,7 +94,7 @@ myUtes.getRootUrl = function () {
 };
 ```
 
-I should also mention that `zeroValue` is another little trick I like to use.  Many times I will use this AjaxtoJSON function to retrieve choices used in a `select`.  It is very handy to occasionally make these dropdowns contain something like "Choose One" at the top when the value is optional.  However, it is too hacky for my tastes to put "Choose One" in my database.  So, I use `zeroValue` to store a "first choice" that gets pushed in to my result.  A typical call would look something like this.
+I should also mention that `zeroValue` is another little trick I like to use.  Many times I will use this `AjaxtoJSON` function to retrieve choices used in a `<select>`.  It is very handy to occasionally make these drop-downs contain something like "Choose One" at the top when the value is optional.  However, it is too hacky for my tastes to put "Choose One" in my database.  So, I use `zeroValue` to store a "first choice" that gets pushed in to my result.  A typical call would look something like this.
 
 ```javascript
             myUtes.AjaxtoJSON({
@@ -106,7 +106,7 @@ I should also mention that `zeroValue` is another little trick I like to use.  M
             })
 ```
 
-In the above example, we could call for a list of Countries and get an added element pushed in to the array with the value of "0" and a choice text of : Select One.
+In the above example, we could call for a list of Countries and get an added element pushed in to the array with the value of "0" and a choice text of : "Select One".
 
 
 
@@ -183,7 +183,7 @@ This is important because tablesorter.js does not like to trigger updates and so
         )
 ```
 
-`collection:` is the heart and soul of the view model.  This will hold all of the People objects called from the server and be used as the observable bound to our table rows.  In this example I am not sending any serviceData in to my ajax function, but of course this is where you could add filters and search parameters, etc.
+`collection:` is the heart and soul of the view model.  This will hold all of the People objects called from the server and be used as the observable bound to our table rows.  In this example I am not sending any `serviceData` in to my ajax function, but of course this is where you could add filters and search parameters, etc.
 
 ```javascript
 startEdit: function (data) {
@@ -201,9 +201,9 @@ startEdit: function (data) {
         }
 ```
 
-`startEdit` will be triggered in one of two ways.  First - when adding a new record, and second - when editing an existing record.  When we want to add a new record we will pass NOTHING to startEdit() and thus the logic above tells knockout to set our `selected:` observable to our `baseModel()`.  This is extremely helpful in that our editor bindings will then reflect a clean blank record with any defaults we've defined in our baseModel.
+`startEdit` will be triggered in one of two ways.  First - when adding a new record, and second - when editing an existing record.  When we want to add a new record we will pass NOTHING to `startEdit()` and thus the logic above tells knockout to set our `selected:` observable to our `baseModel()`.  This is extremely helpful in that our editor bindings will then reflect a clean blank record with any defaults we've defined in our `baseModel`.
 
-Otherwise, we will be calling `startEdit` with a click event on our table row.  At that time we'll pass the row data to startEdit and thus, startEdit will set `selected:` to the row data.
+Otherwise, we will be calling `startEdit` with a click event on our table row.  At that time we'll pass the row data to `startEdit` so it will set `selected:` to the row data.
 
 `showEditor` is a simple boolean observable that we use to toggle elements in our HTML between our editor view and read-only view.
 
@@ -211,7 +211,7 @@ Otherwise, we will be calling `startEdit` with a click event on our table row.  
 
 I use `isNew` to show or hide portions of the editor.
 
-`selected:` observable is set to our baseModel by default, but as each row is selected for editing, it is used to stored the "active" data. 
+`selected:` observable is set to our `baseModel` by default, but as each row is selected for editing, it is used to stored the "active" data. 
 
 `cancelEdit` is a function we will use as a click event on our Cancel button in the UI.  Right now it just serves to toggle the views between read-only and editor, but of course you could handle other data cleanup when a user cancels editing. 
 
@@ -253,7 +253,7 @@ First, the whole grid is wrapped in a `<div>` tag with a data binding of:
 
 `data-bind="showHide: !showEditor()" class="hidden"`
 
-`showHide` is a a little knockout custom binding I've added that spices up the UI with some jquery effect.  It's a simple True/False observable that uses jquery's show() and hide() methods to manipulate the DOM element.
+`showHide` is a a little Knockout custom binding I've added that spices up the UI with some jQuery effect.  It's a simple True/False observable that uses jQuery's show() and hide() methods to manipulate the DOM element.
 
 ```javascript
 
@@ -278,23 +278,24 @@ ko.bindingHandlers.showHide = {
 ```
 
 
-The next piece is an "Add" button above the grid.  This button contains click-event binding that will call our startEdit() function passing in NO DATA telling startEdit() that we want a blank record.
+The next piece is an "Add" button above the grid.  This button contains click-event binding that will call our `startEdit()` function passing in NO DATA telling `startEdit()` that we want a blank record.
+
 `data-bind="click: function() {pageViewModel.startEdit()}"`
 
 
-Next we have our table itself.  The table and thead have no bindings.  The tbody is bound to the `collection` observable.  it also has a `postAction` that will trigger our `tablesorter` logic. Note that `postAction` is not an existing binding; it is simply a placeholder name used to ensure that our `tablesorter` function is called when the bindings are evaluated.
+Next we have our table itself.  The `<table>` and `<thead>` have no bindings.  The `<tbody>` is bound to the `collection` observable.  it also has a `postAction` that will trigger our `tablesorter` logic. Note that `postAction` is not an existing binding; it is simply a placeholder name used to ensure that our `tablesorter` function is called when the bindings are evaluated.
 
 `data-bind="foreach: collection, postAction: tablesorter()"`
 
-Each cell of a tbody row just contains simple binding to collection elements, but the last cell contains two buttons. 
+Each cell of a `<tbody>` row just contains simple binding to collection elements, but the last cell contains two buttons. 
 
-1. Edit Button - `data-bind="click: function() {  pageViewModel.startEdit($data); }"` 
-   This simply calls our startEdit() function on click and passes the data attached to this row.
+1. Edit Button - `data-bind="click: function() {  pageViewModel.startEdit($data); }"`  
+   This simply calls our `startEdit()` function on click and passes the data attached to this row.
 
-2. Delete Button - `data-bind="click: function() {  pageViewModel.doSave($data,1); }"`
+2. Delete Button - `data-bind="click: function() {  pageViewModel.doSave($data,1); }"`  
    This is the first time we've seen the `doSave()` function referenced.  I haven't talked about that one, but you can see it's passing the data from this row as well as a second parameter.  This parameter we'll use to determine whether we're adding or deleting.  More on that later.
 
-And at the bottom we have our tfoot that is bound to whether our collection has any records or not.
+And at the bottom we have our `<tfoot>` that is bound to whether our collection has any records or not.  
 `data-bind="visible: !pageViewModel.hasRecords()"`
 
 So - there you have it.  Step 1  :)
@@ -302,9 +303,9 @@ So - there you have it.  Step 1  :)
 Now, don't go trying to implement this yet.  We have several more pieces to put in place.
 
 ###2. Editor
-If you have been following so far, you will note that we are using a startEdit() function that sets the value of an observable called `selected:`.  It would be great to just pass that to our editor - but there is one big UI/User Expectation problem - **what about CANCEL?**  Users have to be able to change their mind before committing changes.  If they type a few new words in a control then decide they don't want those values then we need to let them back out.  Otherwise, why have Save/Cancel buttons at all?
+If you have been following so far, you will note that we are using a `startEdit()` function that sets the value of an observable called `selected:`.  It would be great to just pass that to our editor - but there is one big UI/User Expectation problem - **what about CANCEL?**  Users have to be able to change their mind before committing changes.  If they type a few new words in a control then decide they don't want those values then we need to let them back out.  Otherwise, why have Save/Cancel buttons at all?
 
-Because of this editing convention we need a third observable:  SelectedRecord.  But, because this value is bound to our `selected` observable, we'll make it a dependantObservable.
+Because of this editing convention we need a third observable:  `SelectedRecord`.  But, because this value is bound to our `selected` observable, we'll make it a `dependantObservable`.
 
 ```javascript
     pageViewModel.SelectedRecord = ko.dependentObservable(function () {
@@ -344,14 +345,14 @@ Inside this IF logic is where the magic happens.  We want `SelectedRecord` to be
             return observable;
 ```
 
-And of course, if we are adding a new record, we'll just return a new version of our baseModel:
+And of course, if we are adding a new record, we'll just return a new version of our `baseModel`:
 
 `return new baseModel();`
 
 In summary - we do not want to bind our Editor HTML to `selected` because we would have a hard time trying to cancel any changes our users make.  Instead, we will bind our Editor to `SelectedRecord`.  And it's this `SelectedRecord` that we'll use when sending data down to our server function.
 
 
-Let's take a look now at the work-horse of this approash:  `doSave()`
+Let's take a look now at the workhorse of this approach:  `doSave()`
 
 ```javascript
 doSave: function (data, dodelete) {
@@ -386,22 +387,22 @@ This is part of our `pageViewModel` and handles all the data manipulation from c
 1. `data`
    A knockout observable that represents our baseModel with values that have been set through the UI.
 
-2. `dodelete` A binary value (1 or 0) that I use for two purposes:  determine whether to obtain user confirmation and passed to my AlterPeopleData web service as a signal of intent for this record. 
+2. `dodelete` A binary value (1 or 0) that I use for two purposes:  determine whether to obtain user confirmation and passed to my `AlterPeopleData` web service as a signal of intent for this record. 
 
 
 `var conf` will be used when we want to prompt the user for confirmation that the save action is OK with them.  Typically I do this whenever DELETING records, but you could fire this logic whenever it makes sense for your UI.
 
 `var commit` is used in conjunction with Adding/Editing records and specifically will be set to the value of my form validator.  This is a very clean way of asking the UI if the form is valid.  If not, all the validation errors will trigger.  And if so, we can continue with our DB work.
 
-`var dt` is an object I create to send to my web method.  As a convention I like to send two items to my "Alter" methods - Data and DoDelete.  My methods expect Data to be an object that matches what my server-side code expects to find for a Person object.  
+`var dt` is an object I create to send to my web method.  As a convention I like to send two items to my `Alter` methods - `Data` and `DoDelete`.  My methods expect `Data` to be an object that matches what my server-side code expects to find for a `Person` object.  
 
-In the following line I set the `.data` portion of my dt variable to the `SelectedRecord` observable values.
+In the following line I set the `.data` portion of my `dt` variable to the `SelectedRecord` observable values.
 
 `dt.data = ko.toJS(ko.utils.unwrapObservable(data));`
 
-Notice that I am unwrapping the observable and turning it in to a JS object.  This removes all the knockout syntax and leaves me with a pretty clean object to pass to my server.
+Notice that I am unwrapping the observable and turning it in to a plain JavaScript object.  This removes all the knockout syntax and leaves me with a pretty clean object to pass to my server.
 
-I then set the value for dt.DoDelete:
+I then set the value for `dt.DoDelete`:
 
 `dt.DoDelete = dodelete;`
 
@@ -415,7 +416,7 @@ Now for the logic:  If the user is Deleting, let's get their permission - and if
             }
 ```
 
-With that out of the way, we make sure we're ok to proceed by checking both conf and commit, then we call our web service that is expecting a data object (`dt`) containing a Person object and the DoDelete value.
+With that out of the way, we make sure we're OK to proceed by checking both conf and commit, then we call our web service that is expecting a data object (`dt`) containing a `Person` object and the `DoDelete` value.
 
 ```javascript
  if (conf && commit) {
@@ -430,11 +431,11 @@ With that out of the way, we make sure we're ok to proceed by checking both conf
             };
 ```
 
-Take special note of what I'm doing here - `ko.mapping.fromJS(<function>, <observable array>)`.  My web method "AlterPeopleData" returns my collection data with the updated values.  So, using the Knockout Mapping plugin and ko 1.3 I can simply tell knockout to take the result of the method and overwrite the `collection` obserable array.  This array is bound to my table...and thus, my UI will be rebound with the most accurate values from the server.  
+Take special note of what I'm doing here - `ko.mapping.fromJS(<function>, <observable array>)`.  My web method `AlterPeopleData` returns my collection data with the updated values.  So, using the Knockout Mapping plugin and Knockout 1.3 I can simply tell knockout to take the result of the method and overwrite the `collection` observable array.  This array is bound to my table...and thus, my UI will be rebound with the most accurate values from the server.  
 
-Admittedly this is NOT the most efficient way of handling things.  An astute observer will note that I'm retrieving ALL of the records from the server when in fact I've only altered (or inserted) one record.  This is inefficient I agree.   However, it does avoid issues of asynchronousity.  Every time my table of result is drawn I **know** they are the most recent and accurate values.  And for datasets less than a few hundred values, I've found this approach and the speed is manageable.
+Admittedly this is NOT the most efficient way of handling things.  An astute observer will note that I'm retrieving ALL of the records from the server when in fact I've only altered (or inserted) one record.  This is inefficient I agree.   However, it does avoid issues of asynchronicity.  Every time my table of result is drawn I **know** they are the most recent and accurate values.  And for datasets less than a few hundred values, I've found this approach and the speed is manageable.
 
-I can see a different approach where you have your service return ONLY the Person object that was committed to the database - and then using the ko.utils.arrayFilter technique find the value in your table that was changed and update it.  Or if it was a new value, push the new value into your `collection` array.  
+I can see a different approach where you have your service return ONLY the Person object that was committed to the database - and then using the `ko.utils.arrayFilter` technique find the value in your table that was changed and update it.  Or if it was a new value, push the new value into your `collection` array.  
 
 
 With that, I think we are ready for the HTML portion of our editor.
@@ -779,4 +780,4 @@ pageViewModel.SelectedRecord = ko.dependentObservable(function () {
 ***
 
 ###Conclusion
-Knockout has completely re-invented the way I think about programming web applications.  When first introduced to jquery I went crazy manipulating my DOM with jquery selectors.  Injecting table rows, coloring cells, sliding and moving pieces around as the user interacted.  And while I enjoy that sort of fireworks, the real *work* of a web application is in coordinating the views and back-end data.  KO does such a fantastic and flexible job that.  And, I don't have to release all that other DOM asthetic - just wrap it up in a re-usable custom binding.  
+Knockout has completely re-invented the way I think about programming web applications.  When first introduced to jQuery I went crazy manipulating my DOM with jQuery selectors.  Injecting table rows, coloring cells, sliding and moving pieces around as the user interacted.  And while I enjoy that sort of fireworks, the real *work* of a web application is in coordinating the views and back-end data.  KO does such a fantastic and flexible job that.  And, I don't have to release all that other DOM aesthetic - just wrap it up in a re-usable custom binding.  
