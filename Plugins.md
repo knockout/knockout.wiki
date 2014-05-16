@@ -143,3 +143,27 @@ Knockout validation with a flexible extender and a custom binding handler.
 
 * [ko.routing](http://www.mvc-controls.com/free_software/ko_routing)<br />
 ko.routing is a light, flexible router for knockout.
+
+* [knockout-spin](https://github.com/ArchonInfoSys/knockout-spin)<br />
+Simple knockout binding that wraps spin.js
+
+* [knockout-responsive](https://github.com/ArchonInfoSys/knockout-responsive)<br />
+Knockout binding to conditionally hide/show content depending on the width of the window
+
+* [knockout-transitions](https://github.com/ArchonInfoSys/knockout-transitions)<br />
+Simple knockout bindings to apply jquery transitions to elements
+
+* [knockout-init](https://github.com/ArchonInfoSys/knockout-init)<br />
+This is a simple knockout component that will automatically create observables from arbitrary json.
+
+* [knockout-money](https://github.com/ArchonInfoSys/knockout-money)<br />
+A simple knockout extender that wraps accounting.js
+
+* [knockout-integer](https://github.com/ArchonInfoSys/knockout-integer)<br />
+A simple knockout extender that coerces values to integers
+
+* [knockout-date-range-picker](https://github.com/ArchonInfoSys/knockout-date-range-picker)<br />
+A simple knockout binding that allows you to select a date range.
+
+* [knockout-inline-confirm](https://github.com/ArchonInfoSys/knockout-inline-confirm)<br />
+A knockout inline-confirmation binding for links/buttons
