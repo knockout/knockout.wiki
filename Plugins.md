@@ -6,7 +6,7 @@ A logger that output to the page and/or the console
 * [Entity Spaces](https://github.com/EntitySpaces/entityspaces.js)<br/>
 A complete ORM solution which uses ko.observables as properties and supports hierarchical data models
 
-* [KO-Genius] (https://github.com/cameronprattedwards/genius/tree/master/ko-genius)<br/>
+* [KO-Genius] (https://github.com/cameronprattedwards/ko-genius)<br/>
 Declarative, boilerplate-free view-model definitions and server interactions
 
 * [Knockout.ACL](https://github.com/plcgi1/knockout.viewNavWithAcl)<br/>
