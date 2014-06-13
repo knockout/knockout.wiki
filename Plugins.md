@@ -168,5 +168,5 @@ A simple knockout binding that allows you to select a date range.
 * [knockout-inline-confirm](https://github.com/ArchonInfoSys/knockout-inline-confirm)<br />
 A knockout inline-confirmation binding for links/buttons
 
-* [knockout-secure-binding](https://github.com/brianmhunt/knockout-secure-binding)
+* [knockout-secure-binding](https://github.com/brianmhunt/knockout-secure-binding)<br />
 A binding provider that lets one use Knockout with a Content Security Policy.
