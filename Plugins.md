@@ -170,3 +170,6 @@ A knockout inline-confirmation binding for links/buttons
 
 * [knockout-secure-binding](https://github.com/brianmhunt/knockout-secure-binding)<br />
 A binding provider that lets one use Knockout with a Content Security Policy.
+
+* [knockout-projections](https://github.com/stevesanderson/knockout-projections)<br />
+Adds observable `map` and `filter` features to observable arrays, so you can transform collections in arbitrary ways and have the results automatically update whenever the underlying source data changes.
