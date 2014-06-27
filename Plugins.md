@@ -173,3 +173,6 @@ A binding provider that lets one use Knockout with a Content Security Policy.
 
 * [knockout-projections](https://github.com/stevesanderson/knockout-projections)<br />
 Adds observable `map` and `filter` features to observable arrays, so you can transform collections in arbitrary ways and have the results automatically update whenever the underlying source data changes.
+
+* [knockout-contextmenu](https://github.com/nescalante/knockout.contextmenu)<br />
+Knockout binding for an easy-to-use contextual menu.
