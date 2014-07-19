@@ -176,3 +176,6 @@ Adds observable `map` and `filter` features to observable arrays, so you can tra
 
 * [knockout-contextmenu](https://github.com/nescalante/knockout.contextmenu)<br />
 Knockout binding for an easy-to-use contextual menu.
+
+* [Observable.js](https://github.com/fru/observable.js)<br />
+Knockout like observables in a tiny library.
