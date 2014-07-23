@@ -49,3 +49,6 @@ A binding for displaying tooltips on elements, using qtip2 for tooltip behavior
 
 [Knockout.Watermark](https://github.com/grofit/knockout.watermark)
 A binding for displaying watermarks on input fields, uses jquery watermark for behavior
+
+[knockout.contextmenu](https://github.com/nescalante/knockout.contextmenu)
+Knockout binding for an easy-to-use contextual menu.
