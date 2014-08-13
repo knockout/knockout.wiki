@@ -1,6 +1,6 @@
 Here is a list of known plugins and enhancements for Knockout. Note that these are unofficial (caveat developer :). Plugin Developers, please feel free to add your contributions!
 
-* [ko-search](https://github.com/raheelshan/knockout-search)<br/>
+* [ko.search](https://github.com/raheelshan/knockout-search)<br/>
 A plugin for friendly search in observable arrays
 
 * [Logger](https://github.com/onlyurei/knockout-logger-js)<br/>
