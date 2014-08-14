@@ -1,6 +1,6 @@
 ## Getting Started
 
-* [Project homepage](http://knockoutjs.com)
+* [Project homepage](http://knockoutjs.com) 
 * [Interactive tutorials](http://learn.knockoutjs.com) - great for getting started - no need to download anything!
 * [Documentation](http://knockoutjs.com/documentation/introduction.html)
 * [Examples](http://knockoutjs.com/examples/)
