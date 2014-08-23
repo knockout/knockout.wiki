@@ -56,6 +56,9 @@ It has now a more [advanced fork](https://github.com/explorigin/knockout.model)
 * [Knockout.Live](https://github.com/thelinuxlich/knockout.live.plugin)<br/>
 A Knockout plugin that syncs observable variables between all clients automatically.
 
+* [Knockout.Mapper](https://github.com/LucasLorentz/knockout.mapper)<br/>
+An extensible and fast object mapping plugin for KnockoutJS. 
+
 * [Knockout.Mapping](http://knockoutjs.com/documentation/plugins-mapping.html)<br/>
 The mapping plugin gives you a straightforward way to map a JavaScript object into a view model with the appropriate observables. 
 
