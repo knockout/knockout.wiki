@@ -1,5 +1,9 @@
 Here is a list of known plugins and enhancements for Knockout. Note that these are unofficial (caveat developer :). Plugin Developers, please feel free to add your contributions!
 
+
+* [ko.load](https://github.com/raheelshan/knockout-load)<br/>
+A plugin for loading views in components
+
 * [ko.search](https://github.com/raheelshan/knockout-search)<br/>
 A plugin for friendly search in observable arrays
 
