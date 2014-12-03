@@ -27,10 +27,13 @@ Has a Knockout Validation extension, and DataGrid
 Has a DataTable binding extension
 
 [Knockout.Modal.Colorbox](https://github.com/grofit/knockout.modal.colorbox)
-A binding for applying modal behavior bindings to the view, currently only has colorbox implementation.
+A binding for applying modal behaviour bindings to the view, currently only has colorbox implementation.
 
 [Knockout.Tab](https://github.com/grofit/knockout.tab)
-A binding for applying tabbed behavior bindings to the view.
+A binding for applying tabbed behaviour bindings to the view.
+
+[Knockout.Collapse](https://github.com/grofit/knockout.collapse)
+A binding for applying collapse behaviour bindings to the view.
 
 [Knockout.Lock](https://github.com/grofit/knockout.lock)
 A binding for locking or unlocking elements, such as forms during ajax actions etc
@@ -39,7 +42,7 @@ A binding for locking or unlocking elements, such as forms during ajax actions e
 A binding for raising callbacks when a user types or stops typing in a field
 
 [Knockout.Files](https://github.com/grofit/knockout.files)
-A binding for loading files locally via filereader
+A binding for loading files locally via filereader and with drag and drop support
 
 [Knockout.Gravatar](https://github.com/grofit/knockout.gravatar)
 A binding for displaying gravatar images
@@ -48,7 +51,13 @@ A binding for displaying gravatar images
 A binding for displaying tooltips on elements, using qtip2 for tooltip behavior
 
 [Knockout.Watermark](https://github.com/grofit/knockout.watermark)
-A binding for displaying watermarks on input fields, uses jquery watermark for behavior
+A binding for displaying watermarks on input fields, uses jquery watermark for behaviour, it is recommended to now use placeholders in HTML instead though
+
+[Knockout.Chart](https://github.com/grofit/knockout.chart)
+A binding for charts via ChartJS
+
+[Knockout.Date](https://github.com/grofit/knockout.date)
+A binding for displaying dates in a sensible format via DateJS
 
 [knockout.contextmenu](https://github.com/nescalante/knockout.contextmenu)
 Knockout binding for an easy-to-use contextual menu.
