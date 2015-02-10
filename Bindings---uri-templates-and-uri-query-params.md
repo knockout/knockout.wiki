@@ -1,4 +1,3 @@
-# dummy
 # Use Case
 You want to specify the target url in the `href` of an `<a>` tag but tie specific query parameters to observables. The alternatives are:
 * specify the `href` via the `attr` binding and build the entire url string by hand inline or via helper function
