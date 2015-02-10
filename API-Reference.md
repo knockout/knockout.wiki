@@ -1,5 +1,3 @@
-# dummy
-
 [[Observables|API Reference: Observables]]  
 [[Bindings|API Reference: Bindings]]  
 [[Binding Contexts|API Reference: Binding Contexts]]  
