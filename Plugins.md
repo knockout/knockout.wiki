@@ -184,8 +184,12 @@ A binding provider that lets one use Knockout with a Content Security Policy.
 * [knockout-projections](https://github.com/stevesanderson/knockout-projections)<br />
 Adds observable `map` and `filter` features to observable arrays, so you can transform collections in arbitrary ways and have the results automatically update whenever the underlying source data changes.
 
+* [ko.xformArray](https://github.com/NickLeippe/xformArray)<br />
+Transform Array--an observable array that efficiently tracks another observable array with optional filtering, sorting, and/or transformation/mapping applied in any combination. The transformed array could have entirely different objects that merely relate to the source array's objects. It can also exactly track the source array's sort order while simultaneously applying a filter and a mapping, or sort entirely differently.
+
 * [knockout-contextmenu](https://github.com/nescalante/knockout.contextmenu)<br />
 Knockout binding for an easy-to-use contextual menu.
 
 * [Observable.js](https://github.com/fru/observable.js)<br />
 Knockout like observables in a tiny library.
+
