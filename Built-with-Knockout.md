@@ -16,3 +16,9 @@ Abstract is a preview on demand markdown editor that allows you to save you draf
 Giflr uses knockout to tie together all logic of the interface. I've ([this is me](https://github.com/fredrikekelund)) thoroughly enjoyed working with knockout for this personal project, and feel it provides both immense power and ease of use.
 
 ![Giflr in action](http://i.imgur.com/Fm1HlmQ.png)
+
+## [TeamworkChat](http://www.teamwork.com/chat)
+
+A real time messaging service from [Teamwork.com](http://www.teamwork.com) designed to keep your team members in constant contact and updated about what’s going on in your business, letting them make smart, quick, decisive decisions.
+
+[![TeamworkChat screenshot](https://www.teamwork.com/images/extras-images/chat/chat-OnlineConversations.jpg)](http://www.teamwork.com/chat)
