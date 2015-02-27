@@ -60,5 +60,8 @@ A binding for charts via ChartJS
 [Knockout.Date](https://github.com/grofit/knockout.date)
 A binding for displaying dates in a sensible format via DateJS
 
+[Knockout.TextComplete](https://github.com/grofit/knockout.textcomplete)
+A binding for having useful text completes with multiple strategies.
+
 [knockout.contextmenu](https://github.com/nescalante/knockout.contextmenu)
 Knockout binding for an easy-to-use contextual menu.
