@@ -1,5 +1,7 @@
 Here is a list of known plugins and enhancements for Knockout. Note that these are unofficial (caveat developer :). Plugin Developers, please feel free to add your contributions!
 
+* [ko.calendar](https://github.com/MakerStudios/ko-calendar)<br/>
+A plugin for creating a date/time picker with minimal code
 
 * [ko.load](https://github.com/raheelshan/knockout-load)<br/>
 A plugin for loading views in components
