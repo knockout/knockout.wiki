@@ -71,7 +71,7 @@ this.queryResults = asyncComputed(function() {
 }, this);
 ```
 
-You can then bind `queryResults` to your DOM elements in the usual way. **Try it out - here's a [live example on jsFiddle.net](http://jsfiddle.net/8Pzuj/)**
+You can then bind `queryResults` to your DOM elements in the usual way.
 
 ## A more sophisticated implementation
 
@@ -108,8 +108,6 @@ function asyncComputed(evaluator, owner) {
     return result;
 }
 ```
-
-**Try it out - here's a [live example on jsFiddle.net](http://jsfiddle.net/uv5AG/)**
 
 ## Using an extender
 
