@@ -1,5 +1,11 @@
 If you want to add your project, use a 2nd level heading and a link for the title, and if you like you can write something about working with knockout as well as provide a screenshot (but let's keep it to one per project.)
 
+
+## [GS Custom Settings - A GetSimple CMS plugin for custom settings](http://get-simple.info/extend/plugin/gs-custom-settings/913/)
+![Gs Custom Settings preview](http://i.imgur.com/NuQ2ezN.png)
+GS Custom Settings is a plugin for GetSimple CMS which lets webmasters, theme and plugin developers implement and use their own custom settings. The plugin offers 8 different types of input to choose from, 3 access levels, per-user editing permission, and an easy UI to create, import and export the settings. 
+
+Knockout (3.2.0) powers the entire plugin admin UI, which is composed of a multi-select list for the setting-view, a single-select list for the sidebar tabs, and the nav (top-right). 
 ## [Abstract - An opensource drafting tool](http://brislink.github.io/Abstract/)
 
 Abstract is a preview on demand markdown editor that allows you to save you drafts right in the browser. Uses knockout.js extensively. [Repo on GitHub](https://github.com/brislink/Abstract).
