@@ -1,5 +1,8 @@
 Here is a list of known plugins and enhancements for Knockout. Note that these are unofficial (caveat developer :). Plugin Developers, please feel free to add your contributions!
 
+* [knockout-spa](https://github.com/onlyurei/knockout-spa)<br/>
+A mini (but full-fledged) SPA framework built on top of Knockout, Require, Director, Sugar
+
 * [ko.calendar](https://github.com/MakerStudios/ko-calendar)<br/>
 A plugin for creating a date/time picker with minimal code
 
@@ -9,7 +12,7 @@ A plugin for loading views in components
 * [ko.search](https://github.com/raheelshan/knockout-search)<br/>
 A plugin for friendly search in observable arrays
 
-* [Logger](https://github.com/onlyurei/knockout-logger-js)<br/>
+* [knockout-logger-js](https://github.com/onlyurei/knockout-logger-js)<br/>
 A logger that output to the page and/or the console
 
 * [Entity Spaces](https://github.com/EntitySpaces/entityspaces.js)<br/>
