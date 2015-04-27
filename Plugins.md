@@ -1,7 +1,7 @@
 Here is a list of known plugins and enhancements for Knockout. Note that these are unofficial (caveat developer :). Plugin Developers, please feel free to add your contributions!
 
 * [knockout-spa](https://github.com/onlyurei/knockout-spa)<br/>
-A mini (but full-fledged) SPA framework built on top of Knockout, Require, Director, Sugar
+A mini (but full-fledged) SPA framework built on top of Knockout, Require, Director, jQuery, Sugar
 
 * [ko.calendar](https://github.com/MakerStudios/ko-calendar)<br/>
 A plugin for creating a date/time picker with minimal code
