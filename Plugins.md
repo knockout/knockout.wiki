@@ -198,3 +198,5 @@ Knockout binding for an easy-to-use contextual menu.
 * [Observable.js](https://github.com/fru/observable.js)<br />
 Knockout like observables in a tiny library.
 
+* [kotest](https://github.com/jeremija/kotest)
+Test Knockout 3.2 components and custom binding handlers with ease.
