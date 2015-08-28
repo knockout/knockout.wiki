@@ -29,3 +29,9 @@ Giflr uses knockout to tie together all logic of the interface. I've ([this is m
 A real time messaging service from [Teamwork.com](http://www.teamwork.com) designed to keep your team members in constant contact and updated about what’s going on in your business, letting them make smart, quick, decisive decisions.
 
 [![TeamworkChat screenshot](https://www.teamwork.com/images/extras-images/chat/chat-OnlineConversations.jpg)](http://www.teamwork.com/chat)
+
+## [Estimation Poker](http://estimation-poker.pixelistik.de/)
+
+Agile Planning Poker based on Knockout and Socket.io
+
+[Code on Github](https://github.com/pixelistik/estimation-poker)
