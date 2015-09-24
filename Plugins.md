@@ -200,3 +200,6 @@ Knockout like observables in a tiny library.
 
 * [kotest](https://github.com/jeremija/kotest)<br />
 Test Knockout 3.2 components and custom binding handlers with ease.
+
+* [lazy-instance](https://github.com/WHenderson/lazy-instance)<br />
+Add instance properties through the prototype chain.
