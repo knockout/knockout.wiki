@@ -204,5 +204,5 @@ Test Knockout 3.2 components and custom binding handlers with ease.
 * [lazy-instance](https://github.com/WHenderson/lazy-instance)<br />
 Add instance properties through the prototype chain.
 
-* [knockout-collection](https://github.com/webforge-labs/knockout-collection)
+* [knockout-collection](https://github.com/webforge-labs/knockout-collection)<br />
 Observable array which stores items indexed with a unique identifier
