@@ -209,3 +209,6 @@ Add instance properties through the prototype chain.
 
 * [knockout-collection](https://github.com/webforge-labs/knockout-collection)<br />
 Observable array which stores items indexed with a unique identifier
+
+* [kavie](https://github.com/mattNit/Kavie)<br />
+Incredibly simple and easy to use validation
