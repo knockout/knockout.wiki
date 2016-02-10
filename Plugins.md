@@ -212,3 +212,6 @@ Observable array which stores items indexed with a unique identifier
 
 * [kavie](https://github.com/mattNit/Kavie)<br />
 Incredibly simple and easy to use validation
+
+* [ko-DataTable](https://github.com/jmvtrinidad/ko-DataTable)<br />
+KnockoutJs Datatable is a library that can be used just like jQuery DataTables.
