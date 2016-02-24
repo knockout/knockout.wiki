@@ -10,6 +10,6 @@ The following is a list of companies and projects using knockout in production.
    * Node.js
    * Redis
 
-## Compare Group public websites
+## Compare Group
 * _Links_: [[http://www.vergelijk.nl]], [[http://www.vergelijk.be]], [[http://www.comparer.be]], [[http://www.comparer.fr]], [[http://www.vertaa.fi]]
 * _Description_:  Compare Group is a privately held company which holds five price comparison services in four different countries.
