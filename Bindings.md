@@ -12,7 +12,7 @@
 [onlyurei / knockout-custom-bindings-jquery-ui](https://gist.github.com/onlyurei/ff84be7a5aae581e844b)
 Knockout Custom Bindings for jQuery UI Widgets (autocomplete, dragDrop, slider, sortable)
 
-[thelinuxlich / knockout_bindings](https://github.com/thelinuxlich /knockout_bindings)
+[thelinuxlich / knockout_bindings](https://github.com/thelinuxlich/knockout_bindings)
 Some Knockout bindings for jQueryUI, jQuery Validation plugin and jQuery mask plugin
 
 [madcapnmckay/Knockout-UI](https://github.com/madcapnmckay/Knockout-UI)
