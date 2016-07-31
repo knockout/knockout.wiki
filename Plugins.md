@@ -215,3 +215,6 @@ Incredibly simple and easy to use validation
 
 * [knockout-DataGrid](https://github.com/jmvtrinidad/knockout-dataGrid)<br />
 KnockoutJs DataGrid is a library that can be used just like jQuery DataTables.
+
+* [knockout-save-location-hash](https://github.com/pabra/knockout-save-location-hash)<br/>
+Save observables to location hash to be able to share links of the state of a model.
