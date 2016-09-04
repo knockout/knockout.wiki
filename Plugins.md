@@ -218,3 +218,6 @@ KnockoutJs DataGrid is a library that can be used just like jQuery DataTables.
 
 * [knockout-save-location-hash](https://github.com/pabra/knockout-save-location-hash)<br/>
 Save observables to location hash to be able to share links of the state of a model.
+
+* [ko-component-page](https://github.com/matthewnitschke/ko-component-page)
+Provides a nice way to display examples for knockout components
