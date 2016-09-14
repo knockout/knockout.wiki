@@ -221,3 +221,6 @@ Save observables to location hash to be able to share links of the state of a mo
 
 * [ko-component-page](https://github.com/matthewnitschke/ko-component-page)<br />
 Provides a nice way to display examples for knockout components
+
+* [treacherous-knockout](https://github.com/grofit/treacherous-knockout)<br />
+A plugin with bindings to support and display the treacherous validation system errors within knockout views (Treacherous is a standalone js validation system)
