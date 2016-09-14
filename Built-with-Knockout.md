@@ -35,3 +35,7 @@ A real time messaging service from [Teamwork.com](http://www.teamwork.com) desig
 Agile Planning Poker based on Knockout and Socket.io
 
 [Code on Github](https://github.com/pixelistik/estimation-poker)
+
+## Compare Group
+* _Links_: [[http://www.vergelijk.nl]], [[http://www.vergelijk.be]], [[http://www.comparer.be]], [[http://www.comparer.fr]], [[http://www.vertaa.fi]]
+* _Description_:  Compare Group is a privately held company which holds five price comparison services in four different countries.
