@@ -224,3 +224,6 @@ Provides a nice way to display examples for knockout components
 
 * [treacherous-knockout](https://github.com/grofit/treacherous-knockout)<br />
 A plugin with bindings to support and display the treacherous validation system errors within knockout views (Treacherous is a standalone js validation system)
+
+* [koplus](https://github.com/berhalak/koplus)<br />
+Create observables directly in your bindings, no need to specify them twice.
