@@ -39,3 +39,10 @@ Agile Planning Poker based on Knockout and Socket.io
 ## Compare Group
 * _Links_: [[http://www.vergelijk.nl]], [[http://www.vergelijk.be]], [[http://www.comparer.be]], [[http://www.comparer.fr]], [[http://www.vertaa.fi]]
 * _Description_:  Compare Group is a privately held company which holds five price comparison services in four different countries.
+
+## [charte.ca - interactive charts online](http://charte.ca)
+
+Free online chart editor with support for: cloud publishing, drill-downs, chart export, integration API. More than 20 chart types.
+
+![charte.ca pie editor](https://www.charte.ca/i/screenshots/edit-pie-1200-720.jpg)
+
