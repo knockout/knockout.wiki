@@ -227,3 +227,6 @@ A plugin with bindings to support and display the treacherous validation system 
 
 * [koplus](https://github.com/berhalak/koplus)<br />
 Create observables directly in your bindings, no need to specify them twice.
+
+* [knockout-store](https://github.com/Spreetail/knockout-store)<br />
+Facilitates separation of app state from view models. Inspired by React/Redux apps.
