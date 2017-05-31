@@ -219,11 +219,11 @@ Transform Array--an observable array that efficiently tracks another observable 
 * [lazy-instance](https://github.com/WHenderson/lazy-instance)<br />
 Add instance properties through the prototype chain.
 
-* [Observable.js](https://github.com/fru/observable.js)<br />
-Knockout like observables in a tiny library.
-
 * [Observable templates](https://github.com/GilesBradshaw/Knockout.js-Observable-Template-Engine)
 Get templates from observables - including SVG
+
+* [Observable.js](https://github.com/fru/observable.js)<br />
+Knockout like observables in a tiny library.
 
 * [Pagerjs](https://github.com/finnsson/pagerjs)<br/>
 The Single Page Application Framework for KnockoutJS.<br/>
