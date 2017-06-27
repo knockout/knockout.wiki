@@ -2,7 +2,7 @@
 http://jsfiddle.net/medmunds/4Xjtq/
 
 
-[Knockout jQuery UI Widget Binding](http://jsfiddle.net/astrapi69/n5q6d2dn/3/)
+[Knockout jQuery UI Widget Binding](http://jsfiddle.net/astrapi69/n5q6d2dn/4/)
 
 ### Code
 https://gist.github.com/889400
