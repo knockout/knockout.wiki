@@ -1,6 +1,9 @@
 ## Demonstration
 http://jsfiddle.net/medmunds/4Xjtq/
 
+
+[Knockout jQuery UI Widget Binding](http://jsfiddle.net/astrapi69/n5q6d2dn/3/)
+
 ### Code
 https://gist.github.com/889400
 
