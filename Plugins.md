@@ -230,3 +230,6 @@ The Single Page Application Framework for KnockoutJS.<br/>
 
 * [treacherous-knockout](https://github.com/grofit/treacherous-knockout)<br />
 A plugin with bindings to support and display the treacherous validation system errors within knockout views (Treacherous is a standalone js validation system)
+
+* [knockout-decorators](https://github.com/gnaeus/knockout-decorators)<br />
+Decorators for use Knockout JS in TypeScript and ESNext environments (like [MobX](https://github.com/mobxjs/mobx))
