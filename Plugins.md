@@ -1,5 +1,15 @@
 Here is a list of known plugins and enhancements for Knockout. Note that these are unofficial. Plugin Developers, please feel free to add your contributions!
 
+<!--- NOTE TO PAGE EDITORS:
+Thanks for contributing!
+Please use the following format for your entry:
+
+* [plugin name](link to plugin)<br />
+Description of plugin.
+
+Please keep the list in alphabetical order as well. Thank you!
+ --->
+
 * [Entity Spaces](https://github.com/EntitySpaces/entityspaces.js)<br/>
 A complete ORM solution which uses ko.observables as properties and supports hierarchical data models
 
@@ -29,6 +39,9 @@ KnockoutJs DataGrid is a library that can be used just like jQuery DataTables.
 
 * [knockout-date-range-picker](https://github.com/ArchonInfoSys/knockout-date-range-picker)<br />
 A simple knockout binding that allows you to select a date range.
+
+* [knockout-decorators](https://github.com/gnaeus/knockout-decorators)<br />
+Decorators for use Knockout JS in TypeScript and ESNext environments (like [MobX](https://github.com/mobxjs/mobx))
 
 * [knockout-hint](http://sstude.com/knockout-hint)<br />
 Knockout binding handler that allows you to display hints on the page.
@@ -230,6 +243,3 @@ The Single Page Application Framework for KnockoutJS.<br/>
 
 * [treacherous-knockout](https://github.com/grofit/treacherous-knockout)<br />
 A plugin with bindings to support and display the treacherous validation system errors within knockout views (Treacherous is a standalone js validation system)
-
-* [knockout-decorators](https://github.com/gnaeus/knockout-decorators)<br />
-Decorators for use Knockout JS in TypeScript and ESNext environments (like [MobX](https://github.com/mobxjs/mobx))
