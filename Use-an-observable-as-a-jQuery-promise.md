@@ -18,24 +18,30 @@ ko.when = function(observable) {
 ```
 
 ***
-Variant with condition parameter
-* ko.when(observable) promise is resolved once `observable()` gets true
-* ko.when(observable, condition) promise is resolved once `condition(observable())` gets true
+Variant based upon on-the-fly computed
+
+ko.$when(predicate) promise is resolved once `predicate()` gets true
 
 ```javascript
-ko.when = function(observable, condition) {
-    var deferred = $.Deferred(), value = observable.peek(), subs;
-    if (condition ? condition(value) : value) {
-        deferred.resolve(value);
-    } else {
-        subs = observable.subscribe(function(newValue) {
-            if (condition ? condition(newValue) : newValue) {
-                subs.dispose();
-                deferred.resolve(newValue);
+    /**
+     * make JQuery promise out of a observable-based condition
+     * @param {function} predicate
+     * @returns {JQuery.Promise}
+     */
+    ko.$when = function(predicate) {
+        return $.Deferred(function(deferred) {
+            var observable = ko.pureComputed(predicate).extend({ notify:'always' });
+            var subscription = observable.subscribe(onChange);
+            function onChange(value) {
+                if (value) {
+                    subscription.dispose();
+                    observable.dispose();
+                    deferred.resolve(value);
+                }
             }
-        });
-    }
-    return deferred;
-};
+            // In case the initial value is true, process it right away
+            onChange(observable.peek());
+        }).promise();
+    };
 ```
 
