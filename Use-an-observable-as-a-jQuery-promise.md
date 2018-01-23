@@ -1,7 +1,9 @@
 Information on jQuery promise: http://api.jquery.com/category/deferred-object/
 
+edit: ko.when now defined as a simple callback API: https://github.com/miellaby/knockout/blob/master/src/subscribables/observableUtils.js
+
 ```javascript
-ko.when = function(observable) {
+ko.$when = function(observable) {
     var deferred = $.Deferred(), value = observable.peek(), subs;
     if (value) {
         deferred.resolve(value);
