@@ -49,6 +49,8 @@ Free online chart editor with support for: cloud publishing, drill-downs, chart 
 ## [Beeye – Advanced team management and organization management software](https://www.mybeeye.com/en)
 ![Beeye screenshot](https://www.mybeeye.com/hubfs/nouvelle-vue-planification-banner.png)
 
+Video : https://www.youtube.com/watch?v=nUhj3d0kFNI
+
 Beeye is SaaS software mostly tuned for accountants but can be useful in any enterprise. If you want to know what your employees do, we are here !
 
 Why did we chose knockout ? Pretty simple: It is a library, not a framework. It gives us ease of manipulation data and it integrates very well with any other JavaScrip plugins. (Like tinyMCE, DateRange pickers, etc). It is very easy to add custom bindings ! With some careful coding we can display up to 10.000 table lines on the same webpage. (All observables)
