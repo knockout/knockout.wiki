@@ -5,6 +5,7 @@
 * [Documentation](http://knockoutjs.com/documentation/introduction.html)
 * [Examples](http://knockoutjs.com/examples/)
 * [20-minute "Getting Started" video](http://channel9.msdn.com/Events/MIX/MIX11/FRM08)
+* [Javascript courses](https://skillcombo.com/topic/javascript/)
 
 ## Going deeper
 
